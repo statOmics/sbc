@@ -116,10 +116,10 @@ In ons voorbeeld is $\bar x =$ `r boys` / `r n` = `r format(pi*100,digits=3)`%.
 se <- sqrt((pi*(1-pi))/n)
 ```
 
-- SE = `r round(se,4)`\[
-\text{SE} = \hat\sigma_{\bar x} = \sqrt{\frac{\bar x(1-\bar x)}{n}} \]
+- SE = `r round(se,4)`$$
+\text{SE} = \hat\sigma_{\bar x} = \sqrt{\frac{\bar x(1-\bar x)}{n}} $$
 - BI: [`r  paste(format(pi + c(-1,1)*qnorm(.975)*se, digits=3), collapse=", ")`]
-\[ [\bar x - z_{\alpha/2} \text{SE}_{\bar x}, \bar x + z_{\alpha/2} \text{SE}_{\bar x}]\]
+$$ [\bar x - z_{\alpha/2} \text{SE}_{\bar x}, \bar x + z_{\alpha/2} \text{SE}_{\bar x}]$$
 
 - 0.5 valt niet binnen het 95% BI.
 
@@ -133,12 +133,12 @@ se <- sqrt((pi*(1-pi))/n)
 
 - Dus onder $H_0$ is standaard error op \bar x:
 
-\[
+$$
 \text{SE}_{0, \bar x}=\sqrt{\frac{\pi_0 (1-\pi_0)}{n}}
-\]
+$$
 
 - Statistiek
-\[ z = \frac{\bar x - \pi_0}{\text{SE}_{0, \bar x}}\]
+$$ z = \frac{\bar x - \pi_0}{\text{SE}_{0, \bar x}}$$
 
 - Volgt onder de nulhypothese dat er evenveel kans is op een jongen of een meisje ($\pi_0=0.5$) asymptotisch een normaal verdeling: CLT
 

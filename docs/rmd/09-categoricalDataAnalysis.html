@@ -2519,8 +2519,9 @@ B(\pi)&amp;=&amp;\pi^{X_i}(1-\pi)^{(1-X_i)},
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>se <span class="ot">&lt;-</span> <span class="fu">sqrt</span>((pi<span class="sc">*</span>(<span class="dv">1</span><span class="sc">-</span>pi))<span class="sc">/</span>n)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <ul>
-<li><p>SE = 0.0064[ = _{x} = ]</p></li>
-<li><p>BI: [0.503, 0.528] [ [x - z_{/2} <em>{x}, x + z</em>{/2} _{x}]]</p></li>
+<li><p>SE = 0.0064<span class="math display">\[
+\text{SE} = \hat\sigma_{\bar x} = \sqrt{\frac{\bar x(1-\bar x)}{n}} \]</span></p></li>
+<li><p>BI: [0.503, 0.528] <span class="math display">\[ [\bar x - z_{\alpha/2} \text{SE}_{\bar x}, \bar x + z_{\alpha/2} \text{SE}_{\bar x}]\]</span></p></li>
 <li><p>0.5 valt niet binnen het 95% BI.</p></li>
 <li><p>De kans op een jongen is significant hoger dan 50% op het 5% significantie-niveau.</p></li>
 </ul>
@@ -2532,9 +2533,11 @@ B(\pi)&amp;=&amp;\pi^{X_i}(1-\pi)^{(1-X_i)},
 <li><p>Merk op dat voor een Bernoulli verdeling de variantie onder H<span class="math inline">\(_0\)</span> ook gekend is: <span class="math inline">\(\pi_0 (1-\pi_0)\)</span>.</p></li>
 <li><p>Dus onder <span class="math inline">\(H_0\)</span> is standaard error op x:</p></li>
 </ul>
-<p>[ _{0, x}= ]</p>
+<p><span class="math display">\[
+\text{SE}_{0, \bar x}=\sqrt{\frac{\pi_0 (1-\pi_0)}{n}}
+\]</span></p>
 <ul>
-<li><p>Statistiek [ z = ]</p></li>
+<li><p>Statistiek <span class="math display">\[ z = \frac{\bar x - \pi_0}{\text{SE}_{0, \bar x}}\]</span></p></li>
 <li><p>Volgt onder de nulhypothese dat er evenveel kans is op een jongen of een meisje (<span class="math inline">\(\pi_0=0.5\)</span>) asymptotisch een normaal verdeling: CLT</p></li>
 <li><p>p-waarde? Merk op dat het een tweezijdige test is!</p></li>
 </ul>
@@ -3618,15 +3621,15 @@ Multiple Comparisons of Means: Tukey Contrasts
 
 Fit: glm(formula = cancer ~ variant, family = binomial, data = brca)
 
-Quantile = 2.3251
+Quantile = 2.3249
 95% family-wise confidence level
  
 
 Linear Hypotheses:
                        Estimate lwr      upr     
-leu/leu - pro/pro == 0  0.21197 -0.22782  0.65176
-pro/leu - pro/pro == 0  0.13802 -0.13106  0.40711
-pro/leu - leu/leu == 0 -0.07395 -0.51390  0.36600</code></pre>
+leu/leu - pro/pro == 0  0.21197 -0.22778  0.65172
+pro/leu - pro/pro == 0  0.13802 -0.13104  0.40709
+pro/leu - leu/leu == 0 -0.07395 -0.51387  0.36597</code></pre>
 </div>
 </div>
 <ul>
@@ -3641,13 +3644,13 @@ pro/leu - leu/leu == 0 -0.07395 -0.51390  0.36600</code></pre>
 <span id="cb55-2"><a href="#cb55-2" aria-hidden="true" tabindex="-1"></a>OR</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>                   Estimate       lwr      upr
-leu/leu - pro/pro 1.2361111 0.7962688 1.918913
-pro/leu - pro/pro 1.1480000 0.8771612 1.502465
-pro/leu - leu/leu 0.9287191 0.5981573 1.441960
+leu/leu - pro/pro 1.2361111 0.7962975 1.918844
+pro/leu - pro/pro 1.1480000 0.8771805 1.502432
+pro/leu - leu/leu 0.9287191 0.5981789 1.441908
 attr(,&quot;conf.level&quot;)
 [1] 0.95
 attr(,&quot;calpha&quot;)
-[1] 2.32512</code></pre>
+[1] 2.324929</code></pre>
 </div>
 </div>
 <ul>
@@ -4372,10 +4375,10 @@ Number of Fisher Scoring iterations: 5</code></pre>
 <span id="cb66-122"><a href="#cb66-122" aria-hidden="true" tabindex="-1"></a>se <span class="ot">&lt;-</span> <span class="fu">sqrt</span>((pi<span class="sc">*</span>(<span class="dv">1</span><span class="sc">-</span>pi))<span class="sc">/</span>n)</span>
 <span id="cb66-123"><a href="#cb66-123" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb66-124"><a href="#cb66-124" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb66-125"><a href="#cb66-125" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>SE = <span class="in">`r round(se,4)`</span><span class="sc">\[</span></span>
-<span id="cb66-126"><a href="#cb66-126" aria-hidden="true" tabindex="-1"></a>\text{SE} = \hat\sigma_{\bar x} = \sqrt{\frac{\bar x(1-\bar x)}{n}} <span class="sc">\]</span></span>
+<span id="cb66-125"><a href="#cb66-125" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>SE = <span class="in">`r round(se,4)`</span>$$</span>
+<span id="cb66-126"><a href="#cb66-126" aria-hidden="true" tabindex="-1"></a>\text{SE} = \hat\sigma_{\bar x} = \sqrt{\frac{\bar x(1-\bar x)}{n}} $$</span>
 <span id="cb66-127"><a href="#cb66-127" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>BI: <span class="co">[</span><span class="ot">`r  paste(format(pi + c(-1,1)*qnorm(.975)*se, digits=3), collapse=&quot;, &quot;)`</span><span class="co">]</span></span>
-<span id="cb66-128"><a href="#cb66-128" aria-hidden="true" tabindex="-1"></a><span class="sc">\[</span> <span class="co">[</span><span class="ot">\bar x - z_{\alpha/2} \text{SE}_{\bar x}, \bar x + z_{\alpha/2} \text{SE}_{\bar x}</span><span class="co">]</span><span class="sc">\]</span></span>
+<span id="cb66-128"><a href="#cb66-128" aria-hidden="true" tabindex="-1"></a>$$ <span class="co">[</span><span class="ot">\bar x - z_{\alpha/2} \text{SE}_{\bar x}, \bar x + z_{\alpha/2} \text{SE}_{\bar x}</span><span class="co">]</span>$$</span>
 <span id="cb66-129"><a href="#cb66-129" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb66-130"><a href="#cb66-130" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>0.5 valt niet binnen het 95% BI.</span>
 <span id="cb66-131"><a href="#cb66-131" aria-hidden="true" tabindex="-1"></a></span>
@@ -4389,12 +4392,12 @@ Number of Fisher Scoring iterations: 5</code></pre>
 <span id="cb66-139"><a href="#cb66-139" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb66-140"><a href="#cb66-140" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Dus onder $H_0$ is standaard error op \bar x:</span>
 <span id="cb66-141"><a href="#cb66-141" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb66-142"><a href="#cb66-142" aria-hidden="true" tabindex="-1"></a><span class="sc">\[</span></span>
+<span id="cb66-142"><a href="#cb66-142" aria-hidden="true" tabindex="-1"></a>$$</span>
 <span id="cb66-143"><a href="#cb66-143" aria-hidden="true" tabindex="-1"></a>\text{SE}_{0, \bar x}=\sqrt{\frac{\pi_0 (1-\pi_0)}{n}}</span>
-<span id="cb66-144"><a href="#cb66-144" aria-hidden="true" tabindex="-1"></a><span class="sc">\]</span></span>
+<span id="cb66-144"><a href="#cb66-144" aria-hidden="true" tabindex="-1"></a>$$</span>
 <span id="cb66-145"><a href="#cb66-145" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb66-146"><a href="#cb66-146" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Statistiek</span>
-<span id="cb66-147"><a href="#cb66-147" aria-hidden="true" tabindex="-1"></a><span class="sc">\[</span> z = \frac{\bar x - \pi_0}{\text{SE}_{0, \bar x}}<span class="sc">\]</span></span>
+<span id="cb66-147"><a href="#cb66-147" aria-hidden="true" tabindex="-1"></a>$$ z = \frac{\bar x - \pi_0}{\text{SE}_{0, \bar x}}$$</span>
 <span id="cb66-148"><a href="#cb66-148" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb66-149"><a href="#cb66-149" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Volgt onder de nulhypothese dat er evenveel kans is op een jongen of een meisje ($\pi_0=0.5$) asymptotisch een normaal verdeling: CLT</span>
 <span id="cb66-150"><a href="#cb66-150" aria-hidden="true" tabindex="-1"></a></span>

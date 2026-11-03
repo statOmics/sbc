@@ -687,7 +687,7 @@ Figuur&nbsp;7.6: Meerdere F-verdelingen met een verschillend aantal vrijheidsgra
 <p>In een ANOVA context wordt echter verondersteld dat in <strong>alle</strong> <span class="math inline">\(g\)</span> groepen de variantie van de uitkomsten dezelfde is (de residuele variantie <span class="math inline">\(\sigma^2\)</span>). Indien we dus <span class="math inline">\(S_p^2\)</span> gebruiken, dan is dit niet de meest efficiënte schatter omdat deze niet van alle data gebruik maakt<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a>. We kunnen dus efficiëntie winnen door MSE te gebruiken. Ter herinnering, MSE kan geschreven worden als</p>
 <p><span class="math display">\[\text{MSE}= \sum_{j=1}^g \frac{(n_j-1)S_j^2}{n-g}.\]</span></p>
 <p>De <span class="math inline">\(t\)</span>-testen voor het twee-aan-twee vergelijken van alle gemiddelden worden dus best gebaseerd op</p>
-<p><span class="math display">\[T_{jk} = \frac{\bar{Y}_j-\bar{Y}_k}{\text{MSE}\sqrt{\frac{1}{n_j}+\frac{1}{n_k}}} \sim t_{n-g}.\]</span></p>
+<p><span class="math display">\[T_{jk} = \frac{\bar{Y}_j-\bar{Y}_k}{\textcolor{red}{\sqrt{\text{MSE}}}\sqrt{\frac{1}{n_j}+\frac{1}{n_k}}} \sim t_{n-g}.\]</span></p>
 <p>We zullen hier eerst demonstreren dat het werken met <span class="math inline">\(m\)</span>-testen op het <span class="math inline">\(\alpha\)</span> significantieniveau een foute aanpak is die de kans op een type I fout niet onder controle kan houden. Dit zal aanleiding geven tot een meer algemene definitie van de type I fout.</p>
 <p>Alvorens de denkfout in de naïeve aanpak te demonsteren via simulaties, tonen we hoe de naïeve benadering in zijn werk zou gaan voor het prostacycline voorbeeld.</p>
 <div class="cell">

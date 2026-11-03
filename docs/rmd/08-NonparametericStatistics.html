@@ -2524,7 +2524,7 @@ window.Quarto = {
 <li><p><span class="math inline">\(Y_{1j}\)</span> en <span class="math inline">\(Y_{2j}\)</span> uitkomsten uit respectievelijk groep 1 en 2: <span class="math display">\[Y_{1j} \text{ iid } N(\mu_1,\sigma^2) \;\;\;\text{ en }\;\;\; Y_{2j} \text{ iid } N(\mu_2,\sigma^2).\]</span></p></li>
 <li><p>Onder <span class="math inline">\(H_0:\mu_1=\mu_2\)</span>, wordt dit (stel <span class="math inline">\(\mu=\mu_1=\mu_2\)</span> onder <span class="math inline">\(H_0\)</span>) <span class="math display">\[ Y_{ij} \text{ iid } N(\mu,\sigma^2),\]</span></p></li>
 <li><p>Drukt uit dat alle <span class="math inline">\(n=n_1+n_2\)</span> uitkomsten uit zelfde normale distributie komen en onafhankelijk zijn</p></li>
-<li><p>Laat toe om oorspronkelijke nulhypothese anders te schrijven: [H_0: f_1(y) = f_2(y) y ] met</p>
+<li><p>Laat toe om oorspronkelijke nulhypothese anders te schrijven: <span class="math display">\[H_0: f_1(y) = f_2(y) \text{ voor alle } y \]</span> met</p>
 <ul>
 <li><span class="math inline">\(f_1\)</span> en <span class="math inline">\(f_2\)</span> de verdeling van uitkomsten</li>
 <li>Bijkomende veronderstelling dat <span class="math inline">\(f_1\)</span> en <span class="math inline">\(f_2\)</span> normale verdelingen zijn.</li>
@@ -2552,7 +2552,9 @@ window.Quarto = {
 </div>
 </div>
 <hr>
-<p>De permutatietesten die we ontwikkelen kunnen gebruikt worden voor het testen van [ H_0: F_1=F_2 ;;;;;; H_0:f_1=f_2. ] maar zonder de Normaliteitsveronderstellingen.</p>
+<p>De permutatietesten die we ontwikkelen kunnen gebruikt worden voor het testen van <span class="math display">\[
+  H_0: F_1=F_2 \;\;\;\text{ of }\;\;\; H_0:f_1=f_2.
+\]</span> maar zonder de Normaliteitsveronderstellingen.</p>
 <p>We weten dat onder <span class="math inline">\(H_0\)</span> geldt dat :</p>
 <ul>
 <li>Verdeling van de cholesterolconcentraties gelijk voor hartpatiënten en gezonde personen</li>
@@ -2778,12 +2780,16 @@ cholest &quot;244&quot; &quot;206&quot; &quot;242&quot; &quot;278&quot; &quot;23
 </ul>
 <hr>
 <ul>
-<li><p><span class="math inline">\(R_{ij}=R(Y_{ij})\)</span> is de rank van uitkomst <span class="math inline">\(Y_{ij}\)</span> in de gepoolde steekproef. [ T = <em>{i=1}^{n_1} R(Y</em>{i1}) - <em>{i=1}^{n_2} R(Y</em>{i2}) . ]</p></li>
+<li><p><span class="math inline">\(R_{ij}=R(Y_{ij})\)</span> is de rank van uitkomst <span class="math inline">\(Y_{ij}\)</span> in de gepoolde steekproef. <span class="math display">\[
+T = \frac{1}{n_1}\sum_{i=1}^{n_1} R(Y_{i1}) - \frac{1}{n_2}\sum_{i=1}^{n_2} R(Y_{i2}) .
+\]</span></p></li>
 <li><p>Onder <span class="math inline">\(H_0\)</span> verwachten we dat gemiddelde rank in de eerste groep ongeveer gelijk is aan de gemiddelde rank in de tweede groep en <span class="math inline">\(T\)</span> dicht bij nul.</p></li>
 <li><p>Als <span class="math inline">\(H_1\)</span> waar is dan verwachten we dat gemiddelde ranks verschillen en dus dat <span class="math inline">\(T\)</span> niet dicht bij nul zal liggen.</p></li>
 <li><p>Eigenlijk voldoende om enkel <span class="math display">\[S_1=\sum_{i=1}^{n_1} R(Y_{i1})\]</span>.</p></li>
 <li><p><span class="math inline">\(S_1\)</span> is som van de ranks van observaties uit groep 1 vandaar de naam <em>rank sum test</em>.</p></li>
-<li><p>Want [ S_1+S_2 = = 1+2++ n=n(n+1). ]</p></li>
+<li><p>Want <span class="math display">\[
+S_1+S_2 = \text{som van alle ranks} = 1+2+\cdots + n=\frac{1}{2}n(n+1).
+\]</span></p></li>
 </ul>
 <hr>
 <ul>
@@ -2796,12 +2802,17 @@ cholest &quot;244&quot; &quot;206&quot; &quot;242&quot; &quot;278&quot; &quot;23
 </ul>
 <hr>
 <ul>
-<li><p>Vaak wordt gestandaardiseerde teststatistiek gebruikt [ T = , ]</p></li>
+<li><p>Vaak wordt gestandaardiseerde teststatistiek gebruikt <span class="math display">\[
+T = \frac{S_1-\text{E}_{0}\left[S_1\right]}{\sqrt{\text{Var}_{0}\left[S_1\right]}},
+\]</span></p></li>
 <li><p>met <span class="math inline">\(\text{E}_{0}\left[S_1\right]\)</span> en <span class="math inline">\(\text{Var}_{0}\left[S_1\right]\)</span> de verwachtingswaarde en variantie van <span class="math inline">\(S_1\)</span> onder <span class="math inline">\(H_0\)</span>.</p></li>
 <li><p>Dit zijn dus het gemiddelde en variantie van de permutatienuldistributie van <span class="math inline">\(S_1\)</span>.</p></li>
-<li><p>Onder <span class="math inline">\(H_0\)</span> geldt [ <em>{0}= n_1(n+1) ;;;;;;;; </em>{0}=n_1n_2(n+1). ]</p></li>
-<li><p>Verder kan men onder <span class="math inline">\(H_0\)</span> en als <span class="math inline">\(\min(n_1,n_2)\rightarrow \infty\)</span> opgaat aantonen dat, [ T = N(0,1).<br>
-]</p></li>
+<li><p>Onder <span class="math inline">\(H_0\)</span> geldt <span class="math display">\[
+\text{E}_{0}\left[S_1\right]= \frac{1}{2}n_1(n+1) \;\;\;\;\text{ en }\;\;\;\; \text{Var}_{0}\left[S_1\right]=\frac{1}{12}n_1n_2(n+1).
+\]</span></p></li>
+<li><p>Verder kan men onder <span class="math inline">\(H_0\)</span> en als <span class="math inline">\(\min(n_1,n_2)\rightarrow \infty\)</span> opgaat aantonen dat, <span class="math display">\[
+  T = \frac{S_1-\text{E}_{0}\left[S_1\right]}{\sqrt{\text{Var}_{0}\left[S_1\right]}} \rightarrow N(0,1).  
+\]</span></p></li>
 <li><p>Asymptotisch volgt gestandaardiseerde teststatistiek een standaardnormaal verdeling!</p></li>
 </ul>
 <hr>
@@ -2850,7 +2861,9 @@ alternative hypothesis: true location shift is not equal to 0</code></pre>
 <section id="mann-and-whitney-test" class="level3" data-number="2.3.3">
 <h3 data-number="2.3.3" class="anchored" data-anchor-id="mann-and-whitney-test"><span class="header-section-number">2.3.3</span> Mann and Whitney test</h3>
 <ul>
-<li><p>Mann en Whitney test in afwezigheid van ties: [ U_1 = <em>{i=1}<sup>{n_1}_{k=1}</sup>{n_2} {Y</em>{i1}Y_{k2}}. ]</p></li>
+<li><p>Mann en Whitney test in afwezigheid van ties: <span class="math display">\[
+U_1 = \sum_{i=1}^{n_1}\sum_{k=1}^{n_2} \text{I}\left\{Y_{i1}\geq Y_{k2}\right\}.
+\]</span></p></li>
 <li><p><span class="math inline">\(\text{I}\left\{.\right\}\)</span>: indicator is 1 is als uitdrukking waar is en 0 als dit niet het geval is.</p></li>
 <li><p>U telt hoeveel keer observatie uit groep 1 <span class="math inline">\(\geq\)</span> observatie uit groep 2.</p></li>
 </ul>
@@ -2928,10 +2941,10 @@ alternative hypothesis: true location shift is not equal to 0</code></pre>
 0.96 </code></pre>
 </div>
 </div>
-<p>[] wordt een <strong>probabilistische index</strong> (Engels: <em>probabilistic index</em>) genoemd.</p>
+<p><span class="math display">\[\text{P}\left[Y_1 \geq Y_2\right]\]</span> wordt een <strong>probabilistische index</strong> (Engels: <em>probabilistic index</em>) genoemd.</p>
 <ul>
 <li><p>Kans dat een uitkomst uit groep1 <span class="math inline">\(\geq\)</span> dan uitkomst uit groep 2</p></li>
-<li><p>Onder <span class="math inline">\(H_0\)</span>: [=]</p></li>
+<li><p>Onder <span class="math inline">\(H_0\)</span>: <span class="math display">\[\text{P}\left[Y_1 \geq Y_2\right]=\frac{1}{2}\]</span></p></li>
 </ul>
 <hr>
 <ul>
@@ -2971,7 +2984,7 @@ alternative hypothesis: true location shift is not equal to 0</code></pre>
 <li><p>Zonder locatie-shift veronderstelling blijft de conclusie in termen van de probabilistische index correct!</p></li>
 <li><p>Dus wanneer we geen locatie-shift veronderstellen en een tweezijdige test uitvoeren testen we eigenlijk</p></li>
 </ul>
-<p>[H_0: F_1=F_2 (Y_1 Y_2) .]</p>
+<p><span class="math display">\[H_0: F_1=F_2 \text{ vs P}(Y_1 \geq Y_2) \neq 0.5.\]</span></p>
 <p><strong>Conclusie:</strong> Er is een significant verschil in de distributie van de cholesterolconcentraties bij hartpatiënten 2 dagen na hun hartaanval en gezonde individuen (<span class="math inline">\(p=\)</span> 0.0159). Het is meer waarschijnlijk om een hogere cholesterolconcentraties te observeren hartpatiënten dan bij gezonde individuen. De puntschatting voor deze kans bedraagt 96%.</p>
 <hr>
 </section>
@@ -3092,17 +3105,27 @@ alternative hypothesis: true location shift is not equal to 0</code></pre>
 <h2 data-number="3.2" class="anchored" data-anchor-id="kruskal-wallis-rank-test"><span class="header-section-number">3.2</span> Kruskal-Wallis Rank Test</h2>
 <ul>
 <li><p>De Kruskal-Wallis Rank Test (KW-test) is een niet-parametrisch alternatief voor de ANOVA F-test.</p></li>
-<li><p>klassieke <span class="math inline">\(F\)</span>-teststatistiek kan geschreven worden als [ F = = , ]</p></li>
+<li><p>klassieke <span class="math inline">\(F\)</span>-teststatistiek kan geschreven worden als <span class="math display">\[
+F = \frac{\text{SST}/(g-1)}{\text{SSE}/(n-g)} = \frac{\text{SST}/(g-1)}{(\text{SSTot}-\text{SST})/(n-g)} ,
+  \]</span></p></li>
 <li><p>met <span class="math inline">\(g\)</span> het aantal groepen.</p></li>
 <li><p>SSTot hangt enkel af van uitkomsten <span class="math inline">\(\mathbf{y}\)</span> en zal niet variëren bij permutaties.</p></li>
 <li><p>Voldoende om SST als teststatistiek te gebruiken. <span class="math display">\[\text{SST}=\sum_{j=1}^t n_j(\bar{Y}_j-\bar{Y})^2\]</span></p></li>
 </ul>
 <hr>
 <ul>
-<li>De KW teststatistiek maakt gebruik van SST maar dan gebaseerd op de rank-getransformeerde uitkomsten<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a>, [ = _{j=1}^g n_j ({R}<em>j - {R})^2 = </em>{j=1}^t n_j ({R}_j - )^2 , ]</li>
-<li>met <span class="math inline">\(\bar{R}_j\)</span> het gemiddelde van de ranks in behandelingsgroep <span class="math inline">\(j\)</span>, en <span class="math inline">\(\bar{R}\)</span> het gemiddelde van alle ranks, [ {R} = (1+2++ n) = n(n+1) = . ]</li>
-<li>De KW teststatistiek wordt gegeven door [ KW = _{j=1}^g n_j ({R}_j - )^2. ]</li>
-<li>De factor <span class="math inline">\(\frac{12}{n(n+1)}\)</span> zorgt ervoor dat <span class="math inline">\(KW\)</span> een eenvoudige asymptotische nuldistributie heeft. In het bijzonder, onder <span class="math inline">\(H_0\)</span>, als <span class="math inline">\(\min(n_1,\ldots, n_g)\rightarrow \infty\)</span>, [ KW ^2_{g-1}. ]</li>
+<li>De KW teststatistiek maakt gebruik van SST maar dan gebaseerd op de rank-getransformeerde uitkomsten<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a>, <span class="math display">\[
+  \text{SST} = \sum_{j=1}^g n_j \left(\bar{R}_j - \bar{R}\right)^2 = \sum_{j=1}^t n_j \left(\bar{R}_j - \frac{n+1}{2}\right)^2 ,
+  \]</span></li>
+<li>met <span class="math inline">\(\bar{R}_j\)</span> het gemiddelde van de ranks in behandelingsgroep <span class="math inline">\(j\)</span>, en <span class="math inline">\(\bar{R}\)</span> het gemiddelde van alle ranks, <span class="math display">\[
+\bar{R} = \frac{1}{n}(1+2+\cdots + n) = \frac{1}{n}\frac{1}{2}n(n+1) = \frac{n+1}{2}.
+  \]</span></li>
+<li>De KW teststatistiek wordt gegeven door <span class="math display">\[
+KW = \frac{12}{n(n+1)}  \sum_{j=1}^g n_j \left(\bar{R}_j - \frac{n+1}{2}\right)^2.
+  \]</span></li>
+<li>De factor <span class="math inline">\(\frac{12}{n(n+1)}\)</span> zorgt ervoor dat <span class="math inline">\(KW\)</span> een eenvoudige asymptotische nuldistributie heeft. In het bijzonder, onder <span class="math inline">\(H_0\)</span>, als <span class="math inline">\(\min(n_1,\ldots, n_g)\rightarrow \infty\)</span>, <span class="math display">\[
+KW  \rightarrow \chi^2_{g-1}.
+  \]</span></li>
 </ul>
 <hr>
 <ul>
@@ -3809,7 +3832,7 @@ P value adjustment method: holm </code></pre>
 <span id="cb64-125"><a href="#cb64-125" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb64-126"><a href="#cb64-126" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Drukt uit dat alle $n=n_1+n_2$ uitkomsten uit zelfde normale distributie komen en onafhankelijk zijn</span>
 <span id="cb64-127"><a href="#cb64-127" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Laat toe om oorspronkelijke nulhypothese anders te schrijven:</span>
-<span id="cb64-128"><a href="#cb64-128" aria-hidden="true" tabindex="-1"></a><span class="sc">\[</span>H_0: f_1(y) = f_2(y) \text{ voor alle } y <span class="sc">\]</span></span>
+<span id="cb64-128"><a href="#cb64-128" aria-hidden="true" tabindex="-1"></a>$$H_0: f_1(y) = f_2(y) \text{ voor alle } y $$</span>
 <span id="cb64-129"><a href="#cb64-129" aria-hidden="true" tabindex="-1"></a>met</span>
 <span id="cb64-130"><a href="#cb64-130" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb64-131"><a href="#cb64-131" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>$f_1$ en $f_2$ de verdeling van uitkomsten</span>
@@ -3835,9 +3858,9 @@ P value adjustment method: holm </code></pre>
 <span id="cb64-151"><a href="#cb64-151" aria-hidden="true" tabindex="-1"></a>***</span>
 <span id="cb64-152"><a href="#cb64-152" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb64-153"><a href="#cb64-153" aria-hidden="true" tabindex="-1"></a>De permutatietesten die we ontwikkelen kunnen gebruikt worden voor het testen van</span>
-<span id="cb64-154"><a href="#cb64-154" aria-hidden="true" tabindex="-1"></a><span class="sc">\[</span></span>
+<span id="cb64-154"><a href="#cb64-154" aria-hidden="true" tabindex="-1"></a>$$</span>
 <span id="cb64-155"><a href="#cb64-155" aria-hidden="true" tabindex="-1"></a>  H_0: F_1=F_2 \;\;\;\text{ of }\;\;\; H_0:f_1=f_2.</span>
-<span id="cb64-156"><a href="#cb64-156" aria-hidden="true" tabindex="-1"></a><span class="sc">\]</span></span>
+<span id="cb64-156"><a href="#cb64-156" aria-hidden="true" tabindex="-1"></a>$$</span>
 <span id="cb64-157"><a href="#cb64-157" aria-hidden="true" tabindex="-1"></a>maar zonder de Normaliteitsveronderstellingen.</span>
 <span id="cb64-158"><a href="#cb64-158" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb64-159"><a href="#cb64-159" aria-hidden="true" tabindex="-1"></a>We weten dat onder $H_0$ geldt dat :</span>
@@ -4043,9 +4066,9 @@ P value adjustment method: holm </code></pre>
 <span id="cb64-367"><a href="#cb64-367" aria-hidden="true" tabindex="-1"></a>***</span>
 <span id="cb64-368"><a href="#cb64-368" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb64-369"><a href="#cb64-369" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>$R_{ij}=R(Y_{ij})$ is de rank van uitkomst $Y_{ij}$ in de gepoolde steekproef.</span>
-<span id="cb64-370"><a href="#cb64-370" aria-hidden="true" tabindex="-1"></a><span class="sc">\[</span></span>
+<span id="cb64-370"><a href="#cb64-370" aria-hidden="true" tabindex="-1"></a>$$</span>
 <span id="cb64-371"><a href="#cb64-371" aria-hidden="true" tabindex="-1"></a>  T = \frac{1}{n_1}\sum_{i=1}^{n_1} R(Y_{i1}) - \frac{1}{n_2}\sum_{i=1}^{n_2} R(Y_{i2}) .</span>
-<span id="cb64-372"><a href="#cb64-372" aria-hidden="true" tabindex="-1"></a><span class="sc">\]</span></span>
+<span id="cb64-372"><a href="#cb64-372" aria-hidden="true" tabindex="-1"></a>$$</span>
 <span id="cb64-373"><a href="#cb64-373" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb64-374"><a href="#cb64-374" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Onder $H_0$ verwachten we dat gemiddelde rank in de eerste groep ongeveer gelijk is aan de gemiddelde rank in de tweede groep en $T$ dicht bij nul.</span>
 <span id="cb64-375"><a href="#cb64-375" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Als $H_1$ waar is dan verwachten we dat gemiddelde ranks verschillen en dus dat $T$ niet dicht bij nul zal liggen.</span>
@@ -4056,9 +4079,9 @@ P value adjustment method: holm </code></pre>
 <span id="cb64-380"><a href="#cb64-380" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>$S_1$ is som van de ranks van observaties uit groep 1 vandaar de naam *rank sum test*.</span>
 <span id="cb64-381"><a href="#cb64-381" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb64-382"><a href="#cb64-382" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Want</span>
-<span id="cb64-383"><a href="#cb64-383" aria-hidden="true" tabindex="-1"></a><span class="sc">\[</span></span>
+<span id="cb64-383"><a href="#cb64-383" aria-hidden="true" tabindex="-1"></a>$$</span>
 <span id="cb64-384"><a href="#cb64-384" aria-hidden="true" tabindex="-1"></a>  S_1+S_2 = \text{som van alle ranks} = 1+2+\cdots + n=\frac{1}{2}n(n+1).</span>
-<span id="cb64-385"><a href="#cb64-385" aria-hidden="true" tabindex="-1"></a><span class="sc">\]</span></span>
+<span id="cb64-385"><a href="#cb64-385" aria-hidden="true" tabindex="-1"></a>$$</span>
 <span id="cb64-386"><a href="#cb64-386" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb64-387"><a href="#cb64-387" aria-hidden="true" tabindex="-1"></a>***</span>
 <span id="cb64-388"><a href="#cb64-388" aria-hidden="true" tabindex="-1"></a></span>
@@ -4074,21 +4097,21 @@ P value adjustment method: holm </code></pre>
 <span id="cb64-398"><a href="#cb64-398" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb64-399"><a href="#cb64-399" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb64-400"><a href="#cb64-400" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Vaak wordt gestandaardiseerde teststatistiek gebruikt</span>
-<span id="cb64-401"><a href="#cb64-401" aria-hidden="true" tabindex="-1"></a><span class="sc">\[</span></span>
+<span id="cb64-401"><a href="#cb64-401" aria-hidden="true" tabindex="-1"></a>$$</span>
 <span id="cb64-402"><a href="#cb64-402" aria-hidden="true" tabindex="-1"></a>  T = \frac{S_1-\text{E}_{0}\left[S_1\right]}{\sqrt{\text{Var}_{0}\left<span class="co">[</span><span class="ot">S_1\right</span><span class="co">]</span>}},</span>
-<span id="cb64-403"><a href="#cb64-403" aria-hidden="true" tabindex="-1"></a><span class="sc">\]</span></span>
+<span id="cb64-403"><a href="#cb64-403" aria-hidden="true" tabindex="-1"></a>$$</span>
 <span id="cb64-404"><a href="#cb64-404" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>met $\text{E}_{0}\left[S_1\right]$ en $\text{Var}_{0}\left<span class="co">[</span><span class="ot">S_1\right</span><span class="co">]</span>$ de verwachtingswaarde en variantie van $S_1$ onder $H_0$.</span>
 <span id="cb64-405"><a href="#cb64-405" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Dit zijn dus het gemiddelde en variantie van de permutatienuldistributie van $S_1$.</span>
 <span id="cb64-406"><a href="#cb64-406" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb64-407"><a href="#cb64-407" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Onder $H_0$ geldt</span>
-<span id="cb64-408"><a href="#cb64-408" aria-hidden="true" tabindex="-1"></a> <span class="sc">\[</span></span>
+<span id="cb64-408"><a href="#cb64-408" aria-hidden="true" tabindex="-1"></a> $$</span>
 <span id="cb64-409"><a href="#cb64-409" aria-hidden="true" tabindex="-1"></a>   \text{E}_{0}\left[S_1\right]= \frac{1}{2}n_1(n+1) \;\;\;\;\text{ en }\;\;\;\; \text{Var}_{0}\left<span class="co">[</span><span class="ot">S_1\right</span><span class="co">]</span>=\frac{1}{12}n_1n_2(n+1).</span>
-<span id="cb64-410"><a href="#cb64-410" aria-hidden="true" tabindex="-1"></a> <span class="sc">\]</span></span>
+<span id="cb64-410"><a href="#cb64-410" aria-hidden="true" tabindex="-1"></a> $$</span>
 <span id="cb64-411"><a href="#cb64-411" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb64-412"><a href="#cb64-412" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Verder kan men onder $H_0$  en als $\min(n_1,n_2)\rightarrow \infty$ opgaat aantonen dat,</span>
-<span id="cb64-413"><a href="#cb64-413" aria-hidden="true" tabindex="-1"></a> <span class="sc">\[</span></span>
+<span id="cb64-413"><a href="#cb64-413" aria-hidden="true" tabindex="-1"></a> $$</span>
 <span id="cb64-414"><a href="#cb64-414" aria-hidden="true" tabindex="-1"></a>    T = \frac{S_1-\text{E}_{0}\left[S_1\right]}{\sqrt{\text{Var}_{0}\left<span class="co">[</span><span class="ot">S_1\right</span><span class="co">]</span>}} \rightarrow N(0,1).  </span>
-<span id="cb64-415"><a href="#cb64-415" aria-hidden="true" tabindex="-1"></a> <span class="sc">\]</span></span>
+<span id="cb64-415"><a href="#cb64-415" aria-hidden="true" tabindex="-1"></a> $$</span>
 <span id="cb64-416"><a href="#cb64-416" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb64-417"><a href="#cb64-417" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Asymptotisch volgt gestandaardiseerde teststatistiek een standaardnormaal verdeling!</span>
 <span id="cb64-418"><a href="#cb64-418" aria-hidden="true" tabindex="-1"></a></span>
@@ -4129,9 +4152,9 @@ P value adjustment method: holm </code></pre>
 <span id="cb64-457"><a href="#cb64-457" aria-hidden="true" tabindex="-1"></a><span class="fu">### Mann and Whitney test</span></span>
 <span id="cb64-458"><a href="#cb64-458" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb64-459"><a href="#cb64-459" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Mann en Whitney test in afwezigheid van ties:</span>
-<span id="cb64-460"><a href="#cb64-460" aria-hidden="true" tabindex="-1"></a><span class="sc">\[</span></span>
+<span id="cb64-460"><a href="#cb64-460" aria-hidden="true" tabindex="-1"></a>$$</span>
 <span id="cb64-461"><a href="#cb64-461" aria-hidden="true" tabindex="-1"></a> U_1 = \sum_{i=1}^{n_1}\sum_{k=1}^{n_2} \text{I}\left\{Y_{i1}\geq Y_{k2}\right<span class="sc">\}</span>.</span>
-<span id="cb64-462"><a href="#cb64-462" aria-hidden="true" tabindex="-1"></a><span class="sc">\]</span></span>
+<span id="cb64-462"><a href="#cb64-462" aria-hidden="true" tabindex="-1"></a>$$</span>
 <span id="cb64-463"><a href="#cb64-463" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb64-464"><a href="#cb64-464" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>$\text{I}\left<span class="sc">\{</span>.\right<span class="sc">\}</span>$: indicator is 1 is als  uitdrukking waar is en 0 als dit niet het geval is.</span>
 <span id="cb64-465"><a href="#cb64-465" aria-hidden="true" tabindex="-1"></a></span>
@@ -4200,13 +4223,13 @@ P value adjustment method: holm </code></pre>
 <span id="cb64-536"><a href="#cb64-536" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb64-537"><a href="#cb64-537" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb64-538"><a href="#cb64-538" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb64-539"><a href="#cb64-539" aria-hidden="true" tabindex="-1"></a><span class="sc">\[</span>\text{P}\left<span class="co">[</span><span class="ot">Y_1 \geq Y_2\right</span><span class="co">]</span><span class="sc">\]</span></span>
+<span id="cb64-539"><a href="#cb64-539" aria-hidden="true" tabindex="-1"></a>$$\text{P}\left<span class="co">[</span><span class="ot">Y_1 \geq Y_2\right</span><span class="co">]</span>$$</span>
 <span id="cb64-540"><a href="#cb64-540" aria-hidden="true" tabindex="-1"></a>wordt een **probabilistische index** (Engels: *probabilistic index*) genoemd.</span>
 <span id="cb64-541"><a href="#cb64-541" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb64-542"><a href="#cb64-542" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Kans dat een uitkomst uit groep1 $\geq$ dan uitkomst uit groep 2</span>
 <span id="cb64-543"><a href="#cb64-543" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb64-544"><a href="#cb64-544" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Onder $H_0$:</span>
-<span id="cb64-545"><a href="#cb64-545" aria-hidden="true" tabindex="-1"></a><span class="sc">\[</span>\text{P}\left<span class="co">[</span><span class="ot">Y_1 \geq Y_2\right</span><span class="co">]</span>=\frac{1}{2}<span class="sc">\]</span></span>
+<span id="cb64-545"><a href="#cb64-545" aria-hidden="true" tabindex="-1"></a>$$\text{P}\left<span class="co">[</span><span class="ot">Y_1 \geq Y_2\right</span><span class="co">]</span>=\frac{1}{2}$$</span>
 <span id="cb64-546"><a href="#cb64-546" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb64-547"><a href="#cb64-547" aria-hidden="true" tabindex="-1"></a>***</span>
 <span id="cb64-548"><a href="#cb64-548" aria-hidden="true" tabindex="-1"></a></span>
@@ -4235,7 +4258,7 @@ P value adjustment method: holm </code></pre>
 <span id="cb64-573"><a href="#cb64-573" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb64-574"><a href="#cb64-574" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Dus wanneer we geen locatie-shift veronderstellen en een tweezijdige test uitvoeren testen we eigenlijk</span>
 <span id="cb64-575"><a href="#cb64-575" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb64-576"><a href="#cb64-576" aria-hidden="true" tabindex="-1"></a><span class="sc">\[</span>H_0: F_1=F_2 \text{ vs P}(Y_1 \geq Y_2) \neq 0.5.<span class="sc">\]</span></span>
+<span id="cb64-576"><a href="#cb64-576" aria-hidden="true" tabindex="-1"></a>$$H_0: F_1=F_2 \text{ vs P}(Y_1 \geq Y_2) \neq 0.5.$$</span>
 <span id="cb64-577"><a href="#cb64-577" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb64-578"><a href="#cb64-578" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb64-579"><a href="#cb64-579" aria-hidden="true" tabindex="-1"></a>**Conclusie:** Er is een significant verschil in de distributie van de cholesterolconcentraties bij hartpatiënten 2 dagen na hun hartaanval en gezonde individuen ($p=$ <span class="in">`r format(wTest$p.value,digits=3)`</span>). Het is meer waarschijnlijk om een hogere cholesterolconcentraties te observeren hartpatiënten  dan bij gezonde individuen. De puntschatting voor deze kans bedraagt <span class="in">`r probInd*100`</span>%.</span>
@@ -4317,9 +4340,9 @@ P value adjustment method: holm </code></pre>
 <span id="cb64-657"><a href="#cb64-657" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>De Kruskal-Wallis Rank Test (KW-test) is een niet-parametrisch alternatief voor de ANOVA F-test.  </span>
 <span id="cb64-658"><a href="#cb64-658" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb64-659"><a href="#cb64-659" aria-hidden="true" tabindex="-1"></a><span class="ss">-  </span>klassieke $F$-teststatistiek kan geschreven worden als</span>
-<span id="cb64-660"><a href="#cb64-660" aria-hidden="true" tabindex="-1"></a>  <span class="sc">\[</span></span>
+<span id="cb64-660"><a href="#cb64-660" aria-hidden="true" tabindex="-1"></a>  $$</span>
 <span id="cb64-661"><a href="#cb64-661" aria-hidden="true" tabindex="-1"></a>    F = \frac{\text{SST}/(g-1)}{\text{SSE}/(n-g)} = \frac{\text{SST}/(g-1)}{(\text{SSTot}-\text{SST})/(n-g)} ,</span>
-<span id="cb64-662"><a href="#cb64-662" aria-hidden="true" tabindex="-1"></a>  <span class="sc">\]</span></span>
+<span id="cb64-662"><a href="#cb64-662" aria-hidden="true" tabindex="-1"></a>  $$</span>
 <span id="cb64-663"><a href="#cb64-663" aria-hidden="true" tabindex="-1"></a><span class="ss">-  </span>met $g$ het aantal groepen.</span>
 <span id="cb64-664"><a href="#cb64-664" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb64-665"><a href="#cb64-665" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>SSTot hangt enkel af van uitkomsten $\mathbf{y}$ en zal niet variëren bij permutaties.</span>
@@ -4329,21 +4352,21 @@ P value adjustment method: holm </code></pre>
 <span id="cb64-669"><a href="#cb64-669" aria-hidden="true" tabindex="-1"></a>***</span>
 <span id="cb64-670"><a href="#cb64-670" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb64-671"><a href="#cb64-671" aria-hidden="true" tabindex="-1"></a><span class="ss">-  </span>De KW teststatistiek maakt gebruik van SST maar dan gebaseerd op de rank-getransformeerde uitkomsten^<span class="co">[</span><span class="ot">we veronderstellen afwezigheid van *ties*</span><span class="co">]</span>,</span>
-<span id="cb64-672"><a href="#cb64-672" aria-hidden="true" tabindex="-1"></a>  <span class="sc">\[</span></span>
+<span id="cb64-672"><a href="#cb64-672" aria-hidden="true" tabindex="-1"></a>  $$</span>
 <span id="cb64-673"><a href="#cb64-673" aria-hidden="true" tabindex="-1"></a>     \text{SST} = \sum_{j=1}^g n_j \left(\bar{R}_j - \bar{R}\right)^2 = \sum_{j=1}^t n_j \left(\bar{R}_j - \frac{n+1}{2}\right)^2 ,</span>
-<span id="cb64-674"><a href="#cb64-674" aria-hidden="true" tabindex="-1"></a>  <span class="sc">\]</span></span>
+<span id="cb64-674"><a href="#cb64-674" aria-hidden="true" tabindex="-1"></a>  $$</span>
 <span id="cb64-675"><a href="#cb64-675" aria-hidden="true" tabindex="-1"></a><span class="ss">-  </span>met $\bar{R}_j$ het gemiddelde van de ranks in behandelingsgroep $j$, en $\bar{R}$ het gemiddelde van alle ranks,</span>
-<span id="cb64-676"><a href="#cb64-676" aria-hidden="true" tabindex="-1"></a>  <span class="sc">\[</span></span>
+<span id="cb64-676"><a href="#cb64-676" aria-hidden="true" tabindex="-1"></a>  $$</span>
 <span id="cb64-677"><a href="#cb64-677" aria-hidden="true" tabindex="-1"></a>    \bar{R} = \frac{1}{n}(1+2+\cdots + n) = \frac{1}{n}\frac{1}{2}n(n+1) = \frac{n+1}{2}.</span>
-<span id="cb64-678"><a href="#cb64-678" aria-hidden="true" tabindex="-1"></a>  <span class="sc">\]</span></span>
+<span id="cb64-678"><a href="#cb64-678" aria-hidden="true" tabindex="-1"></a>  $$</span>
 <span id="cb64-679"><a href="#cb64-679" aria-hidden="true" tabindex="-1"></a><span class="ss">-  </span>De KW teststatistiek wordt gegeven door</span>
-<span id="cb64-680"><a href="#cb64-680" aria-hidden="true" tabindex="-1"></a>  <span class="sc">\[</span></span>
+<span id="cb64-680"><a href="#cb64-680" aria-hidden="true" tabindex="-1"></a>  $$</span>
 <span id="cb64-681"><a href="#cb64-681" aria-hidden="true" tabindex="-1"></a>    KW = \frac{12}{n(n+1)}  \sum_{j=1}^g n_j \left(\bar{R}_j - \frac{n+1}{2}\right)^2.</span>
-<span id="cb64-682"><a href="#cb64-682" aria-hidden="true" tabindex="-1"></a>  <span class="sc">\]</span></span>
+<span id="cb64-682"><a href="#cb64-682" aria-hidden="true" tabindex="-1"></a>  $$</span>
 <span id="cb64-683"><a href="#cb64-683" aria-hidden="true" tabindex="-1"></a><span class="ss">-  </span>De factor $\frac{12}{n(n+1)}$ zorgt ervoor dat $KW$ een eenvoudige asymptotische nuldistributie heeft. In het bijzonder, onder $H_0$, als $\min(n_1,\ldots, n_g)\rightarrow \infty$,</span>
-<span id="cb64-684"><a href="#cb64-684" aria-hidden="true" tabindex="-1"></a>  <span class="sc">\[</span></span>
+<span id="cb64-684"><a href="#cb64-684" aria-hidden="true" tabindex="-1"></a>  $$</span>
 <span id="cb64-685"><a href="#cb64-685" aria-hidden="true" tabindex="-1"></a>    KW  \rightarrow \chi^2_{g-1}.</span>
-<span id="cb64-686"><a href="#cb64-686" aria-hidden="true" tabindex="-1"></a>  <span class="sc">\]</span></span>
+<span id="cb64-686"><a href="#cb64-686" aria-hidden="true" tabindex="-1"></a>  $$</span>
 <span id="cb64-687"><a href="#cb64-687" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb64-688"><a href="#cb64-688" aria-hidden="true" tabindex="-1"></a>***</span>
 <span id="cb64-689"><a href="#cb64-689" aria-hidden="true" tabindex="-1"></a></span>

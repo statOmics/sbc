@@ -159,9 +159,9 @@ hier: Verschil in steekproefgemiddelden op basis van in rangorde getransformeerd
 
 Rangen op basis van de gepoolde steekproef (bij samenvoeging van de waarnemingen van de twee groepen): $R_{ij}=R(Y_{ij})$ is de waarnemingsrang  $Y_{ij}$ in de gepoolde steekproef. 
 
-\[
+$$
   T = \frac{1}{n_1}\sum_{i=1}^{n_1} R(Y_{i1}) - \frac{1}{n_2}\sum_{i=1}^{n_2} R(Y_{i2}) .
-\]
+$$
 
 - Onder $H_0$ verwachten we dat de gemiddelde rang van de eerste groep dicht bij die van de tweede groep ligt, dus $T$ is bijna nul.
 
@@ -173,9 +173,9 @@ Rangen op basis van de gepoolde steekproef (bij samenvoeging van de waarnemingen
 - $S_1$ is de som van de rangen van de eerste groep: *rank sum test*.
 
 - Dit geldt omdat 
-\[
+$$
   S_1+S_2 = \text{sum of all ranks} = 1+2+\cdots + n=\frac{1}{2}n(n+1).
-\]
+$$
 
 
 - $S_1$ (of $S_2$) is een goede test statistiek
@@ -192,21 +192,21 @@ Rangen op basis van de gepoolde steekproef (bij samenvoeging van de waarnemingen
 ## Standardized statistic 
 
 Vaak wordt de gestandaardiseerde teststatistiek gebruikt
-\[
+$$
   T = \frac{S_1-\text{E}_{0}\left[S_1\right]}{\sqrt{\text{Var}_{0}\left[S_1\right]}},
-\]
+$$
 
 - met $\text{E}_{0}\left[S_1\right]$ en $\text{Var}_{0}\left[S_1\right]$ het verwachte gemiddelde en de variantie van S1 onder $H_0$. 
 
 - Onder $H_0$
- \[
+ $$
    \text{E}_{0}\left[S_1\right]= \frac{1}{2}n_1(n+1) \;\;\;\;\text{ en }\;\;\;\; \text{Var}_{0}\left[S_1\right]=\frac{1}{12}n_1n_2(n+1).
- \]
+ $$
 
 - Onder $H_0$ en wanneer $\min(n_1,n_2)\rightarrow \infty$
- \[
+ $$
     T = \frac{S_1-\text{E}_{0}\left[S_1\right]}{\sqrt{\text{Var}_{0}\left[S_1\right]}} \rightarrow N(0,1).  
- \]
+ $$
 
 Asymptotisch volgt de gestandaardiseerde statistiek een standaard normale verdeling!
 
@@ -238,9 +238,9 @@ S2
 
 ## Mann and Whitney test
 Mann and Whitney test in afwezigheid van gedeelde plaatsen:
-\[
+$$
  U_1 = \sum_{i=1}^{n_1}\sum_{k=1}^{n_2} \text{I}\left\{Y_{i1}\geq Y_{k2}\right\}.
-\]
+$$
 
 - met $\text{I}\left\{.\right\}$ een indicator die gelijk is aan 1 als de uitdrukking waar is en anders nul.
 
@@ -312,7 +312,7 @@ Zonder de aanname van locatieverschuiving blijft de conclusie in termen van de p
 
   - Dus als we niet uitgaan van locatieverschuiving, testen we op
 
-\[H_0: F_1=F_2 \text{ vs } H_1: P[Y_1 \geq Y_2] \neq 0.5.\]
+$$H_0: F_1=F_2 \text{ vs } H_1: P[Y_1 \geq Y_2] \neq 0.5.$$
 
 
 ## Conclusie

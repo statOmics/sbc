@@ -233,11 +233,11 @@
 \newcommand*\listoflistings{\listof{codelisting}{Lijst van listings}}
 \usepackage{amsthm}
 \theoremstyle{definition}
-\newtheorem{exercise}{Oefening}[chapter]
-\theoremstyle{definition}
 \newtheorem{definition}{Definitie}[chapter]
 \theoremstyle{definition}
 \newtheorem{example}{Voorbeeld}[chapter]
+\theoremstyle{definition}
+\newtheorem{exercise}{Oefening}[chapter]
 \theoremstyle{remark}
 \AtBeginDocument{\renewcommand*{\proofname}{Bewijs}}
 \newtheorem*{remark}{Opmerking}
@@ -268,7 +268,7 @@
 
 \title{Cursus Statistiek 2026-2027}
 \author{Lieven Clement}
-\date{2026-10-08}
+\date{2026-11-03}
 \begin{document}
 \frontmatter
 \maketitle
@@ -350,6 +350,13 @@ Lieven, September 2020
 \markboth{Links}{Links}
 
 \begin{itemize}
+\item
+  Erratum. Vlak voor en gedurende het academiejaar werden een aantal
+  foutjes opgemerkt in de cursus. De pdf en de html bestanden op de
+  cursus site zijn inmiddels aangepast. Via het erratum bestand
+  \url{https://statomics.github.io/sbc/rmd/erratum.html} kan je
+  makkelijk zien wat aangepast werd zodat je dit kan overnemen in de
+  afgedrukte cursus.
 \item
   Een html versie van de cursus is beschikbaar op
   \url{https://statomics.github.io/sbc/} waardoor alle voorbeelden en
@@ -3582,7 +3589,8 @@ estimates) en noteren ze als volgt: \(\hat \mu\) en \(\hat \sigma^2\).
   De Bernoulli verdeling heeft een parameter: het gemiddelde \(\pi\).
 \item
   We kunnen \(\pi\) schatten op basis van de steekproef door het
-  steekproefgemiddelde te berekenen \(\bar x = \sum\limits_{i=1}^n x_i\)
+  steekproefgemiddelde te berekenen
+  \(\bar x = \dfrac{1}{n}\sum\limits_{i=1}^n x_i\)
 \item
   Merk op dat het steekproefgemiddelde zelf een toevallig veranderlijke
   is! Het wijzigt ook van steekproef tot steekproef!
@@ -15173,7 +15181,7 @@ herinnering, MSE kan geschreven worden als
 De \(t\)-testen voor het twee-aan-twee vergelijken van alle gemiddelden
 worden dus best gebaseerd op
 
-\[T_{jk} = \frac{\bar{Y}_j-\bar{Y}_k}{\text{MSE}\sqrt{\frac{1}{n_j}+\frac{1}{n_k}}} \sim t_{n-g}.\]
+\[T_{jk} = \frac{\bar{Y}_j-\bar{Y}_k}{\textcolor{red}{\sqrt{\text{MSE}}}\sqrt{\frac{1}{n_j}+\frac{1}{n_k}}} \sim t_{n-g}.\]
 
 We zullen hier eerst demonstreren dat het werken met \(m\)-testen op het
 \(\alpha\) significantieniveau een foute aanpak is die de kans op een

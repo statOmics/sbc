@@ -423,7 +423,7 @@ $$\text{MSE}= \sum_{j=1}^g \frac{(n_j-1)S_j^2}{n-g}.$$
 
 De $t$-testen voor het twee-aan-twee vergelijken van alle gemiddelden worden dus best gebaseerd op
 
-$$T_{jk} = \frac{\bar{Y}_j-\bar{Y}_k}{\text{MSE}\sqrt{\frac{1}{n_j}+\frac{1}{n_k}}} \sim t_{n-g}.$$
+$$T_{jk} = \frac{\bar{Y}_j-\bar{Y}_k}{\textcolor{red}{\sqrt{\text{MSE}}}\sqrt{\frac{1}{n_j}+\frac{1}{n_k}}} \sim t_{n-g}.$$
 
 We zullen hier eerst demonstreren dat het werken met $m$-testen op het $\alpha$ significantieniveau  een foute aanpak is die de kans op een type I fout niet onder controle kan houden. Dit zal aanleiding geven tot een meer algemene definitie van de type I fout.
 

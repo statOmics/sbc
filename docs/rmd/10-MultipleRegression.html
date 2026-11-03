@@ -2533,7 +2533,7 @@ Y_i =\beta_0 + \beta_v X_{iv} +\beta_{w} X_{iw} \beta_{s}X_{is}+ \epsilon_i
 <ol type="1">
 <li>de verwachte uitkomst te voorspellen voor subjecten gegeven hun waarden <span class="math inline">\(x_1,...,x_{p-1}\)</span> voor de predictoren.</li>
 </ol>
-<p>[ E[YX_1=x_1, X_{p-1}=x_{p-1}]=<em>0+<em>1x_1+…+</em>{p-1}x</em>{p-1}]</p>
+<p><span class="math display">\[ E[Y\vert X_1=x_1, \ldots X_{p-1}=x_{p-1}]=\hat{\beta}_0+\hat{\beta}_1x_1+...+\hat{\beta}_{p-1}x_{p-1}\]</span></p>
 <ol start="2" type="1">
 <li>Verschilt gemiddelde uitkomst tussen 2 groepen subjecten die <span class="math inline">\(\delta\)</span> eenheden verschillen in een verklarende variabele <span class="math inline">\(X_j\)</span> maar dezelfde waarden hebben voor alle andere variabelen <span class="math inline">\(\{X_k,k=1,...,p,k\ne j\}\)</span>.</li>
 </ol>
@@ -2957,7 +2957,11 @@ F-statistic: 51.99 on 3 and 93 DF,  p-value: &lt; 2.2e-16</code></pre>
 \]</span> met <span class="math inline">\(\epsilon_i\text{ iid } N(0,\sigma_1^{2})\)</span>, en <span class="math display">\[
 Y_i = \beta_0+\beta_1 x_{i1}+\beta_2 x_{i2} + \epsilon_i,
 \]</span> met <span class="math inline">\(\epsilon_i\text{ iid } N(0,\sigma_2^{2})\)</span>.</p>
-<p>Voor het eerste (gereduceerde) model geldt de decompositie [ = _1 + _1 ] en voor het tweede (niet-gereduceerde) model [ = _2 + _2 ] (SSTot is uiteraard dezelfde in beide modellen omdat dit niet afhangt van het regressiemodel).</p>
+<p>Voor het eerste (gereduceerde) model geldt de decompositie <span class="math display">\[
+  \text{SSTot} = \text{SSR}_1 + \text{SSE}_1
+\]</span> en voor het tweede (niet-gereduceerde) model <span class="math display">\[
+  \text{SSTot} = \text{SSR}_2 + \text{SSE}_2
+\]</span> (SSTot is uiteraard dezelfde in beide modellen omdat dit niet afhangt van het regressiemodel).</p>
 <hr>
 <p><strong>Definitie extra kwadratensom</strong> De <em>extra kwadratensom</em> (Engels: <em>extra sum of squares</em>) van predictor <span class="math inline">\(x_2\)</span> t.o.v. het model met enkel <span class="math inline">\(x_1\)</span> als predictor wordt gegeven door <span class="math display">\[
   \text{SSR}_{2\mid 1} = \text{SSE}_1-\text{SSE}_2=\text{SSR}_2-\text{SSR}_1.
@@ -3134,7 +3138,7 @@ F-statistic: 39.05 on 4 and 92 DF,  p-value: &lt; 2.2e-16</code></pre>
 <hr>
 <section id="variance-inflation-factor-vif" class="level3" data-number="5.1.1">
 <h3 data-number="5.1.1" class="anchored" data-anchor-id="variance-inflation-factor-vif"><span class="header-section-number">5.1.1</span> Variance inflation factor (VIF)</h3>
-<p>Voor de <span class="math inline">\(j\)</span>-de parameter in het regressiemodel gedefinieerd wordt als [_j=(1-R_j<sup>2)</sup>{-1}]</p>
+<p>Voor de <span class="math inline">\(j\)</span>-de parameter in het regressiemodel gedefinieerd wordt als <span class="math display">\[\textrm{VIF}_j=\left(1-R_j^2\right)^{-1}\]</span></p>
 <ul>
 <li>In deze uitdrukking stelt <span class="math inline">\(R_j^2\)</span> de meervoudige determinatiecoëfficiënt voor van een lineaire regressie van de <span class="math inline">\(j\)</span>-de predictor op alle andere predictoren in het model.</li>
 <li>VIF is 1 als <span class="math inline">\(j\)</span>-de predictor niet lineair geassocieerd is met de andere predictoren in het model.</li>
@@ -3253,7 +3257,7 @@ F-statistic: 880.7 on 2 and 17 DF,  p-value: &lt; 2.2e-16</code></pre>
 <h3 data-number="5.2.1" class="anchored" data-anchor-id="cooks-distance"><span class="header-section-number">5.2.1</span> Cook’s distance</h3>
 <ul>
 <li>Een meer rechtstreekse maat om de invloed van elke observatie op de regressie-analyse uit te drukken</li>
-<li>Cook’s distance voor <span class="math inline">\(i\)</span>-de observatie is een diagnostische maat voor de invloed van die observatie op alle predicties of voor haar invloed op <em>alle</em> geschatte parameters. [D_i=]</li>
+<li>Cook’s distance voor <span class="math inline">\(i\)</span>-de observatie is een diagnostische maat voor de invloed van die observatie op alle predicties of voor haar invloed op <em>alle</em> geschatte parameters. <span class="math display">\[D_i=\frac{\sum_{j=1}^n(\hat{Y}_j-\hat{Y}_{j(i)})^2}{p\textrm{MSE}}\]</span></li>
 <li>Als Cook’s distance <span class="math inline">\(D_i\)</span> groot is, dan heeft de <span class="math inline">\(i\)</span>-de observatie een grote invloed op de predicties en geschatte parameters.</li>
 <li>Extreme Cook’s distance als het het 50% percentiel van de <span class="math inline">\(F_{p,n-p}\)</span>-verdeling overschrijdt.</li>
 </ul>
@@ -3411,7 +3415,7 @@ F-statistic: 880.7 on 2 and 17 DF,  p-value: &lt; 2.2e-16</code></pre>
 </div>
 <p>Na het herschalen van de residuen a.d.h.v. de standard deviatie (vermenigvuldigen met vierkantswortel van het gewicht) zijn de geschaalde residuen homoscedastisch.</p>
 <p>De parameters worden geschat door de gewogen kleinste kwadraten techniek.</p>
-<p>[ SSE = _{i=1}^n w_i e_i^2]</p>
+<p><span class="math display">\[ SSE = \sum\limits_{i=1}^n w_i e_i^2\]</span></p>
 <p>met <span class="math inline">\(w_i = 1/\hat \sigma^2_i\)</span>.</p>
 <p>De gewogen regressie zal dus correct rekening houden met heteroscedasticiteit.</p>
 <div class="cell">
@@ -3456,9 +3460,9 @@ F-statistic: 449.3 on 3 and 4828 DF,  p-value: &lt; 2.2e-16</code></pre>
 </div>
 <p>De onderzoeksvragen vertalen zich in de volgende nullhypotheses:</p>
 <ol type="1">
-<li><p>Associatie tussen bloeddruk en leeftijd bij de vrouwen? [H_0: <em> = 0 H_1: </em> ]</p></li>
-<li><p>Associatie tussen bloeddruk en leeftijd bij de mannen? [H_0: <em> + </em> = 0 H_1: <em> + </em> ]</p></li>
-<li><p>Is de Associatie tussen bloeddruk en leeftijd verschillend bij mannen en vrouwen? [H_0: <em> = 0 H_1: </em> ]</p></li>
+<li><p>Associatie tussen bloeddruk en leeftijd bij de vrouwen? <span class="math display">\[H_0: \beta_\text{Age} = 0 \text{ vs } H_1: \beta_\text{Age} \neq 0 \]</span></p></li>
+<li><p>Associatie tussen bloeddruk en leeftijd bij de mannen? <span class="math display">\[H_0: \beta_\text{Age} + \beta_\text{Age:Gendermale} = 0 \text{ vs } H_1: \beta_\text{Age} + \beta_\text{Age:Gendermale} \neq 0 \]</span></p></li>
+<li><p>Is de Associatie tussen bloeddruk en leeftijd verschillend bij mannen en vrouwen? <span class="math display">\[H_0: \beta_\text{Age:Gendermale} = 0 \text{ vs } H_1: \beta_\text{Age:Gendermale} \neq 0 \]</span></p></li>
 </ol>
 <ul>
 <li>We kunnen onderzoeksvraag 1 en 3 onmiddelijk toetsen o.b.v. de model output.</li>
@@ -3469,11 +3473,13 @@ F-statistic: 449.3 on 3 and 4828 DF,  p-value: &lt; 2.2e-16</code></pre>
 <ol type="1">
 <li>We toetsen eerste de omnibus hypothese dat er geen associatie is tussen leeftijd en de bloeddruk.</li>
 </ol>
-<p>[ H_0: <em> = </em> + <em> = </em> = 0 ]</p>
+<p><span class="math display">\[ H_0: \beta_\text{Age} = \beta_\text{Age} + \beta_\text{Age:Gendermale} = \beta_\text{Age:Gendermale} = 0
+\]</span></p>
 <ul>
 <li>Dat vereenvoudigt zich tot het toetsen dat</li>
 </ul>
-<p>[ H_0: <em> = </em> = 0 ]</p>
+<p><span class="math display">\[ H_0: \beta_\text{Age} = \beta_\text{Age:Gendermale} = 0
+\]</span></p>
 <ul>
 <li>Wat we kunnen evalueren door twee modellen te vergelijken. Een model met enkel het gender effect en volledige model met Gender, Age en Gender x Age interactie.</li>
 </ul>
@@ -4115,7 +4121,7 @@ Age:Gendermale == 0       -0.1911  -0.2472 -0.1351</code></pre>
 <span id="cb48-107"><a href="#cb48-107" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb48-108"><a href="#cb48-108" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>de verwachte uitkomst te voorspellen voor subjecten gegeven hun waarden $x_1,...,x_{p-1}$ voor de predictoren.</span>
 <span id="cb48-109"><a href="#cb48-109" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb48-110"><a href="#cb48-110" aria-hidden="true" tabindex="-1"></a><span class="sc">\[</span> E<span class="co">[</span><span class="ot">Y\vert X_1=x_1, \ldots X_{p-1}=x_{p-1}</span><span class="co">]</span>=\hat{\beta}_0+\hat{\beta}_1x_1+...+\hat{\beta}_{p-1}x_{p-1}<span class="sc">\]</span></span>
+<span id="cb48-110"><a href="#cb48-110" aria-hidden="true" tabindex="-1"></a>$$ E<span class="co">[</span><span class="ot">Y\vert X_1=x_1, \ldots X_{p-1}=x_{p-1}</span><span class="co">]</span>=\hat{\beta}_0+\hat{\beta}_1x_1+...+\hat{\beta}_{p-1}x_{p-1}$$</span>
 <span id="cb48-111"><a href="#cb48-111" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb48-112"><a href="#cb48-112" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>Verschilt gemiddelde uitkomst tussen 2 groepen subjecten die $\delta$ eenheden verschillen in een verklarende variabele $X_j$ maar dezelfde waarden hebben voor alle andere variabelen $<span class="sc">\{</span>X_k,k=1,...,p,k\ne j<span class="sc">\}</span>$.</span>
 <span id="cb48-113"><a href="#cb48-113" aria-hidden="true" tabindex="-1"></a></span>
@@ -4545,13 +4551,13 @@ Age:Gendermale == 0       -0.1911  -0.2472 -0.1351</code></pre>
 <span id="cb48-553"><a href="#cb48-553" aria-hidden="true" tabindex="-1"></a>met $\epsilon_i\text{ iid } N(0,\sigma_2^{2})$.</span>
 <span id="cb48-554"><a href="#cb48-554" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb48-555"><a href="#cb48-555" aria-hidden="true" tabindex="-1"></a>Voor het eerste (gereduceerde) model geldt de decompositie</span>
-<span id="cb48-556"><a href="#cb48-556" aria-hidden="true" tabindex="-1"></a><span class="sc">\[</span></span>
+<span id="cb48-556"><a href="#cb48-556" aria-hidden="true" tabindex="-1"></a>$$</span>
 <span id="cb48-557"><a href="#cb48-557" aria-hidden="true" tabindex="-1"></a>  \text{SSTot} = \text{SSR}_1 + \text{SSE}_1</span>
-<span id="cb48-558"><a href="#cb48-558" aria-hidden="true" tabindex="-1"></a><span class="sc">\]</span></span>
+<span id="cb48-558"><a href="#cb48-558" aria-hidden="true" tabindex="-1"></a>$$</span>
 <span id="cb48-559"><a href="#cb48-559" aria-hidden="true" tabindex="-1"></a>en voor het tweede (niet-gereduceerde) model</span>
-<span id="cb48-560"><a href="#cb48-560" aria-hidden="true" tabindex="-1"></a><span class="sc">\[</span></span>
+<span id="cb48-560"><a href="#cb48-560" aria-hidden="true" tabindex="-1"></a>$$</span>
 <span id="cb48-561"><a href="#cb48-561" aria-hidden="true" tabindex="-1"></a>  \text{SSTot} = \text{SSR}_2 + \text{SSE}_2</span>
-<span id="cb48-562"><a href="#cb48-562" aria-hidden="true" tabindex="-1"></a><span class="sc">\]</span></span>
+<span id="cb48-562"><a href="#cb48-562" aria-hidden="true" tabindex="-1"></a>$$</span>
 <span id="cb48-563"><a href="#cb48-563" aria-hidden="true" tabindex="-1"></a>(SSTot is uiteraard dezelfde in beide modellen omdat dit niet afhangt van het regressiemodel).</span>
 <span id="cb48-564"><a href="#cb48-564" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb48-565"><a href="#cb48-565" aria-hidden="true" tabindex="-1"></a>***</span>
@@ -4715,7 +4721,7 @@ Age:Gendermale == 0       -0.1911  -0.2472 -0.1351</code></pre>
 <span id="cb48-727"><a href="#cb48-727" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb48-728"><a href="#cb48-728" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb48-729"><a href="#cb48-729" aria-hidden="true" tabindex="-1"></a>Voor de $j$-de parameter in het regressiemodel gedefinieerd wordt als</span>
-<span id="cb48-730"><a href="#cb48-730" aria-hidden="true" tabindex="-1"></a><span class="sc">\[</span>\textrm{VIF}_j=\left(1-R_j^2\right)^{-1}<span class="sc">\]</span></span>
+<span id="cb48-730"><a href="#cb48-730" aria-hidden="true" tabindex="-1"></a>$$\textrm{VIF}_j=\left(1-R_j^2\right)^{-1}$$</span>
 <span id="cb48-731"><a href="#cb48-731" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb48-732"><a href="#cb48-732" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>In deze uitdrukking stelt $R_j^2$ de meervoudige determinatiecoëfficiënt voor van een lineaire regressie van de $j$-de predictor op alle andere predictoren in het model.</span>
 <span id="cb48-733"><a href="#cb48-733" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>VIF is 1 als $j$-de predictor niet lineair geassocieerd is met de andere predictoren in het model.</span>
@@ -4816,7 +4822,7 @@ Age:Gendermale == 0       -0.1911  -0.2472 -0.1351</code></pre>
 <span id="cb48-832"><a href="#cb48-832" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb48-833"><a href="#cb48-833" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Een meer rechtstreekse maat om de invloed van elke observatie op de regressie-analyse uit te drukken</span>
 <span id="cb48-834"><a href="#cb48-834" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Cook&#39;s distance voor $i$-de observatie is een diagnostische maat voor de invloed van die observatie op alle predicties of voor haar invloed  op *alle* geschatte parameters.</span>
-<span id="cb48-835"><a href="#cb48-835" aria-hidden="true" tabindex="-1"></a><span class="sc">\[</span>D_i=\frac{\sum_{j=1}^n(\hat{Y}_j-\hat{Y}_{j(i)})^2}{p\textrm{MSE}}<span class="sc">\]</span></span>
+<span id="cb48-835"><a href="#cb48-835" aria-hidden="true" tabindex="-1"></a>$$D_i=\frac{\sum_{j=1}^n(\hat{Y}_j-\hat{Y}_{j(i)})^2}{p\textrm{MSE}}$$</span>
 <span id="cb48-836"><a href="#cb48-836" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Als Cook&#39;s distance $D_i$ groot is, dan heeft de $i$-de observatie een grote invloed op de predicties en geschatte parameters.</span>
 <span id="cb48-837"><a href="#cb48-837" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Extreme Cook&#39;s distance als het het 50\% percentiel van de $F_{p,n-p}$-verdeling overschrijdt.</span>
 <span id="cb48-838"><a href="#cb48-838" aria-hidden="true" tabindex="-1"></a></span>
@@ -4950,7 +4956,7 @@ Age:Gendermale == 0       -0.1911  -0.2472 -0.1351</code></pre>
 <span id="cb48-976"><a href="#cb48-976" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb48-977"><a href="#cb48-977" aria-hidden="true" tabindex="-1"></a>De parameters worden geschat door de gewogen kleinste kwadraten techniek.</span>
 <span id="cb48-978"><a href="#cb48-978" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb48-979"><a href="#cb48-979" aria-hidden="true" tabindex="-1"></a><span class="sc">\[</span> SSE = \sum\limits_{i=1}^n w_i e_i^2<span class="sc">\]</span></span>
+<span id="cb48-979"><a href="#cb48-979" aria-hidden="true" tabindex="-1"></a>$$ SSE = \sum\limits_{i=1}^n w_i e_i^2$$</span>
 <span id="cb48-980"><a href="#cb48-980" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb48-981"><a href="#cb48-981" aria-hidden="true" tabindex="-1"></a>met $w_i = 1/\hat \sigma^2_i$.</span>
 <span id="cb48-982"><a href="#cb48-982" aria-hidden="true" tabindex="-1"></a></span>
@@ -4970,11 +4976,11 @@ Age:Gendermale == 0       -0.1911  -0.2472 -0.1351</code></pre>
 <span id="cb48-1000"><a href="#cb48-1000" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb48-1001"><a href="#cb48-1001" aria-hidden="true" tabindex="-1"></a>De onderzoeksvragen vertalen zich in de volgende nullhypotheses:</span>
 <span id="cb48-1002"><a href="#cb48-1002" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb48-1003"><a href="#cb48-1003" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>Associatie tussen bloeddruk en leeftijd bij de vrouwen? <span class="sc">\[</span>H_0: \beta_\text{Age} = 0 \text{ vs } H_1: \beta_\text{Age} \neq 0 <span class="sc">\]</span></span>
+<span id="cb48-1003"><a href="#cb48-1003" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>Associatie tussen bloeddruk en leeftijd bij de vrouwen? $$H_0: \beta_\text{Age} = 0 \text{ vs } H_1: \beta_\text{Age} \neq 0 $$</span>
 <span id="cb48-1004"><a href="#cb48-1004" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb48-1005"><a href="#cb48-1005" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>Associatie tussen bloeddruk en leeftijd bij de mannen? <span class="sc">\[</span>H_0: \beta_\text{Age} + \beta_\text{Age:Gendermale} = 0 \text{ vs } H_1: \beta_\text{Age} + \beta_\text{Age:Gendermale} \neq 0 <span class="sc">\]</span></span>
+<span id="cb48-1005"><a href="#cb48-1005" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>Associatie tussen bloeddruk en leeftijd bij de mannen? $$H_0: \beta_\text{Age} + \beta_\text{Age:Gendermale} = 0 \text{ vs } H_1: \beta_\text{Age} + \beta_\text{Age:Gendermale} \neq 0 $$</span>
 <span id="cb48-1006"><a href="#cb48-1006" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb48-1007"><a href="#cb48-1007" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>Is de Associatie tussen bloeddruk en leeftijd verschillend bij mannen en vrouwen? <span class="sc">\[</span>H_0: \beta_\text{Age:Gendermale} = 0 \text{ vs } H_1: \beta_\text{Age:Gendermale} \neq 0 <span class="sc">\]</span></span>
+<span id="cb48-1007"><a href="#cb48-1007" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>Is de Associatie tussen bloeddruk en leeftijd verschillend bij mannen en vrouwen? $$H_0: \beta_\text{Age:Gendermale} = 0 \text{ vs } H_1: \beta_\text{Age:Gendermale} \neq 0 $$</span>
 <span id="cb48-1008"><a href="#cb48-1008" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb48-1009"><a href="#cb48-1009" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb48-1010"><a href="#cb48-1010" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>We kunnen onderzoeksvraag 1 en 3 onmiddelijk toetsen o.b.v. de model output.</span>
@@ -4985,13 +4991,13 @@ Age:Gendermale == 0       -0.1911  -0.2472 -0.1351</code></pre>
 <span id="cb48-1015"><a href="#cb48-1015" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb48-1016"><a href="#cb48-1016" aria-hidden="true" tabindex="-1"></a><span class="ss">1.  </span>We toetsen eerste de omnibus hypothese dat er geen associatie is tussen leeftijd en de bloeddruk.</span>
 <span id="cb48-1017"><a href="#cb48-1017" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb48-1018"><a href="#cb48-1018" aria-hidden="true" tabindex="-1"></a><span class="sc">\[</span> H_0: \beta_\text{Age} = \beta_\text{Age} + \beta_\text{Age:Gendermale} = \beta_\text{Age:Gendermale} = 0</span>
-<span id="cb48-1019"><a href="#cb48-1019" aria-hidden="true" tabindex="-1"></a><span class="sc">\]</span></span>
+<span id="cb48-1018"><a href="#cb48-1018" aria-hidden="true" tabindex="-1"></a>$$ H_0: \beta_\text{Age} = \beta_\text{Age} + \beta_\text{Age:Gendermale} = \beta_\text{Age:Gendermale} = 0</span>
+<span id="cb48-1019"><a href="#cb48-1019" aria-hidden="true" tabindex="-1"></a>$$</span>
 <span id="cb48-1020"><a href="#cb48-1020" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb48-1021"><a href="#cb48-1021" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Dat vereenvoudigt zich tot het toetsen dat</span>
 <span id="cb48-1022"><a href="#cb48-1022" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb48-1023"><a href="#cb48-1023" aria-hidden="true" tabindex="-1"></a><span class="sc">\[</span> H_0: \beta_\text{Age} = \beta_\text{Age:Gendermale} = 0</span>
-<span id="cb48-1024"><a href="#cb48-1024" aria-hidden="true" tabindex="-1"></a><span class="sc">\]</span></span>
+<span id="cb48-1023"><a href="#cb48-1023" aria-hidden="true" tabindex="-1"></a>$$ H_0: \beta_\text{Age} = \beta_\text{Age:Gendermale} = 0</span>
+<span id="cb48-1024"><a href="#cb48-1024" aria-hidden="true" tabindex="-1"></a>$$</span>
 <span id="cb48-1025"><a href="#cb48-1025" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb48-1026"><a href="#cb48-1026" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Wat we kunnen evalueren door twee modellen te vergelijken. Een model met enkel het gender effect en volledige model met Gender, Age en Gender x Age interactie.</span>
 <span id="cb48-1027"><a href="#cb48-1027" aria-hidden="true" tabindex="-1"></a></span>

@@ -406,7 +406,7 @@ In ANOVA context veronderstellen we dat variantie in  **alle** $g$ groepen dezel
 $$\text{MSE}= \sum_{j=1}^g \frac{(n_j-1)S_j^2}{n-g}$$
 
 - De $t$-testen worden dus best gebaseerd op
-$$T_{jk} = \frac{\bar{Y}_j-\bar{Y}_k}{\text{MSE}\sqrt{\frac{1}{n_j}+\frac{1}{n_k}}} \sim t_{n-g}.$$
+$$T_{jk} = \frac{\bar{Y}_j-\bar{Y}_k}{\textcolor{red}{\sqrt{\text{MSE}}}\sqrt{\frac{1}{n_j}+\frac{1}{n_k}}} \sim t_{n-g}.$$
 
 ***
 

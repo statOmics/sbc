@@ -105,7 +105,7 @@ Model staat toe om:
 
 1. de verwachte uitkomst te voorspellen voor subjecten gegeven hun waarden $x_1,...,x_{p-1}$ voor de predictoren.
 
-\[ E[Y\vert X_1=x_1, \ldots X_{p-1}=x_{p-1}]=\hat{\beta}_0+\hat{\beta}_1x_1+...+\hat{\beta}_{p-1}x_{p-1}\]
+$$ E[Y\vert X_1=x_1, \ldots X_{p-1}=x_{p-1}]=\hat{\beta}_0+\hat{\beta}_1x_1+...+\hat{\beta}_{p-1}x_{p-1}$$
 
 2. Verschilt gemiddelde uitkomst tussen 2 groepen subjecten die $\delta$ eenheden verschillen in een verklarende variabele $X_j$ maar dezelfde waarden hebben voor alle andere variabelen $\{X_k,k=1,...,p,k\ne j\}$.
 
@@ -535,13 +535,13 @@ $$
 met $\epsilon_i\text{ iid } N(0,\sigma_2^{2})$.
 
 Voor het eerste (gereduceerde) model geldt de decompositie
-\[
+$$
   \text{SSTot} = \text{SSR}_1 + \text{SSE}_1
-\]
+$$
 en voor het tweede (niet-gereduceerde) model
-\[
+$$
   \text{SSTot} = \text{SSR}_2 + \text{SSE}_2
-\]
+$$
 (SSTot is uiteraard dezelfde in beide modellen omdat dit niet afhangt van het regressiemodel).
 
 ***
@@ -705,7 +705,7 @@ cor(cbind(prostate$lcavol,prostate$lweight,prostate$lcavol*prostate$lweight))
 
 
 Voor de $j$-de parameter in het regressiemodel gedefinieerd wordt als
-\[\textrm{VIF}_j=\left(1-R_j^2\right)^{-1}\]
+$$\textrm{VIF}_j=\left(1-R_j^2\right)^{-1}$$
 
 - In deze uitdrukking stelt $R_j^2$ de meervoudige determinatiecoëfficiënt voor van een lineaire regressie van de $j$-de predictor op alle andere predictoren in het model.
 - VIF is 1 als $j$-de predictor niet lineair geassocieerd is met de andere predictoren in het model.
@@ -806,7 +806,7 @@ legend("topleft",col=1:4,lty=1:4,legend=paste("lm",c("",as.character(1:3))),text
 
 - Een meer rechtstreekse maat om de invloed van elke observatie op de regressie-analyse uit te drukken
 - Cook's distance voor $i$-de observatie is een diagnostische maat voor de invloed van die observatie op alle predicties of voor haar invloed  op *alle* geschatte parameters.
-\[D_i=\frac{\sum_{j=1}^n(\hat{Y}_j-\hat{Y}_{j(i)})^2}{p\textrm{MSE}}\]
+$$D_i=\frac{\sum_{j=1}^n(\hat{Y}_j-\hat{Y}_{j(i)})^2}{p\textrm{MSE}}$$
 - Als Cook's distance $D_i$ groot is, dan heeft de $i$-de observatie een grote invloed op de predicties en geschatte parameters.
 - Extreme Cook's distance als het het 50\% percentiel van de $F_{p,n-p}$-verdeling overschrijdt.
 
@@ -940,7 +940,7 @@ Na het herschalen van de residuen a.d.h.v. de standard deviatie (vermenigvuldige
 
 De parameters worden geschat door de gewogen kleinste kwadraten techniek.
 
-\[ SSE = \sum\limits_{i=1}^n w_i e_i^2\]
+$$ SSE = \sum\limits_{i=1}^n w_i e_i^2$$
 
 met $w_i = 1/\hat \sigma^2_i$.
 
@@ -960,11 +960,11 @@ summary(mBp3)
 
 De onderzoeksvragen vertalen zich in de volgende nullhypotheses:
 
-1. Associatie tussen bloeddruk en leeftijd bij de vrouwen? \[H_0: \beta_\text{Age} = 0 \text{ vs } H_1: \beta_\text{Age} \neq 0 \]
+1. Associatie tussen bloeddruk en leeftijd bij de vrouwen? $$H_0: \beta_\text{Age} = 0 \text{ vs } H_1: \beta_\text{Age} \neq 0 $$
 
-2. Associatie tussen bloeddruk en leeftijd bij de mannen? \[H_0: \beta_\text{Age} + \beta_\text{Age:Gendermale} = 0 \text{ vs } H_1: \beta_\text{Age} + \beta_\text{Age:Gendermale} \neq 0 \]
+2. Associatie tussen bloeddruk en leeftijd bij de mannen? $$H_0: \beta_\text{Age} + \beta_\text{Age:Gendermale} = 0 \text{ vs } H_1: \beta_\text{Age} + \beta_\text{Age:Gendermale} \neq 0 $$
 
-3. Is de Associatie tussen bloeddruk en leeftijd verschillend bij mannen en vrouwen? \[H_0: \beta_\text{Age:Gendermale} = 0 \text{ vs } H_1: \beta_\text{Age:Gendermale} \neq 0 \]
+3. Is de Associatie tussen bloeddruk en leeftijd verschillend bij mannen en vrouwen? $$H_0: \beta_\text{Age:Gendermale} = 0 \text{ vs } H_1: \beta_\text{Age:Gendermale} \neq 0 $$
 
 
 - We kunnen onderzoeksvraag 1 en 3 onmiddelijk toetsen o.b.v. de model output.
@@ -975,13 +975,13 @@ We kunnen opnieuw gebruik maken van een Anova approach.
 
 1.  We toetsen eerste de omnibus hypothese dat er geen associatie is tussen leeftijd en de bloeddruk.
 
-\[ H_0: \beta_\text{Age} = \beta_\text{Age} + \beta_\text{Age:Gendermale} = \beta_\text{Age:Gendermale} = 0
-\]
+$$ H_0: \beta_\text{Age} = \beta_\text{Age} + \beta_\text{Age:Gendermale} = \beta_\text{Age:Gendermale} = 0
+$$
 
 - Dat vereenvoudigt zich tot het toetsen dat
 
-\[ H_0: \beta_\text{Age} = \beta_\text{Age:Gendermale} = 0
-\]
+$$ H_0: \beta_\text{Age} = \beta_\text{Age:Gendermale} = 0
+$$
 
 - Wat we kunnen evalueren door twee modellen te vergelijken. Een model met enkel het gender effect en volledige model met Gender, Age en Gender x Age interactie.
 

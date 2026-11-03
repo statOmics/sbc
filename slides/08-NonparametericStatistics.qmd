@@ -123,7 +123,7 @@ $$ Y_{ij} \text{ iid } N(\mu,\sigma^2),$$
 
 - Drukt uit dat alle $n=n_1+n_2$ uitkomsten uit zelfde normale distributie komen en onafhankelijk zijn
 - Laat toe om oorspronkelijke nulhypothese anders te schrijven:
-\[H_0: f_1(y) = f_2(y) \text{ voor alle } y \]
+$$H_0: f_1(y) = f_2(y) \text{ voor alle } y $$
 met
 
   - $f_1$ en $f_2$ de verdeling van uitkomsten
@@ -149,9 +149,9 @@ rbind(dnorm(y,mu1,sigma1), dnorm(y-delta,mu2,sigma2))
 ***
 
 De permutatietesten die we ontwikkelen kunnen gebruikt worden voor het testen van
-\[
+$$
   H_0: F_1=F_2 \;\;\;\text{ of }\;\;\; H_0:f_1=f_2.
-\]
+$$
 maar zonder de Normaliteitsveronderstellingen.
 
 We weten dat onder $H_0$ geldt dat :
@@ -357,9 +357,9 @@ rank(z)
 ***
 
 - $R_{ij}=R(Y_{ij})$ is de rank van uitkomst $Y_{ij}$ in de gepoolde steekproef.
-\[
+$$
   T = \frac{1}{n_1}\sum_{i=1}^{n_1} R(Y_{i1}) - \frac{1}{n_2}\sum_{i=1}^{n_2} R(Y_{i2}) .
-\]
+$$
 
 - Onder $H_0$ verwachten we dat gemiddelde rank in de eerste groep ongeveer gelijk is aan de gemiddelde rank in de tweede groep en $T$ dicht bij nul.
 - Als $H_1$ waar is dan verwachten we dat gemiddelde ranks verschillen en dus dat $T$ niet dicht bij nul zal liggen.
@@ -370,9 +370,9 @@ rank(z)
 - $S_1$ is som van de ranks van observaties uit groep 1 vandaar de naam *rank sum test*.
 
 - Want
-\[
+$$
   S_1+S_2 = \text{som van alle ranks} = 1+2+\cdots + n=\frac{1}{2}n(n+1).
-\]
+$$
 
 ***
 
@@ -388,21 +388,21 @@ rank(z)
 
 
 - Vaak wordt gestandaardiseerde teststatistiek gebruikt
-\[
+$$
   T = \frac{S_1-\text{E}_{0}\left[S_1\right]}{\sqrt{\text{Var}_{0}\left[S_1\right]}},
-\]
+$$
 - met $\text{E}_{0}\left[S_1\right]$ en $\text{Var}_{0}\left[S_1\right]$ de verwachtingswaarde en variantie van $S_1$ onder $H_0$.
 - Dit zijn dus het gemiddelde en variantie van de permutatienuldistributie van $S_1$.
 
 - Onder $H_0$ geldt
- \[
+ $$
    \text{E}_{0}\left[S_1\right]= \frac{1}{2}n_1(n+1) \;\;\;\;\text{ en }\;\;\;\; \text{Var}_{0}\left[S_1\right]=\frac{1}{12}n_1n_2(n+1).
- \]
+ $$
 
 - Verder kan men onder $H_0$  en als $\min(n_1,n_2)\rightarrow \infty$ opgaat aantonen dat,
- \[
+ $$
     T = \frac{S_1-\text{E}_{0}\left[S_1\right]}{\sqrt{\text{Var}_{0}\left[S_1\right]}} \rightarrow N(0,1).  
- \]
+ $$
 
 - Asymptotisch volgt gestandaardiseerde teststatistiek een standaardnormaal verdeling!
 
@@ -443,9 +443,9 @@ Waar komt  $W=$ `r wilcox.test(cholest~group,data=chol)$statistic` vandaan?
 ### Mann and Whitney test
 
 - Mann en Whitney test in afwezigheid van ties:
-\[
+$$
  U_1 = \sum_{i=1}^{n_1}\sum_{k=1}^{n_2} \text{I}\left\{Y_{i1}\geq Y_{k2}\right\}.
-\]
+$$
 
 - $\text{I}\left\{.\right\}$: indicator is 1 is als  uitdrukking waar is en 0 als dit niet het geval is.
 
@@ -514,13 +514,13 @@ U1/(nGroups[1]*nGroups[2])
 ```
 
 
-\[\text{P}\left[Y_1 \geq Y_2\right]\]
+$$\text{P}\left[Y_1 \geq Y_2\right]$$
 wordt een **probabilistische index** (Engels: *probabilistic index*) genoemd.
 
 - Kans dat een uitkomst uit groep1 $\geq$ dan uitkomst uit groep 2
 
 - Onder $H_0$:
-\[\text{P}\left[Y_1 \geq Y_2\right]=\frac{1}{2}\]
+$$\text{P}\left[Y_1 \geq Y_2\right]=\frac{1}{2}$$
 
 ***
 
@@ -549,7 +549,7 @@ $U1/(n_1\times n_2)=$ `r probInd*100`% groter is die van gezonde personen.
 
 - Dus wanneer we geen locatie-shift veronderstellen en een tweezijdige test uitvoeren testen we eigenlijk
 
-\[H_0: F_1=F_2 \text{ vs P}(Y_1 \geq Y_2) \neq 0.5.\]
+$$H_0: F_1=F_2 \text{ vs P}(Y_1 \geq Y_2) \neq 0.5.$$
 
 
 **Conclusie:** Er is een significant verschil in de distributie van de cholesterolconcentraties bij hartpatiënten 2 dagen na hun hartaanval en gezonde individuen ($p=$ `r format(wTest$p.value,digits=3)`). Het is meer waarschijnlijk om een hogere cholesterolconcentraties te observeren hartpatiënten  dan bij gezonde individuen. De puntschatting voor deze kans bedraagt `r probInd*100`%.
@@ -631,9 +631,9 @@ lm(length ~ dose, data = dna) |>
 - De Kruskal-Wallis Rank Test (KW-test) is een niet-parametrisch alternatief voor de ANOVA F-test.  
 
 -  klassieke $F$-teststatistiek kan geschreven worden als
-  \[
+  $$
     F = \frac{\text{SST}/(g-1)}{\text{SSE}/(n-g)} = \frac{\text{SST}/(g-1)}{(\text{SSTot}-\text{SST})/(n-g)} ,
-  \]
+  $$
 -  met $g$ het aantal groepen.
 
 - SSTot hangt enkel af van uitkomsten $\mathbf{y}$ en zal niet variëren bij permutaties.
@@ -643,21 +643,21 @@ lm(length ~ dose, data = dna) |>
 ***
 
 -  De KW teststatistiek maakt gebruik van SST maar dan gebaseerd op de rank-getransformeerde uitkomsten^[we veronderstellen afwezigheid van *ties*],
-  \[
+  $$
      \text{SST} = \sum_{j=1}^g n_j \left(\bar{R}_j - \bar{R}\right)^2 = \sum_{j=1}^t n_j \left(\bar{R}_j - \frac{n+1}{2}\right)^2 ,
-  \]
+  $$
 -  met $\bar{R}_j$ het gemiddelde van de ranks in behandelingsgroep $j$, en $\bar{R}$ het gemiddelde van alle ranks,
-  \[
+  $$
     \bar{R} = \frac{1}{n}(1+2+\cdots + n) = \frac{1}{n}\frac{1}{2}n(n+1) = \frac{n+1}{2}.
-  \]
+  $$
 -  De KW teststatistiek wordt gegeven door
-  \[
+  $$
     KW = \frac{12}{n(n+1)}  \sum_{j=1}^g n_j \left(\bar{R}_j - \frac{n+1}{2}\right)^2.
-  \]
+  $$
 -  De factor $\frac{12}{n(n+1)}$ zorgt ervoor dat $KW$ een eenvoudige asymptotische nuldistributie heeft. In het bijzonder, onder $H_0$, als $\min(n_1,\ldots, n_g)\rightarrow \infty$,
-  \[
+  $$
     KW  \rightarrow \chi^2_{g-1}.
-  \]
+  $$
 
 ***
 

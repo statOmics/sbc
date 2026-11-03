@@ -2570,13 +2570,17 @@ cholest &quot;244&quot; &quot;206&quot; &quot;242&quot; &quot;278&quot; &quot;23
 <p>Klassieke T-test: verschil in steekproefgemiddelde <span class="math inline">\(\bar{Y}_1-\bar{Y}_2\)</span>.</p>
 <p>hier: Verschil in steekproefgemiddelden op basis van in rangorde getransformeerde gegevens</p>
 <p>Rangen op basis van de gepoolde steekproef (bij samenvoeging van de waarnemingen van de twee groepen): <span class="math inline">\(R_{ij}=R(Y_{ij})\)</span> is de waarnemingsrang <span class="math inline">\(Y_{ij}\)</span> in de gepoolde steekproef.</p>
-<p>[ T = <em>{i=1}^{n_1} R(Y</em>{i1}) - <em>{i=1}^{n_2} R(Y</em>{i2}) . ]</p>
+<p><span class="math display">\[
+  T = \frac{1}{n_1}\sum_{i=1}^{n_1} R(Y_{i1}) - \frac{1}{n_2}\sum_{i=1}^{n_2} R(Y_{i2}) .
+\]</span></p>
 <ul>
 <li><p>Onder <span class="math inline">\(H_0\)</span> verwachten we dat de gemiddelde rang van de eerste groep dicht bij die van de tweede groep ligt, dus <span class="math inline">\(T\)</span> is bijna nul.</p></li>
 <li><p>Onder <span class="math inline">\(H_1\)</span> verwachten we dat de gemiddelde rangorde zal verschillen, zodat <span class="math inline">\(T\)</span> afwijkt van nul.</p></li>
 <li><p>Het is voldoende om alleen <span class="math display">\[S_1=\sum_{i=1}^{n_1} R(Y_{i1})\]</span> te berekenen.</p></li>
 <li><p><span class="math inline">\(S_1\)</span> is de som van de rangen van de eerste groep: <em>rank sum test</em>.</p></li>
-<li><p>Dit geldt omdat [ S_1+S_2 = = 1+2++ n=n(n+1). ]</p></li>
+<li><p>Dit geldt omdat <span class="math display">\[
+S_1+S_2 = \text{sum of all ranks} = 1+2+\cdots + n=\frac{1}{2}n(n+1).
+\]</span></p></li>
 <li><p><span class="math inline">\(S_1\)</span> (of <span class="math inline">\(S_2\)</span>) is een goede test statistiek</p></li>
 <li><p>Gebruik permutaties om de exacte permutatieverdeling te bepalen. (Permuteer de rangen tussen de groepen)</p></li>
 <li><p>Voor een gegeven <span class="math inline">\(n\)</span> en geen <em>gedeelde plaatsen</em> zijn de in rang getransformeerde gegevens altijd <span class="math display">\[1, 2, \ldots, n\]</span></p></li>
@@ -2587,12 +2591,17 @@ cholest &quot;244&quot; &quot;206&quot; &quot;242&quot; &quot;278&quot; &quot;23
 </section>
 <section id="standardized-statistic" class="level2" data-number="4.3">
 <h2 data-number="4.3" class="anchored" data-anchor-id="standardized-statistic"><span class="header-section-number">4.3</span> Standardized statistic</h2>
-<p>Vaak wordt de gestandaardiseerde teststatistiek gebruikt [ T = , ]</p>
+<p>Vaak wordt de gestandaardiseerde teststatistiek gebruikt <span class="math display">\[
+  T = \frac{S_1-\text{E}_{0}\left[S_1\right]}{\sqrt{\text{Var}_{0}\left[S_1\right]}},
+\]</span></p>
 <ul>
 <li><p>met <span class="math inline">\(\text{E}_{0}\left[S_1\right]\)</span> en <span class="math inline">\(\text{Var}_{0}\left[S_1\right]\)</span> het verwachte gemiddelde en de variantie van S1 onder <span class="math inline">\(H_0\)</span>.</p></li>
-<li><p>Onder <span class="math inline">\(H_0\)</span> [ <em>{0}= n_1(n+1) ;;;;;;;; </em>{0}=n_1n_2(n+1). ]</p></li>
-<li><p>Onder <span class="math inline">\(H_0\)</span> en wanneer <span class="math inline">\(\min(n_1,n_2)\rightarrow \infty\)</span> [ T = N(0,1).<br>
-]</p></li>
+<li><p>Onder <span class="math inline">\(H_0\)</span> <span class="math display">\[
+\text{E}_{0}\left[S_1\right]= \frac{1}{2}n_1(n+1) \;\;\;\;\text{ en }\;\;\;\; \text{Var}_{0}\left[S_1\right]=\frac{1}{12}n_1n_2(n+1).
+\]</span></p></li>
+<li><p>Onder <span class="math inline">\(H_0\)</span> en wanneer <span class="math inline">\(\min(n_1,n_2)\rightarrow \infty\)</span> <span class="math display">\[
+  T = \frac{S_1-\text{E}_{0}\left[S_1\right]}{\sqrt{\text{Var}_{0}\left[S_1\right]}} \rightarrow N(0,1).  
+\]</span></p></li>
 </ul>
 <p>Asymptotisch volgt de gestandaardiseerde statistiek een standaard normale verdeling!</p>
 <hr>
@@ -2635,7 +2644,9 @@ alternative hypothesis: true location shift is not equal to 0</code></pre>
 </section>
 <section id="mann-and-whitney-test" class="level2" data-number="4.5">
 <h2 data-number="4.5" class="anchored" data-anchor-id="mann-and-whitney-test"><span class="header-section-number">4.5</span> Mann and Whitney test</h2>
-<p>Mann and Whitney test in afwezigheid van gedeelde plaatsen: [ U_1 = <em>{i=1}<sup>{n_1}_{k=1}</sup>{n_2} {Y</em>{i1}Y_{k2}}. ]</p>
+<p>Mann and Whitney test in afwezigheid van gedeelde plaatsen: <span class="math display">\[
+U_1 = \sum_{i=1}^{n_1}\sum_{k=1}^{n_2} \text{I}\left\{Y_{i1}\geq Y_{k2}\right\}.
+\]</span></p>
 <ul>
 <li><p>met <span class="math inline">\(\text{I}\left\{.\right\}\)</span> een indicator die gelijk is aan 1 als de uitdrukking waar is en anders nul.</p></li>
 <li><p>U telt hoe vaak een waarneming van de eerste groep groter of gelijk is aan een waarneming uit de tweede groep.</p></li>
@@ -2737,7 +2748,7 @@ alternative hypothesis: true location shift is not equal to 0</code></pre>
 <ul>
 <li>Dus als we niet uitgaan van locatieverschuiving, testen we op</li>
 </ul>
-<p>[H_0: F_1=F_2 H_1: P[Y_1 Y_2] .]</p>
+<p><span class="math display">\[H_0: F_1=F_2 \text{ vs } H_1: P[Y_1 \geq Y_2] \neq 0.5.\]</span></p>
 </section>
 <section id="conclusie" class="level2" data-number="4.7">
 <h2 data-number="4.7" class="anchored" data-anchor-id="conclusie"><span class="header-section-number">4.7</span> Conclusie</h2>
@@ -3363,9 +3374,9 @@ alternative hypothesis: true location shift is not equal to 0</code></pre>
 <span id="cb38-167"><a href="#cb38-167" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb38-168"><a href="#cb38-168" aria-hidden="true" tabindex="-1"></a>Rangen op basis van de gepoolde steekproef (bij samenvoeging van de waarnemingen van de twee groepen): $R_{ij}=R(Y_{ij})$ is de waarnemingsrang  $Y_{ij}$ in de gepoolde steekproef. </span>
 <span id="cb38-169"><a href="#cb38-169" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb38-170"><a href="#cb38-170" aria-hidden="true" tabindex="-1"></a><span class="sc">\[</span></span>
+<span id="cb38-170"><a href="#cb38-170" aria-hidden="true" tabindex="-1"></a>$$</span>
 <span id="cb38-171"><a href="#cb38-171" aria-hidden="true" tabindex="-1"></a>  T = \frac{1}{n_1}\sum_{i=1}^{n_1} R(Y_{i1}) - \frac{1}{n_2}\sum_{i=1}^{n_2} R(Y_{i2}) .</span>
-<span id="cb38-172"><a href="#cb38-172" aria-hidden="true" tabindex="-1"></a><span class="sc">\]</span></span>
+<span id="cb38-172"><a href="#cb38-172" aria-hidden="true" tabindex="-1"></a>$$</span>
 <span id="cb38-173"><a href="#cb38-173" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb38-174"><a href="#cb38-174" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Onder $H_0$ verwachten we dat de gemiddelde rang van de eerste groep dicht bij die van de tweede groep ligt, dus $T$ is bijna nul.</span>
 <span id="cb38-175"><a href="#cb38-175" aria-hidden="true" tabindex="-1"></a></span>
@@ -3377,9 +3388,9 @@ alternative hypothesis: true location shift is not equal to 0</code></pre>
 <span id="cb38-181"><a href="#cb38-181" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>$S_1$ is de som van de rangen van de eerste groep: *rank sum test*.</span>
 <span id="cb38-182"><a href="#cb38-182" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb38-183"><a href="#cb38-183" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Dit geldt omdat </span>
-<span id="cb38-184"><a href="#cb38-184" aria-hidden="true" tabindex="-1"></a><span class="sc">\[</span></span>
+<span id="cb38-184"><a href="#cb38-184" aria-hidden="true" tabindex="-1"></a>$$</span>
 <span id="cb38-185"><a href="#cb38-185" aria-hidden="true" tabindex="-1"></a>  S_1+S_2 = \text{sum of all ranks} = 1+2+\cdots + n=\frac{1}{2}n(n+1).</span>
-<span id="cb38-186"><a href="#cb38-186" aria-hidden="true" tabindex="-1"></a><span class="sc">\]</span></span>
+<span id="cb38-186"><a href="#cb38-186" aria-hidden="true" tabindex="-1"></a>$$</span>
 <span id="cb38-187"><a href="#cb38-187" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb38-188"><a href="#cb38-188" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb38-189"><a href="#cb38-189" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>$S_1$ (of $S_2$) is een goede test statistiek</span>
@@ -3396,21 +3407,21 @@ alternative hypothesis: true location shift is not equal to 0</code></pre>
 <span id="cb38-200"><a href="#cb38-200" aria-hidden="true" tabindex="-1"></a><span class="fu">## Standardized statistic </span></span>
 <span id="cb38-201"><a href="#cb38-201" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb38-202"><a href="#cb38-202" aria-hidden="true" tabindex="-1"></a>Vaak wordt de gestandaardiseerde teststatistiek gebruikt</span>
-<span id="cb38-203"><a href="#cb38-203" aria-hidden="true" tabindex="-1"></a><span class="sc">\[</span></span>
+<span id="cb38-203"><a href="#cb38-203" aria-hidden="true" tabindex="-1"></a>$$</span>
 <span id="cb38-204"><a href="#cb38-204" aria-hidden="true" tabindex="-1"></a>  T = \frac{S_1-\text{E}_{0}\left[S_1\right]}{\sqrt{\text{Var}_{0}\left<span class="co">[</span><span class="ot">S_1\right</span><span class="co">]</span>}},</span>
-<span id="cb38-205"><a href="#cb38-205" aria-hidden="true" tabindex="-1"></a><span class="sc">\]</span></span>
+<span id="cb38-205"><a href="#cb38-205" aria-hidden="true" tabindex="-1"></a>$$</span>
 <span id="cb38-206"><a href="#cb38-206" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb38-207"><a href="#cb38-207" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>met $\text{E}_{0}\left[S_1\right]$ en $\text{Var}_{0}\left<span class="co">[</span><span class="ot">S_1\right</span><span class="co">]</span>$ het verwachte gemiddelde en de variantie van S1 onder $H_0$. </span>
 <span id="cb38-208"><a href="#cb38-208" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb38-209"><a href="#cb38-209" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Onder $H_0$</span>
-<span id="cb38-210"><a href="#cb38-210" aria-hidden="true" tabindex="-1"></a> <span class="sc">\[</span></span>
+<span id="cb38-210"><a href="#cb38-210" aria-hidden="true" tabindex="-1"></a> $$</span>
 <span id="cb38-211"><a href="#cb38-211" aria-hidden="true" tabindex="-1"></a>   \text{E}_{0}\left[S_1\right]= \frac{1}{2}n_1(n+1) \;\;\;\;\text{ en }\;\;\;\; \text{Var}_{0}\left<span class="co">[</span><span class="ot">S_1\right</span><span class="co">]</span>=\frac{1}{12}n_1n_2(n+1).</span>
-<span id="cb38-212"><a href="#cb38-212" aria-hidden="true" tabindex="-1"></a> <span class="sc">\]</span></span>
+<span id="cb38-212"><a href="#cb38-212" aria-hidden="true" tabindex="-1"></a> $$</span>
 <span id="cb38-213"><a href="#cb38-213" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb38-214"><a href="#cb38-214" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Onder $H_0$ en wanneer $\min(n_1,n_2)\rightarrow \infty$</span>
-<span id="cb38-215"><a href="#cb38-215" aria-hidden="true" tabindex="-1"></a> <span class="sc">\[</span></span>
+<span id="cb38-215"><a href="#cb38-215" aria-hidden="true" tabindex="-1"></a> $$</span>
 <span id="cb38-216"><a href="#cb38-216" aria-hidden="true" tabindex="-1"></a>    T = \frac{S_1-\text{E}_{0}\left[S_1\right]}{\sqrt{\text{Var}_{0}\left<span class="co">[</span><span class="ot">S_1\right</span><span class="co">]</span>}} \rightarrow N(0,1).  </span>
-<span id="cb38-217"><a href="#cb38-217" aria-hidden="true" tabindex="-1"></a> <span class="sc">\]</span></span>
+<span id="cb38-217"><a href="#cb38-217" aria-hidden="true" tabindex="-1"></a> $$</span>
 <span id="cb38-218"><a href="#cb38-218" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb38-219"><a href="#cb38-219" aria-hidden="true" tabindex="-1"></a>Asymptotisch volgt de gestandaardiseerde statistiek een standaard normale verdeling!</span>
 <span id="cb38-220"><a href="#cb38-220" aria-hidden="true" tabindex="-1"></a></span>
@@ -3442,9 +3453,9 @@ alternative hypothesis: true location shift is not equal to 0</code></pre>
 <span id="cb38-250"><a href="#cb38-250" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb38-251"><a href="#cb38-251" aria-hidden="true" tabindex="-1"></a><span class="fu">## Mann and Whitney test</span></span>
 <span id="cb38-252"><a href="#cb38-252" aria-hidden="true" tabindex="-1"></a>Mann and Whitney test in afwezigheid van gedeelde plaatsen:</span>
-<span id="cb38-253"><a href="#cb38-253" aria-hidden="true" tabindex="-1"></a><span class="sc">\[</span></span>
+<span id="cb38-253"><a href="#cb38-253" aria-hidden="true" tabindex="-1"></a>$$</span>
 <span id="cb38-254"><a href="#cb38-254" aria-hidden="true" tabindex="-1"></a> U_1 = \sum_{i=1}^{n_1}\sum_{k=1}^{n_2} \text{I}\left<span class="sc">\{</span>Y_{i1}\geq Y_{k2}\right<span class="sc">\}</span>.</span>
-<span id="cb38-255"><a href="#cb38-255" aria-hidden="true" tabindex="-1"></a><span class="sc">\]</span></span>
+<span id="cb38-255"><a href="#cb38-255" aria-hidden="true" tabindex="-1"></a>$$</span>
 <span id="cb38-256"><a href="#cb38-256" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb38-257"><a href="#cb38-257" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>met $\text{I}\left<span class="sc">\{</span>.\right<span class="sc">\}</span>$ een indicator die gelijk is aan 1 als de uitdrukking waar is en anders nul.</span>
 <span id="cb38-258"><a href="#cb38-258" aria-hidden="true" tabindex="-1"></a></span>
@@ -3516,7 +3527,7 @@ alternative hypothesis: true location shift is not equal to 0</code></pre>
 <span id="cb38-334"><a href="#cb38-334" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb38-335"><a href="#cb38-335" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>Dus als we niet uitgaan van locatieverschuiving, testen we op</span>
 <span id="cb38-336"><a href="#cb38-336" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb38-337"><a href="#cb38-337" aria-hidden="true" tabindex="-1"></a><span class="sc">\[</span>H_0: F_1=F_2 \text{ vs } H_1: P<span class="co">[</span><span class="ot">Y_1 \geq Y_2</span><span class="co">]</span> \neq 0.5.<span class="sc">\]</span></span>
+<span id="cb38-337"><a href="#cb38-337" aria-hidden="true" tabindex="-1"></a>$$H_0: F_1=F_2 \text{ vs } H_1: P<span class="co">[</span><span class="ot">Y_1 \geq Y_2</span><span class="co">]</span> \neq 0.5.$$</span>
 <span id="cb38-338"><a href="#cb38-338" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb38-339"><a href="#cb38-339" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb38-340"><a href="#cb38-340" aria-hidden="true" tabindex="-1"></a><span class="fu">## Conclusie</span></span>

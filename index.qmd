@@ -39,6 +39,7 @@ Lieven, September 2020
 # Links {.unnumbered}
 <!---noNum-->
 
+- Erratum. Vlak voor en gedurende het academiejaar werden een aantal foutjes opgemerkt in de cursus. De pdf en de html bestanden op de cursus site zijn inmiddels aangepast. Via het erratum bestand <https://statomics.github.io/sbc/rmd/erratum.html> kan je  makkelijk zien wat aangepast werd zodat je dit kan overnemen in de afgedrukte cursus. 
 
 - Een html versie van de cursus is beschikbaar op <https://statomics.github.io/sbc/> waardoor alle voorbeelden en code in deze cursus makkelijk in R kunnen worden gereproduceerd, wat handig kan zijn wanneer je zelf r-markdown scripts ontwikkelt.
 

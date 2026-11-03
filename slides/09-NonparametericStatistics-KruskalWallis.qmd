@@ -80,9 +80,9 @@ plot(lm(length~dose,data=dna))
 - De Kruskal-Wallis Rank Test (KW-test) is een niet-parametrisch alternatief voor de ANOVA F-test.  
   
 -  Klassieke $F$-teststatistiek kan geschreven worden als
-  \[
+  $$
     F = \frac{\text{SST}/(g-1)}{\text{SSE}/(n-g)} = \frac{\text{SST}/(g-1)}{(\text{SSTot}-\text{SST})/(n-g)} ,
-  \]
+  $$
 -  met $g$ het aantal groepen. 
  
 - SSTot hangt alleen af van de uitkomsten $\mathbf{y}$ en zal niet variëren in permutatietest.
@@ -92,21 +92,21 @@ plot(lm(length~dose,data=dna))
 
 
 -  De KW-teststatistiek is gebaseerd op SST op in rang getransformeerde resultaten ^[we nemen aan dat er geen *gedeelde plaatsen* aanwezig zijn],
-  \[
+  $$
      \text{SST} = \sum_{j=1}^g n_j \left(\bar{R}_j - \bar{R}\right)^2 = \sum_{j=1}^t n_j \left(\bar{R}_j - \frac{n+1}{2}\right)^2 ,
-  \]
+  $$
 -  met $\bar{R}_j$ het gemiddelde van de rangen in groep $j$, en $\bar{R}$ het gemiddelde van alle rangen,
-  \[
+  $$
     \bar{R} = \frac{1}{n}(1+2+\cdots + n) = \frac{1}{n}\frac{1}{2}n(n+1) = \frac{n+1}{2}.
-  \]
+  $$
 -  De KW teststatistiek wordt gegeven door
-  \[
+  $$
     KW = \frac{12}{n(n+1)}  \sum_{j=1}^g n_j \left(\bar{R}_j - \frac{n+1}{2}\right)^2.
-  \]
+  $$
 -  De factor $\frac{12}{n(n+1)}$ wordt gebruikt zodat $KW$ een eenvoudige asymptotische nulverdeling heeft. In het bijzonder onder $H_0$, gegeven dat $\min(n_1,\ldots, n_g)\rightarrow \infty$, 
-  \[
+  $$
     KW  \rightarrow \chi^2_{g-1}.
-  \]
+  $$
 
 -  De exacte KW-test kan worden uitgevoerd door de permutatie-nulverdeling (die alleen afhangt van $n_1, \ldots, n_g$) te berekenen om het volgende te testen
   $$H_0: f_1=\ldots=f_g \text{ vs } H_1: \text{ at least two means are different}.$$ 
