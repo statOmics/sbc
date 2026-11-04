@@ -1,0 +1,172 @@
+---
+title: "7. Overzicht modelleren van continue response"
+author: "Lieven Clement"
+date: "statOmics, Ghent University (https://statomics.github.io)"
+format:
+  html:
+    toc: true
+    number-sections: true
+    theme: cosmo
+    highlight-style: tango
+    code-tools: true
+    embed-resources: true
+  pdf:
+    toc: true
+    number-sections: true
+---
+
+# Centrale concept voor besluitvorming: Modelleren van data
+
+- We zullen een onderzoeksvraag beantwoorden a.d.h.v. een experiment.
+- We trekken hiervoor at random personen uit de populatie.
+- Daarom zijn de gegevens, de statistieken en onze conclusies onderhevig aan variabiliteit.
+- Om hiermee rekening te houden zullen we de gegevens modelleren a.d.h.v. statistische modellen.
+
+# Aanpak
+
+1. Design?
+   - Welk type response variabele (Y)?
+
+     - Continue response: inferentie o.b.v. normale verdeling $N(\mu_i,\sigma^2)$
+     - Categorische predictor: categorische data analyse (volgende recap)
+   - Zijn de data gepaard?
+   - Welk type predictor variabele (X)? Hoe modelleren we het gemiddelde: $$E[Y_i \vert x_i] = \mu_i$$
+
+2. Onderzoeksvraag vertalen naar populatie parameter(s) die we kunnen schatten/kwantificeren in de steekproef.
+
+3. Om hetgeen we observeren in de steekproef te kunnen veralgemenen naar de populatie toe zullen we de data statistisch modelleren.
+   Als we een bepaalde verdeling veronderstellen voor de gegevens dan kennen we de verdeling van de schatter voor de model parameter(s) die we gebruiken om de onderzoeksvraag te quantificeren.
+
+4. We gebruiken deze verdeling om betrouwbaarheidsintervallen en statistische testen op te stellen.
+
+Limitaties: Alle methodes veronderstellen onafhankelijkheid.
+
+- Als daar niet aan is voldaan dan kunnen de gegevens niet met de methoden uit de cursus worden geanalyseerd.
+- Tenzij wanneer de metingen kunnen worden gereduceerd tot onafhankelijk metingen (vb gepaarde data, data met evenveel technische herhalingen per biologische herhaling).
+- Bijkomende aannames specifiek voor methode
+
+# Voorbeelden
+
+## One-sample t-test
+
+1. Continue response, geen predictor of gepaarde data
+2. Onderzoeksvraag kan worden vertaald in termen van gemiddelde en het gemiddelde wordt vergelijken met een welbepaalde waarde. Captopril: gepaarde data $\rightarrow$ verschillen $\rightarrow$ gemiddeld verschil $$H_0:\mu=0 \text{ vs } H_1: \mu < 0$$
+3. Statistisch model: $$Y_i \sim N(\mu,\sigma^2)$$
+
+   - Puntschatter: $$\hat \mu = \bar Y$$
+   - Onder aannames van model (normaliteit en onafhankelijkheid):
+     $$\bar Y \sim N(\mu,\sigma^2/n)$$
+     $$T=\frac{\bar Y - \mu}{SE_{\bar Y}} \sim t_{n-1}$$
+
+4. BI + t-test
+5. Aannames niet voldaan: geen normaliteit: transformatie, CLT, permutatietest
+
+### One-sample t-test via lineair regressie model
+
+3. Statistisch model: $$Y_i \sim N(\beta_0,\sigma^2)$$
+   - Puntschatter: $$\hat\mu = \hat\beta_0$$
+   - Onder aannames (normaliteit en onafhankelijk):
+     $$\hat\beta_0 \sim N\left(\beta_0,\sigma^2_{\hat\beta_0}\right)$$
+     $$T=\frac{\hat \beta_0 - \beta_0}{SE_{\hat\beta_0}} \sim t_{n-1}$$
+4. BI + t-test
+
+## Two-sample t-test
+
+1. Continue response, categorische predictor met twee niveaus (groepen)
+2. Onderzoeksvraag kan worden vertaald in termen van een verschil in gemiddelde tussen twee groepen.
+3. Statistisch Model: $$Y_{ij} \sim N(\mu_j,\sigma^2) \text{ met }j=1,2$$
+   - Puntschatter: $$\hat \mu_1 -\hat \mu_2 = \bar Y_1 -\bar Y_2$$
+   - Onder aannames van model:
+     $$\bar Y_1 - \bar Y_2 \sim N\left(\mu_1 - \mu_2,\sigma^2 (1/n_1 + 1/n_2)\right)$$
+     $$T=\frac{(\bar Y_1-\bar Y_2) - (\mu_1 - \mu_2)}{SE_{\bar Y_1 - \bar Y_2}} \sim t_{n_1 + n_2 -2}$$
+4. BI + t-test
+5. Aannames niet voldaan
+
+   - geen Normaliteit: CLT, transformatie response, permutatietest, niet-parametrische WMW-test
+   - geen homoscedasticiteit maar wel normaliteit: Welch modified t-test
+   - geen normaliteit en verschil in vorm distributie: niet-parametrische WMW-test
+
+### Two-sample t-test via lineair regressie model
+
+3. Statistisch model: $$Y_i \sim N(\beta_0+\beta_1X_i,\sigma^2)$$
+   met $X_i = 1$ als $Y_i$ behoort tot groep 2 en $X_i=0$ als $Y_i$ behoort tot groep 1.
+   - Puntschatter: $$\hat \mu_2 -\hat \mu_1 = \hat \beta_1$$
+   - Onder aannames van model (onafhankelijk, gelijkheid van variantie en normaliteit)
+     $$\hat\beta_1 \sim N\left(\beta_1,\sigma^2_{\hat\beta_1}\right)$$
+     $$T=\frac{\hat \beta_1 - \beta_1}{SE_{\hat\beta_1}} \sim t_{n-2}$$
+4. BI + t-test of F-test
+
+## Lineaire regressie
+
+1. Continue Response en continue predictor
+2. Onderzoeksvraag gerelateerd met associatie: hellingsparameter van lineaire model.
+3. Statistisch model: $$Y_i \sim N(\beta_0+\beta_1X_i,\sigma^2)$$
+
+   - Puntschatter: lineaire associatie: $$\hat \beta_1$$
+   - Onder aannames van model (onafhankelijk, lineariteit, gelijkheid van variantie en normaliteit)
+     $$\hat\beta_1 \sim N\left(\beta_1,\sigma^2_{\hat\beta_1}\right)$$
+     $$T=\frac{\hat \beta_1 - \beta_1}{SE_{\hat\beta_1}} \sim t_{n-2}$$
+     $$T=\frac{(\hat\beta_0 + \hat \beta_1 x) - (\beta_0 + \beta_1 x)}{SE_{\hat\beta_0 + \hat \beta_1 x}} \sim t_{n-2}$$
+   - onder $H_0: \beta_1 = 0$
+     $$F=\frac{MSR}{MSE} \sim f_{1,n-2}$$
+4. BI + t-test of F-test
+5. Aannames niet voldaan
+
+   - geen Normaliteit: CLT of transformatie response
+   - Heteroscedasticiteit: Transformatie response
+   - Lineariteit: transformatie response
+
+## Anova
+
+1. Continue Response en categorische predictor met meerdere niveaus
+2. Onderzoeksvraag vertaald naar gemiddeld verschil tussen groepen (hellingsparameter en verschillen in hellingsparameters)
+3. Statistisch model:
+   $$Y_{ij} \sim N(\mu_j,\sigma^2)$$
+   $$Y_i \sim N(\beta_0 + \beta_1x_{i1} + \ldots + \beta_{p-1}x_{i,p-1},\sigma^2)$$
+
+   met $x_{i,j-1}$ de dummyvariabele voor de $j^\text{de}$ groep.
+
+   - Onder aannames van model (onafhankelijk, gelijkheid van variantie en normaliteit)
+     $$\hat\beta_j \sim N\left(\beta_j,\sigma^2_{\hat\beta_j}\right)$$
+     en lineaire combinaties van de model parameters vb $L\hat{\boldsymbol{\beta}}= \hat \beta_4 - \hat \beta_2$
+     $$L\hat{\boldsymbol{\beta}} \sim N\left(L\boldsymbol{\beta},\sigma^2_{L\hat{\boldsymbol{\beta}}}\right)$$
+   - $$T = \frac{L\hat{\boldsymbol{\beta}}-L\boldsymbol{\beta}}{SE_{L\hat{\boldsymbol{\beta}}}}\sim t_{n-p}$$
+   - Onder omnibushypothese $H_0: \beta_1 = \ldots = \beta_j = \ldots = \beta_{g-1} = 0$
+     $$F=\frac{MSR}{MSE} \sim f_{p-1,n-p}$$
+4. Inferentie
+
+   a. F-test
+   b. post-hoc testen: t-testen + BIs + correctie voor multiple testing
+
+5. Aannames niet voldaan
+
+   - geen normaliteit: transformatie response, CLT, permutatietest of Kruskal-Wallis + posthoc WMW-testen met multiple testing
+   - geen homoscedasticiteit: Kruskal-Wallis + posthoc WMW-testen met multiple testing
+
+# Voorbeelden van designs
+
+## Design 1
+
+In een onderzoek naar longtuberculose werd de koperconcentratie (in μg/dl) in het bloedserum geregistreerd bij gezonde individuen (C), sputum positieve TBC patiënten (SP) en sputum negatieve TBC patiënten (SN).
+
+## Design 2
+
+Op basis van een steekproef met bloeddrukwaarden voor 200 willekeurige hartpatiënten wensen de onderzoekers via een t-test na te gaan of de gemiddelde bloeddruk voor hartpatiënten verschillend is van 130 mmHg.
+
+## Design 3
+
+Onderzoekers wensen na te gaan hoe de afstand (in meter) van een veld tot de dichtstbijzijnde vegetatie (Distance) de groei van zaailingen beïnvloedt.
+Daartoe voerden ze een experiment uit op 15 verschillende velden.
+Enkele maanden nadat werd gezaaid, registreerden de onderzoekers de biomassa van de planten op elk meetveld.
+
+## Design 4
+
+In een experiment worden twintig pasgeboren muizen vanaf hun geboorte bestudeerd.
+De helft ervan wordt onder stresscondities grootgebracht en de andere helft onder normale omstandigheden.
+Na 3 maanden worden alle muizen onderworpen aan een aantal testen (evenwicht, motoriek,...).
+Op basis van de testen wordt een score berekend.
+Een hoge score betekent dat deze muis een goede coördinatie heeft.
+
+## Design 5
+
+In een onderzoek naar de impact van stress bij het vervoeren van postduiven wordt bij 120 postduiven de lymfocytenconcentratie in het bloed gemeten. Vervolgens worden deze duiven gedurende drie uur vervoerd en bij aankomst wordt de lymfocytenconcentratie opnieuw gemeten. Men wilt nagaan of de lymfocytenconcentratie is gedaald.
