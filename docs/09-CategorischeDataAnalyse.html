@@ -1069,7 +1069,7 @@ Figuur&nbsp;9.5: Dichtheidsfuncties voor enkele Chi-kwadraat verdelingen
 <pre><code>[1] 0.481519</code></pre>
 </div>
 </div>
-<p>Omdat de observaties <span class="math inline">\(O_{ij}\)</span> in feite discrete getallen zijn, kan de toetsingsgrootheid <span class="math inline">\(X^2\)</span> slechts discrete waarden aannemen en kan een continue verdeling zoals de <span class="math inline">\(\chi^2_1\)</span>-verdeling slechts een benadering zijn voor haar werkelijke verdeling. Om de discrete verdeling beter bij de continue <span class="math inline">\(\chi^2_1\)</span>-verdeling te doen aansluiten, heeft men in de uitdrukking van de toetsingsgrootheid voor elke cel telkens 0.5 afgetrokken. Dit wordt een <em>continuïteitscorrectie</em> genoemd. In dit geval gaat het om de correctie van Yates en noemt men deze toets dan ook de <em>Pearson Chi-kwadraat toets met Yates correctie</em>. Wanneer de correctie niet gebruikt wordt (d.w.z. wanneer de getallen `0.5’ in de uitdrukking voor <span class="math inline">\(X^2\)</span> door 0 vervangen worden), dan spreekt men van de <em>Pearson Chi-kwadraat toets</em>. In R kan je deze toetsen uitvoeren door de optie op TRUE of FALSE te zetten:</p>
+<p>Omdat de observaties <span class="math inline">\(O_{ij}\)</span> in feite discrete getallen zijn, kan de toetsingsgrootheid <span class="math inline">\(X^2\)</span> slechts discrete waarden aannemen en kan een continue verdeling zoals de <span class="math inline">\(\chi^2_1\)</span>-verdeling slechts een benadering zijn voor haar werkelijke verdeling. Om de discrete verdeling beter bij de continue <span class="math inline">\(\chi^2_1\)</span>-verdeling te doen aansluiten, heeft men in de uitdrukking van de toetsingsgrootheid voor elke cel telkens 0.5 afgetrokken. Dit wordt een <em>continuïteitscorrectie</em> genoemd. In dit geval gaat het om de correctie van Yates en noemt men deze toets dan ook de <em>Pearson Chi-kwadraat toets met Yates correctie</em>. Wanneer de correctie niet gebruikt wordt (d.w.z. wanneer de getallen “0.5” in de uitdrukking voor <span class="math inline">\(X^2\)</span> door 0 vervangen worden), dan spreekt men van de <em>Pearson Chi-kwadraat toets</em>. In R kan je deze toetsen uitvoeren door de optie <code>correct</code> op TRUE of FALSE te zetten:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb50"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb50-1"><a href="#cb50-1" aria-hidden="true" tabindex="-1"></a><span class="fu">chisq.test</span>(brcaTab2)</span></code></pre></div><button title="Kopieer naar klembord" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -1271,15 +1271,15 @@ Multiple Comparisons of Means: Tukey Contrasts
 
 Fit: glm(formula = cancer ~ variant, family = binomial, data = brca)
 
-Quantile = 2.3243
+Quantile = 2.3238
 95% family-wise confidence level
  
 
 Linear Hypotheses:
                        Estimate lwr      upr     
-leu/leu - pro/pro == 0  0.21197 -0.22767  0.65161
-pro/leu - pro/pro == 0  0.13802 -0.13097  0.40701
-pro/leu - leu/leu == 0 -0.07395 -0.51375  0.36585</code></pre>
+leu/leu - pro/pro == 0  0.21197 -0.22757  0.65151
+pro/leu - pro/pro == 0  0.13802 -0.13091  0.40696
+pro/leu - leu/leu == 0 -0.07395 -0.51366  0.36576</code></pre>
 </div>
 </div>
 <p>Door middel van de <code>confint</code> functie worden BI’s verkregen op de log-odds ratios die gecorrigeerd zijn voor multiple testing. Deze kunnen als volgt worden teruggetransformeerd naar odds ratios:</p>
@@ -1288,13 +1288,13 @@ pro/leu - leu/leu == 0 -0.07395 -0.51375  0.36585</code></pre>
 <span id="cb66-2"><a href="#cb66-2" aria-hidden="true" tabindex="-1"></a>OR</span></code></pre></div><button title="Kopieer naar klembord" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>                   Estimate       lwr      upr
-leu/leu - pro/pro 1.2361111 0.7963902 1.918621
-pro/leu - pro/pro 1.1480000 0.8772430 1.502325
-pro/leu - leu/leu 0.9287191 0.5982486 1.441740
+leu/leu - pro/pro 1.2361111 0.7964646 1.918442
+pro/leu - pro/pro 1.1480000 0.8772931 1.502239
+pro/leu - leu/leu 0.9287191 0.5983045 1.441606
 attr(,"conf.level")
 [1] 0.95
 attr(,"calpha")
-[1] 2.324314</code></pre>
+[1] 2.32382</code></pre>
 </div>
 </div>
 <p>De odds ratios die worden bekomen met het logistisch regressiemodel zijn exact gelijk aan de odds ratios die we zouden bekomen op basis van Tabel <a href="#tbl-leu3" class="quarto-xref"><span>9.2</span></a>: vb. <span class="math inline">\(\text{OR}_\text{Leu/Leu-Pro/Pro}=89\times 266/(56\times 342)=\)</span> 1.236.</p>

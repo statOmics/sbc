@@ -131,7 +131,7 @@ $$ [\bar x - z_{\alpha/2} \text{SE}_{\bar x}, \bar x + z_{\alpha/2} \text{SE}_{\
 
 - Merk op dat voor een Bernoulli verdeling de variantie onder H$_0$ ook gekend is: $\pi_0 (1-\pi_0)$.
 
-- Dus onder $H_0$ is standaard error op \bar x:
+- Dus onder $H_0$ is standaard error op $\bar x$:
 
 $$
 \text{SE}_{0, \bar x}=\sqrt{\frac{\pi_0 (1-\pi_0)}{n}}
@@ -381,7 +381,7 @@ text(2.35,1.9,"\\MA",vfont=c("sans serif","bold"),cex=1.3)
 ***
 
 - Na 3 minuten, scheidingswand weg
-- aggressief vs niet-agressief mannentje
+- agressief vs niet-agressief mannetje
 - Elk vrouwtje onderging tweemaal de test: na verblijf in
 
     - vijandige omgeving (hoge populatie, weinig voedsel, veel concurrentie)
@@ -410,7 +410,7 @@ knitr::kable(hamsterTot,caption="Kruistabel van partnerkeuze bij dwerghamster.",
 
 - $\pi_1=P[\text{agressief mannetje } \vert \text{ verblijf vriendelijke omgeving}]$
 - $\hat \pi_1=(e+g)/n$
-- Absoluut riscoverschil (ARV)
+- Absoluut risicoverschil (ARV)
 \begin{equation*}
 \widehat{\text{ARV}}=\hat\pi_2-\hat\pi_1=\frac{e+f}{n}-\frac{e+g}{n}=\frac{f-g}{n}
 \end{equation*}
@@ -463,9 +463,9 @@ of 47.1%.
 \left[0.471-1.96\times 0.0952,0.471+1.96\times 0.0952\right]=[0.284,0.658]
 \end{equation*}
 
-- We hebben besluiten dus dat absolute risico verschil in het interval [28.4,65.8]% ligt en weten dat dergelijke intervallen voor grote steekproeven het werkelijke absolute risco verschil met een kans van 95% bevatten.
+- We besluiten dus dat het absolute risicoverschil in het interval [28.4,65.8]% ligt en weten dat dergelijke intervallen voor grote steekproeven het werkelijke absolute risicoverschil met een kans van 95% bevatten.
 
-- Op basis van het BI besluiten we op het 5% niveau dat het meer waarschijnlijk is dat vrouwelijke hamsters een aggressieve partner kiezen nadat ze in een vijandige omgeving hebben verbleven dan wanneer ze in een vriendelijke omgeving verbleven. De kans op de keuze van een agressief mannetje is 47% hoger nadat ze in een vijandige omgeving heeft verbleven (95% BI 28.4,65.8]%)
+- Op basis van het BI besluiten we op het 5% niveau dat het meer waarschijnlijk is dat vrouwelijke hamsters een agressieve partner kiezen nadat ze in een vijandige omgeving hebben verbleven dan wanneer ze in een vriendelijke omgeving verbleven. De kans op de keuze van een agressief mannetje is 47% hoger nadat ze in een vijandige omgeving heeft verbleven (95% BI [28.4,65.8]%)
 
 ***
 
@@ -489,7 +489,7 @@ knitr::kable(hamsterTot,
   \begin{eqnarray*}
   \text{E}\left[f/(f+g)\right]&\stackrel{H_0}{=}& 0.5\\
   f & \stackrel{H_0}{\sim}& \text{Binom}(n=f+g,\pi=0.5)\\
-  \text{SE}_{\frac{f}{f+g}} & \stackrel{H_0}{=}& \sqrt{(f+g)\times 0.5\times 0.5}=\frac{\sqrt{f+g}}{2}
+  \text{SD}[f] & \stackrel{H_0}{=}& \sqrt{(f+g)\times 0.5\times 0.5}=\frac{\sqrt{f+g}}{2}
 \end{eqnarray*}
 
 ***
@@ -497,10 +497,13 @@ knitr::kable(hamsterTot,
 - Asymptotisch one-sample z-test (o.b.v. normale verdeling)
 
 \begin{equation*}
-z <- \frac{f-(f+g)/2}{\sqrt{f+g}/2}=\frac{f-g}{\sqrt{f+g}}
+z = \frac{f-(f+g)/2}{\sqrt{f+g}/2}=\frac{f-g}{\sqrt{f+g}}
 \end{equation*}
 
-- De Normale benadering is goed als $$f \times g/(f+g) \geq 5$$
+
+
+- De Normale benadering $H_0: z \sim N(0,1)$
+is goed als $$f \times g/(f+g) \geq 5$$
 
 - In kleine steekproeven is het meer aangewezen om een continuïteitscorrectie te gebruiken d.m.v. de toetsingsgrootheid
 \begin{equation*}
@@ -518,7 +521,7 @@ mcnemar.test(hamster)
 
 
 - We verwerpen bijgevolg de nulhypothese op het 5% significantieniveau en
-- Besluiten dat de parternkeuze extreem significant geassocieerd is met de omgeving.
+- Besluiten dat de partnerkeuze extreem significant geassocieerd is met de omgeving.
 
 - We zien dat hier eveneens de continuïteitscorrectie werd uitgevoerd en dat we exact dezelfde p-waarde bekomen.
 
@@ -539,7 +542,7 @@ binom.test(x = f,
 
 ### Conclusie
 
-- Op basis van de exacte test besluiten we eveneens dat de parternkeuze extreem significant geassocieerd is met de omgeving ($p<0.001$).
+- Op basis van de exacte test besluiten we eveneens dat de partnerkeuze extreem significant geassocieerd is met de omgeving ($p<0.001$).
 - De kans op de keuze van een agressief mannetje ligt `r format(riskdiff*100,digits=3)`% hoger als een dwerghamster vrouwtje zich in een vijandige omgeving bevindt dan wanneer ze zich in een vriendelijke omgeving bevindt (95% BI [`r paste(format(bi*100,digits=3),collapse=", ")`]%).
 
 ***
@@ -568,7 +571,7 @@ knitr::kable(brcaHlp,
 
 - In case-controle studies kiest men een vast aantal cases en controles en spoort men voor hen op welke blootstellingen ze in het verleden ondervonden hebben.
 - Dergelijke studies noemt men ook retrospectief
-- Onmogelijk om het risico's and riscoverschillen op borstkanker te schatten: proportie van cases en controles weerspiegelt populatie niet!
+- Onmogelijk om het risico's en risicoverschillen op borstkanker te schatten: proportie van cases en controles weerspiegelt populatie niet!
 
 ***
 
@@ -586,7 +589,7 @@ knitr::kable(brcaHlp,
 - Relatief risico op blootstelling voor cases versus
 controles is bijgevolg $(89/800)/(56/572)=1.14$.
 - Vrouwen met borstkanker hebben dus 14% meer kans om de allelcombinatie Leu/Leu te hebben op het BRCA1 gen dan vrouwen zonder borstkanker.
-- Dit suggereert een associatie, maar drukt iet uit hoeveel hoger het risico op borstkanker is voor vrouwen met de allelcombinatie Leu/Leu dan voor andere vrouwen
+- Dit suggereert een associatie, maar drukt niet uit hoeveel hoger het risico op borstkanker is voor vrouwen met de allelcombinatie Leu/Leu dan voor andere vrouwen
 - Andere risicomaat?
 
 ***
@@ -624,7 +627,7 @@ Odds op allel Leu/Leu
 
 - Associatie tussen blootstelling en uitkomst:
 $$
-OR_{Leu/Leu}=\frac{\mbox{odds}_T}{\mbox{odds}_C}= \frac{f/(d+e)}{c/(a+b)}=\frac{f/(d+e)}{c/(a+b)}=1.15
+OR_{Leu/Leu}=\frac{\mbox{odds}_1}{\mbox{odds}_2}= \frac{f/(d+e)}{c/(a+b)}=1.15
 $$
 
 ***
@@ -737,16 +740,16 @@ x2 <- sum((abs(brcaTab2-expected) - .5)^2/expected)
 - Omdat observaties $O_{ij}$ discrete getallen zijn, kan
 toetsingsgrootheid $X^2$ slechts discrete waarden aannemen en kan
 continue verdeling zoals $\chi^2_1$-verdeling slechts een benadering zijn.
-- *continuïteitscorrectie*: 0.5 aftrekken van verwachte aantallen in elke cel $\longrightarrow$ om beter aan te laten sluiten bij $\chi^2_1$-verdeling
+- *continuïteitscorrectie*: in elke cel 0.5 aftrekken van $\lvert O_{ij}-E_{ij}\rvert$ (vóór het kwadrateren) $\longrightarrow$ om beter aan te laten sluiten bij $\chi^2_1$-verdeling
 - *Pearson
 Chi-kwadraat toets met Yates correctie*.
 - Wanneer de correctie niet gebruikt
-wordt (d.w.z. wanneer de getallen `0.5' in de uitdrukking voor $X^2$ door 0
+wordt (d.w.z. wanneer de getallen "0.5" in de uitdrukking voor $X^2$ door 0
 vervangen worden), dan spreekt men van de *Pearson Chi-kwadraat toets*.
 
 ***
 
-In R kan je deze toetsen uitvoeren door de optie \texttt{correct} op TRUE of FALSE te zetten:
+In R kan je deze toetsen uitvoeren door de optie `correct` op TRUE of FALSE te zetten:
 
 ```{r}
 chisq.test(brcaTab2)
@@ -779,8 +782,8 @@ zijn niet onafhankelijk (geassocieerd).
 - Als de variabele voorgesteld op de rijen $r$ mogelijke uitkomsten heeft en die op de kolommen $c$ mogelijke uitkomsten,
 dan noemt men de kruistabel die $X$ tegenover $Y$ uitzet, een $r \times c$ tabel.
 
-- Zoals voorheen vergelijkt men het aantal geobserveerde waarden in cel $(i,j)$, $O_{ij}$ genoteerd, met het aantal verwachte waarden onder de nulhypothese, $E_{ij}$
- -Opnieuw is $E_{ij}$ product van het $i$-de rijtotaal met het $j$-de
+- Zoals voorheen vergelijkt men het aantal geobserveerde waarden in cel $(i,j)$, $O_{ij}$ genoteerd, met het aantal verwachte waarden onder de nulhypothese, $E_{ij}$.
+- Opnieuw is $E_{ij}$ het product van het $i$-de rijtotaal met het $j$-de
 kolomtotaal gedeeld door het algemene totaal.
 
 \begin{equation*}

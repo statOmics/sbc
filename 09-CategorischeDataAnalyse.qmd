@@ -801,9 +801,9 @@ uitdrukking van de toetsingsgrootheid voor elke cel telkens 0.5 afgetrokken. Dit
 *continuïteitscorrectie* genoemd. In dit geval gaat het om de
 correctie van Yates en noemt men deze toets dan ook de *Pearson
 Chi-kwadraat toets met Yates correctie*. Wanneer de correctie niet gebruikt
-wordt (d.w.z. wanneer de getallen `0.5' in de uitdrukking voor $X^2$ door 0
+wordt (d.w.z. wanneer de getallen "0.5" in de uitdrukking voor $X^2$ door 0
 vervangen worden), dan spreekt men van de *Pearson Chi-kwadraat toets*.
-In R kan je deze toetsen uitvoeren door de optie \texttt{correct} op TRUE of FALSE te zetten:
+In R kan je deze toetsen uitvoeren door de optie `correct` op TRUE of FALSE te zetten:
 
 ```{r}
 chisq.test(brcaTab2)
