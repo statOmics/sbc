@@ -233,11 +233,11 @@
 \newcommand*\listoflistings{\listof{codelisting}{Lijst van listings}}
 \usepackage{amsthm}
 \theoremstyle{definition}
+\newtheorem{exercise}{Oefening}[chapter]
+\theoremstyle{definition}
 \newtheorem{definition}{Definitie}[chapter]
 \theoremstyle{definition}
 \newtheorem{example}{Voorbeeld}[chapter]
-\theoremstyle{definition}
-\newtheorem{exercise}{Oefening}[chapter]
 \theoremstyle{remark}
 \AtBeginDocument{\renewcommand*{\proofname}{Bewijs}}
 \newtheorem*{remark}{Opmerking}
@@ -268,7 +268,7 @@
 
 \title{Cursus Statistiek 2026-2027}
 \author{Lieven Clement}
-\date{2026-11-03}
+\date{2026-11-12}
 \begin{document}
 \frontmatter
 \maketitle
@@ -18086,16 +18086,19 @@ in de studie die niet homozygoot zijn in de mutatie\footnote{heterozygoot
 
 \begin{Shaded}
 \begin{Highlighting}[]
-\NormalTok{brcaTab2 }\OtherTok{\textless{}{-}} \FunctionTok{table}\NormalTok{(brca}\SpecialCharTok{$}\NormalTok{variant2, brca}\SpecialCharTok{$}\NormalTok{cancer)}
+\NormalTok{brcaTab2 }\OtherTok{\textless{}{-}} \FunctionTok{table}\NormalTok{(}
+  \FunctionTok{factor}\NormalTok{(brca}\SpecialCharTok{$}\NormalTok{variant2, }\AttributeTok{levels =} \FunctionTok{c}\NormalTok{(}\StringTok{"other"}\NormalTok{, }\StringTok{"leu/leu"}\NormalTok{)),}
+  \FunctionTok{factor}\NormalTok{(brca}\SpecialCharTok{$}\NormalTok{cancer, }\AttributeTok{levels =} \FunctionTok{c}\NormalTok{(}\StringTok{"control"}\NormalTok{, }\StringTok{"case"}\NormalTok{))}
+\NormalTok{)}
 \NormalTok{brcaTab2}
 \end{Highlighting}
 \end{Shaded}
 
 \begin{verbatim}
          
-          case control
-  leu/leu   89      56
-  other    711     516
+          control case
+  other       516  711
+  leu/leu      56   89
 \end{verbatim}
 
 \begin{table}
@@ -18149,20 +18152,24 @@ en is het product van het \(i\)-de rijtotaal met het \(j\)-de
 kolomtotaal gedeeld door het algemene totaal. In bovenstaand voorbeeld
 vinden we
 
+\begingroup\color{red}
+
 \begin{itemize}
 \item
-  \(E_{11}\) = het verwachte aantal onder \(H_0\) in de (1,1)-cel = 145
-  \(\times\) 800/1372 = 84.55 ;
+  \(E_{11}\) = het verwachte aantal onder \(H_0\) in de (1,1)-cel = 1227
+  \(\times\) 572/1372 = 511.5 ;
 \item
-  \(E_{12}\) = het verwachte aantal onder \(H_0\) in de (1,2)-cel = 145
-  \(\times\) 572/1372 = 60.45 ;
-\item
-  \(E_{21}\) = het verwachte aantal onder \(H_0\) in de (2,1)-cel = 1227
+  \(E_{12}\) = het verwachte aantal onder \(H_0\) in de (1,2)-cel = 1227
   \(\times\) 800/1372 = 715.5 ;
 \item
-  \(E_{22}\) = het verwachte aantal onder \(H_0\) in de (2,2)-cel = 1227
-  \(\times\) 572/1372 = 511.5 ;
+  \(E_{21}\) = het verwachte aantal onder \(H_0\) in de (2,1)-cel = 145
+  \(\times\) 572/1372 = 60.45 ;
+\item
+  \(E_{22}\) = het verwachte aantal onder \(H_0\) in de (2,2)-cel = 145
+  \(\times\) 800/1372 = 84.55 ;
 \end{itemize}
+
+\endgroup
 
 Een toets van de nulhypothese gebeurt nu op basis van een vergelijking
 tussen de geobserveerde aantallen in cellen \((i,j),\) genoteerd met
@@ -18222,8 +18229,8 @@ waarden groter dan \(x^2\) aanneemt.
 
 \begin{verbatim}
          [,1]     [,2]
-[1,]  84.5481  60.4519
-[2,] 715.4519 511.5481
+[1,] 511.5481 715.4519
+[2,]  60.4519  84.5481
 \end{verbatim}
 
 \begin{Shaded}
@@ -18246,7 +18253,7 @@ men in de uitdrukking van de toetsingsgrootheid voor elke cel telkens
 0.5 afgetrokken. Dit wordt een \emph{continuïteitscorrectie} genoemd. In
 dit geval gaat het om de correctie van Yates en noemt men deze toets dan
 ook de \emph{Pearson Chi-kwadraat toets met Yates correctie}. Wanneer de
-correctie niet gebruikt wordt (d.w.z. wanneer de getallen `0.5' in de
+correctie niet gebruikt wordt (d.w.z. wanneer de getallen ``0.5'' in de
 uitdrukking voor \(X^2\) door 0 vervangen worden), dan spreekt men van
 de \emph{Pearson Chi-kwadraat toets}. In R kan je deze toetsen uitvoeren
 door de optie \texttt{correct} op TRUE of FALSE te zetten:
@@ -18500,9 +18507,28 @@ AIC: 1867.9
 Number of Fisher Scoring iterations: 4
 \end{verbatim}
 
-Het intercept is de log-odds op kanker in de referentieklasse (Pro/Pro)
-en de hellingstermen zijn log odds ratio's tussen de behandeling en de
-referentieklasse:
+\begingroup\color{red}
+
+\begin{itemize}
+\item
+  Het intercept zou de log-odds op kanker zijn in de referentieklasse
+  (Pro/Pro) maar heeft hier geen interpretatie gezien het aantal cases
+  en controles in de steekproef vast zijn gekozen en geen weerspiegeling
+  zijn van de frequentie van voorkomen in de populatie.
+\item
+  De hellingsparameters zijn log odds ratio's. Gezien de odds ratio een
+  symmetrische maat is, is de interpretatie van de hellingsparameters
+  als de log odds ratio op kanker tussen de behandeling en de
+  referentieklasse toch correct.
+\item
+  De analyse laat dus toe om de resultaten onmiddellijk te interpreteren
+  in termen van Odds-ratio's.
+\item
+  Maar hier niet in termen van de odds zelf omwille van het case-control
+  design. Bij andere designs kan dat wel.
+\end{itemize}
+
+\endgroup
 
 \begin{eqnarray*}
 \log \text{ODDS}_\text{Pro/Pro}&=&\beta_0\\\\
@@ -18514,7 +18540,7 @@ referentieklasse:
 \end{eqnarray*}
 
 De analyse laat dus toe om de resultaten onmiddellijk te interpreteren
-in termen van Odds'es en Odds-ratio's!
+in termen van Odds-ratio's!
 
 Net zoals bij een ANOVA analyse bij een continue response, kan de anova
 functie worden gebruikt voor het testen of er een associatie is tussen
@@ -18597,15 +18623,15 @@ Multiple Comparisons of Means: Tukey Contrasts
 
 Fit: glm(formula = cancer ~ variant, family = binomial, data = brca)
 
-Quantile = 2.3241
+Quantile = 2.3252
 95% family-wise confidence level
  
 
 Linear Hypotheses:
                        Estimate lwr      upr     
-leu/leu - pro/pro == 0  0.21197 -0.22763  0.65157
-pro/leu - pro/pro == 0  0.13802 -0.13095  0.40699
-pro/leu - leu/leu == 0 -0.07395 -0.51371  0.36582
+leu/leu - pro/pro == 0  0.21197 -0.22783  0.65177
+pro/leu - pro/pro == 0  0.13802 -0.13107  0.40711
+pro/leu - leu/leu == 0 -0.07395 -0.51391  0.36601
 \end{verbatim}
 
 Door middel van de \texttt{confint} functie worden BI's verkregen op de
@@ -18621,13 +18647,13 @@ als volgt worden teruggetransformeerd naar odds ratios:
 
 \begin{verbatim}
                    Estimate       lwr      upr
-leu/leu - pro/pro 1.2361111 0.7964179 1.918554
-pro/leu - pro/pro 1.1480000 0.8772617 1.502293
-pro/leu - leu/leu 0.9287191 0.5982694 1.441690
+leu/leu - pro/pro 1.2361111 0.7962612 1.918931
+pro/leu - pro/pro 1.1480000 0.8771561 1.502474
+pro/leu - leu/leu 0.9287191 0.5981517 1.441974
 attr(,"conf.level")
 [1] 0.95
 attr(,"calpha")
-[1] 2.32413
+[1] 2.32517
 \end{verbatim}
 
 De odds ratios die worden bekomen met het logistisch regressiemodel zijn

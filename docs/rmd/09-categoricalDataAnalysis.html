@@ -3331,12 +3331,14 @@ OR_{case}=\frac{ \frac{ f}{c}}{ \frac{(d+e)}{(a+b)}} = \frac{f(a+b)}{c(d+e)}=OR_
 <li><p>Analoog kan men verwachte aantal <span class="math inline">\(E_{ij}\)</span> berekenen dat onder de nulhypothese in <em>elke cel</em> van de <span class="math inline">\(2\times 2\)</span> tabel zou liggen.</p></li>
 </ul>
 <hr>
+<div style="color: red;">
 <ul>
-<li><p><span class="math inline">\(E_{11}\)</span> = het verwachte aantal onder <span class="math inline">\(H_0\)</span> in de (1,1)-cel = 145 <span class="math inline">\(\times\)</span> 800/1372 = 84.55 ;</p></li>
-<li><p><span class="math inline">\(E_{12}\)</span> = het verwachte aantal onder <span class="math inline">\(H_0\)</span> in de (1,2)-cel = 145 <span class="math inline">\(\times\)</span> 572/1372 = 60.45 ;</p></li>
-<li><p><span class="math inline">\(E_{21}\)</span> = het verwachte aantal onder <span class="math inline">\(H_0\)</span> in de (2,1)-cel = 1227 <span class="math inline">\(\times\)</span> 800/1372 = 715.5 ;</p></li>
-<li><p><span class="math inline">\(E_{22}\)</span> = het verwachte aantal onder <span class="math inline">\(H_0\)</span> in de (2,2)-cel = 1227 <span class="math inline">\(\times\)</span> 572/1372 = 511.5 ;</p></li>
+<li><p><span class="math inline">\(E_{11}\)</span> = het verwachte aantal onder <span class="math inline">\(H_0\)</span> in de (1,1)-cel = 1227 <span class="math inline">\(\times\)</span> 572/1372 = 511.5 ;</p></li>
+<li><p><span class="math inline">\(E_{12}\)</span> = het verwachte aantal onder <span class="math inline">\(H_0\)</span> in de (1,2)-cel = 1227 <span class="math inline">\(\times\)</span> 800/1372 = 715.5 ;</p></li>
+<li><p><span class="math inline">\(E_{21}\)</span> = het verwachte aantal onder <span class="math inline">\(H_0\)</span> in de (2,1)-cel = 145 <span class="math inline">\(\times\)</span> 572/1372 = 60.45 ;</p></li>
+<li><p><span class="math inline">\(E_{22}\)</span> = het verwachte aantal onder <span class="math inline">\(H_0\)</span> in de (2,2)-cel = 145 <span class="math inline">\(\times\)</span> 800/1372 = 84.55 ;</p></li>
 </ul>
+</div>
 <p>Toetsstatistiek: <span class="math display">\[\begin{eqnarray*}
 X^2 &amp;=&amp; \frac{\left (|O_{11} - E_{11}| - .5 \right)^2 }{ E_{11}} + \frac{
 \left ( |O_{12} - E_{12}| - .5 \right)^2 }{E_{12} }+ \\
@@ -3371,8 +3373,8 @@ X^2 &amp;\stackrel{H_0}{\longrightarrow}&amp; \chi^2(df=1)
 <span id="cb35-6"><a href="#cb35-6" aria-hidden="true" tabindex="-1"></a>expected</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>         [,1]     [,2]
-[1,]  84.5481  60.4519
-[2,] 715.4519 511.5481</code></pre>
+[1,] 511.5481 715.4519
+[2,]  60.4519  84.5481</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a>x2 <span class="ot">&lt;-</span> <span class="fu">sum</span>((<span class="fu">abs</span>(brcaTab2<span class="sc">-</span>expected) <span class="sc">-</span> .<span class="dv">5</span>)<span class="sc">^</span><span class="dv">2</span><span class="sc">/</span>expected)</span>
 <span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a><span class="dv">1</span><span class="sc">-</span><span class="fu">pchisq</span>(x2,<span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -3551,7 +3553,15 @@ AIC: 1867.9
 Number of Fisher Scoring iterations: 4</code></pre>
 </div>
 </div>
-<p>Het intercept is de log-odds op kanker in de referentieklasse (Pro/Pro) en de hellingstermen zijn log odds ratio’s tussen de behandeling en de referentieklasse: <span class="math display">\[\begin{eqnarray*}
+<div style="color: red;">
+<ul>
+<li><p>Het intercept zou de log-odds op kanker zijn in de referentieklasse (Pro/Pro) maar heeft hier geen interpretatie gezien het aantal cases en controles in de steekproef vast zijn gekozen en geen weerspiegeling zijn van de prevalentie in de populatie.</p></li>
+<li><p>De hellingsparameters zijn log odds ratio’s. Gezien de odds ratio een symmetrische maat is, is de interpretatie van de hellingsparameters als de log odds ratio op kanker tussen de behandeling en de referentieklasse toch correct.</p></li>
+<li><p>De analyse laat dus toe om de resultaten onmiddellijk te interpreteren in termen van Odds-ratio’s.</p></li>
+<li><p>Maar hier niet in termen van de odds zelf omwille van het case-control design. Bij andere designs kan dat wel.</p></li>
+</ul>
+</div>
+<p><span class="math display">\[\begin{eqnarray*}
 \log \text{ODDS}_\text{Pro/Pro}&amp;=&amp;\beta_0\\\\
 \log \text{ODDS}_\text{Pro/Leu}&amp;=&amp;\beta_0+\beta_1\\\\
 \log \text{ODDS}_\text{Leu/Leu}&amp;=&amp;\beta_0+\beta_2\\\\
@@ -3559,9 +3569,6 @@ Number of Fisher Scoring iterations: 4</code></pre>
 &amp;=&amp;\beta_0+\beta_1-\beta_0=\beta_1\\\\
 \log  \frac{\text{ODDS}_\text{Leu/Leu}}{\text{ODDS}_\text{Pro/Pro}}&amp;=&amp;\beta_2
 \end{eqnarray*}\]</span></p>
-<ul>
-<li>De analyse laat dus toe om de resultaten onmiddellijk te interpreteren in termen van Odds’es en Odds-ratio’s!</li>
-</ul>
 <hr>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb49"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a><span class="fu">anova</span>(brcaLogit, <span class="at">test =</span> <span class="st">&quot;Chisq&quot;</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -3630,7 +3637,7 @@ Linear Hypotheses:
                        Estimate lwr      upr     
 leu/leu - pro/pro == 0  0.21197 -0.22758  0.65152
 pro/leu - pro/pro == 0  0.13802 -0.13092  0.40696
-pro/leu - leu/leu == 0 -0.07395 -0.51366  0.36577</code></pre>
+pro/leu - leu/leu == 0 -0.07395 -0.51366  0.36576</code></pre>
 </div>
 </div>
 <ul>
@@ -3645,13 +3652,13 @@ pro/leu - leu/leu == 0 -0.07395 -0.51366  0.36577</code></pre>
 <span id="cb55-2"><a href="#cb55-2" aria-hidden="true" tabindex="-1"></a>OR</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>                   Estimate       lwr      upr
-leu/leu - pro/pro 1.2361111 0.7964579 1.918458
-pro/leu - pro/pro 1.1480000 0.8772887 1.502247
-pro/leu - leu/leu 0.9287191 0.5982995 1.441618
+leu/leu - pro/pro 1.2361111 0.7964596 1.918453
+pro/leu - pro/pro 1.1480000 0.8772898 1.502245
+pro/leu - leu/leu 0.9287191 0.5983008 1.441615
 attr(,&quot;conf.level&quot;)
 [1] 0.95
 attr(,&quot;calpha&quot;)
-[1] 2.323864</code></pre>
+[1] 2.323853</code></pre>
 </div>
 </div>
 <ul>
@@ -4918,382 +4925,394 @@ Number of Fisher Scoring iterations: 5</code></pre>
 <span id="cb66-678"><a href="#cb66-678" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Hiertoe zullen we de kruistabel eerst herschrijven tot een 2x2 tabel</span>
 <span id="cb66-679"><a href="#cb66-679" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb66-680"><a href="#cb66-680" aria-hidden="true" tabindex="-1"></a><span class="in">```{r leu4, tidy=FALSE,echo=FALSE}</span></span>
-<span id="cb66-681"><a href="#cb66-681" aria-hidden="true" tabindex="-1"></a>brcaTab2 <span class="ot">&lt;-</span> <span class="fu">table</span>(brca<span class="sc">$</span>variant2,brca<span class="sc">$</span>cancer)</span>
-<span id="cb66-682"><a href="#cb66-682" aria-hidden="true" tabindex="-1"></a>brcaHlp2<span class="ot">=</span><span class="fu">data.frame</span>(<span class="at">Genotype=</span><span class="fu">c</span>(<span class="st">&quot;andere&quot;</span>,<span class="st">&quot;Leu/Leu&quot;</span>,<span class="st">&quot;Totaal&quot;</span>),<span class="at">Controles=</span><span class="fu">c</span>(<span class="st">&quot;516 (a)&quot;</span>,<span class="st">&quot;56 (b)&quot;</span>,<span class="st">&quot;572 (a+b)&quot;</span>),<span class="at">Cases=</span><span class="fu">c</span>(<span class="st">&quot;711 (c)&quot;</span>,<span class="st">&quot;89 (d)&quot;</span>,<span class="st">&quot;800 (c+d)&quot;</span>),<span class="at">Totaal=</span><span class="fu">c</span>(<span class="st">&quot;1227 (a+c)&quot;</span>,<span class="st">&quot;145 (b+d)&quot;</span>,<span class="st">&quot;1372 (n)&quot;</span>))</span>
-<span id="cb66-683"><a href="#cb66-683" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(brcaHlp2,</span>
-<span id="cb66-684"><a href="#cb66-684" aria-hidden="true" tabindex="-1"></a>  <span class="at">booktabs =</span> <span class="cn">TRUE</span>,  </span>
-<span id="cb66-685"><a href="#cb66-685" aria-hidden="true" tabindex="-1"></a>  <span class="at">format=</span><span class="st">&quot;markdown&quot;</span></span>
-<span id="cb66-686"><a href="#cb66-686" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb66-687"><a href="#cb66-687" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb66-688"><a href="#cb66-688" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb66-689"><a href="#cb66-689" aria-hidden="true" tabindex="-1"></a>***</span>
-<span id="cb66-690"><a href="#cb66-690" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb66-691"><a href="#cb66-691" aria-hidden="true" tabindex="-1"></a><span class="fu">## De Pearson Chi-kwadraat test voor ongepaarde gegevens</span></span>
-<span id="cb66-692"><a href="#cb66-692" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb66-693"><a href="#cb66-693" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Testen voor associatie tussen de categorische blootstelling (bvb. variant, X) en de categorische uitkomst (bvb. ziekte, Y).</span>
-<span id="cb66-694"><a href="#cb66-694" aria-hidden="true" tabindex="-1"></a>$$H_0: \text{Er is geen associatie tussen } X \text{ en } Y \text{ vs } H_1: X \text{ en } Y \text{ zijn geassocieerd}$$</span>
+<span id="cb66-681"><a href="#cb66-681" aria-hidden="true" tabindex="-1"></a>brcaTab2 <span class="ot">&lt;-</span> <span class="fu">table</span>(</span>
+<span id="cb66-682"><a href="#cb66-682" aria-hidden="true" tabindex="-1"></a>  <span class="fu">factor</span>(brca<span class="sc">$</span>variant2, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">&quot;other&quot;</span>, <span class="st">&quot;leu/leu&quot;</span>)),</span>
+<span id="cb66-683"><a href="#cb66-683" aria-hidden="true" tabindex="-1"></a>  <span class="fu">factor</span>(brca<span class="sc">$</span>cancer, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">&quot;control&quot;</span>, <span class="st">&quot;case&quot;</span>))</span>
+<span id="cb66-684"><a href="#cb66-684" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb66-685"><a href="#cb66-685" aria-hidden="true" tabindex="-1"></a>brcaHlp2<span class="ot">=</span><span class="fu">data.frame</span>(<span class="at">Genotype=</span><span class="fu">c</span>(<span class="st">&quot;andere&quot;</span>,<span class="st">&quot;Leu/Leu&quot;</span>,<span class="st">&quot;Totaal&quot;</span>),<span class="at">Controles=</span><span class="fu">c</span>(<span class="st">&quot;516 (a)&quot;</span>,<span class="st">&quot;56 (b)&quot;</span>,<span class="st">&quot;572 (a+b)&quot;</span>),<span class="at">Cases=</span><span class="fu">c</span>(<span class="st">&quot;711 (c)&quot;</span>,<span class="st">&quot;89 (d)&quot;</span>,<span class="st">&quot;800 (c+d)&quot;</span>),<span class="at">Totaal=</span><span class="fu">c</span>(<span class="st">&quot;1227 (a+c)&quot;</span>,<span class="st">&quot;145 (b+d)&quot;</span>,<span class="st">&quot;1372 (n)&quot;</span>))</span>
+<span id="cb66-686"><a href="#cb66-686" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(brcaHlp2,</span>
+<span id="cb66-687"><a href="#cb66-687" aria-hidden="true" tabindex="-1"></a>  <span class="at">booktabs =</span> <span class="cn">TRUE</span>,  </span>
+<span id="cb66-688"><a href="#cb66-688" aria-hidden="true" tabindex="-1"></a>  <span class="at">format=</span><span class="st">&quot;markdown&quot;</span></span>
+<span id="cb66-689"><a href="#cb66-689" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb66-690"><a href="#cb66-690" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb66-691"><a href="#cb66-691" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb66-692"><a href="#cb66-692" aria-hidden="true" tabindex="-1"></a>***</span>
+<span id="cb66-693"><a href="#cb66-693" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb66-694"><a href="#cb66-694" aria-hidden="true" tabindex="-1"></a><span class="fu">## De Pearson Chi-kwadraat test voor ongepaarde gegevens</span></span>
 <span id="cb66-695"><a href="#cb66-695" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb66-696"><a href="#cb66-696" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Beschouw de rijtotalen $n_\text{andere}=a+c$, $n_\text{leu,leu}=b+d$ enerzijds en</span>
-<span id="cb66-697"><a href="#cb66-697" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>de kolomtotalen $n_\text{contr}=a+b$ en $n_\text{case}=c+d$ anderzijds.</span>
-<span id="cb66-698"><a href="#cb66-698" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Zij verstrekken informatie over de *marginale verdeling* van de blootstelling (bvb. variant, X) en de uitkomst (bvb. ziekte, Y),</span>
-<span id="cb66-699"><a href="#cb66-699" aria-hidden="true" tabindex="-1"></a>maar niet over de associatie tussen die veranderlijken.</span>
-<span id="cb66-700"><a href="#cb66-700" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Onder $H_0$ zijn $X$ en $Y$ onafhankelijk zijn en verwacht men een proportie $(b+d)/n$</span>
-<span id="cb66-701"><a href="#cb66-701" aria-hidden="true" tabindex="-1"></a>van $a+b$ controles met een Leu/Leu variant, of dat $(a+b)(b+d)/n$ een Leu/Leu variant hebben</span>
-<span id="cb66-702"><a href="#cb66-702" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Analoog kan men verwachte aantal $E_{ij}$ berekenen dat onder de nulhypothese in *elke cel* van de $2\times 2$ tabel zou liggen.</span>
-<span id="cb66-703"><a href="#cb66-703" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb66-704"><a href="#cb66-704" aria-hidden="true" tabindex="-1"></a>***</span>
-<span id="cb66-705"><a href="#cb66-705" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb66-706"><a href="#cb66-706" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>$E_{11}$ = het verwachte aantal onder $H_0$ in de (1,1)-cel = <span class="in">`r sum(brcaTab2[1,])`</span> $\times$ <span class="in">`r sum(brcaTab2[,1])`</span>/<span class="in">`r sum(brcaTab2)`</span> = <span class="in">`r format(sum(brcaTab2[1,])*sum(brcaTab2[,1])/sum(brcaTab2),digits=4)`</span> ;</span>
-<span id="cb66-707"><a href="#cb66-707" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb66-708"><a href="#cb66-708" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>$E_{12}$ = het verwachte aantal onder $H_0$ in de (1,2)-cel = <span class="in">`r sum(brcaTab2[1,])`</span> $\times$ <span class="in">`r sum(brcaTab2[,2])`</span>/<span class="in">`r sum(brcaTab2)`</span> = <span class="in">`r format(sum(brcaTab2[1,])*sum(brcaTab2[,2])/sum(brcaTab2),digits=4)`</span> ;</span>
-<span id="cb66-709"><a href="#cb66-709" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb66-710"><a href="#cb66-710" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>$E_{21}$ = het verwachte aantal onder $H_0$ in de (2,1)-cel = <span class="in">`r sum(brcaTab2[2,])`</span> $\times$ <span class="in">`r sum(brcaTab2[,1])`</span>/<span class="in">`r sum(brcaTab2)`</span> = <span class="in">`r format(sum(brcaTab2[2,])*sum(brcaTab2[,1])/sum(brcaTab2),digits=4)`</span> ;</span>
+<span id="cb66-696"><a href="#cb66-696" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Testen voor associatie tussen de categorische blootstelling (bvb. variant, X) en de categorische uitkomst (bvb. ziekte, Y).</span>
+<span id="cb66-697"><a href="#cb66-697" aria-hidden="true" tabindex="-1"></a>$$H_0: \text{Er is geen associatie tussen } X \text{ en } Y \text{ vs } H_1: X \text{ en } Y \text{ zijn geassocieerd}$$</span>
+<span id="cb66-698"><a href="#cb66-698" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb66-699"><a href="#cb66-699" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Beschouw de rijtotalen $n_\text{andere}=a+c$, $n_\text{leu,leu}=b+d$ enerzijds en</span>
+<span id="cb66-700"><a href="#cb66-700" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>de kolomtotalen $n_\text{contr}=a+b$ en $n_\text{case}=c+d$ anderzijds.</span>
+<span id="cb66-701"><a href="#cb66-701" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Zij verstrekken informatie over de *marginale verdeling* van de blootstelling (bvb. variant, X) en de uitkomst (bvb. ziekte, Y),</span>
+<span id="cb66-702"><a href="#cb66-702" aria-hidden="true" tabindex="-1"></a>maar niet over de associatie tussen die veranderlijken.</span>
+<span id="cb66-703"><a href="#cb66-703" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Onder $H_0$ zijn $X$ en $Y$ onafhankelijk zijn en verwacht men een proportie $(b+d)/n$</span>
+<span id="cb66-704"><a href="#cb66-704" aria-hidden="true" tabindex="-1"></a>van $a+b$ controles met een Leu/Leu variant, of dat $(a+b)(b+d)/n$ een Leu/Leu variant hebben</span>
+<span id="cb66-705"><a href="#cb66-705" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Analoog kan men verwachte aantal $E_{ij}$ berekenen dat onder de nulhypothese in *elke cel* van de $2\times 2$ tabel zou liggen.</span>
+<span id="cb66-706"><a href="#cb66-706" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb66-707"><a href="#cb66-707" aria-hidden="true" tabindex="-1"></a>***</span>
+<span id="cb66-708"><a href="#cb66-708" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb66-709"><a href="#cb66-709" aria-hidden="true" tabindex="-1"></a>::: {style=&quot;color: red;&quot;}</span>
+<span id="cb66-710"><a href="#cb66-710" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>$E_{11}$ = het verwachte aantal onder $H_0$ in de (1,1)-cel = <span class="in">`r sum(brcaTab2[1,])`</span> $\times$ <span class="in">`r sum(brcaTab2[,1])`</span>/<span class="in">`r sum(brcaTab2)`</span> = <span class="in">`r format(sum(brcaTab2[1,])*sum(brcaTab2[,1])/sum(brcaTab2),digits=4)`</span> ;</span>
 <span id="cb66-711"><a href="#cb66-711" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb66-712"><a href="#cb66-712" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>$E_{22}$ = het verwachte aantal onder $H_0$ in de (2,2)-cel = <span class="in">`r sum(brcaTab2[2,])`</span> $\times$ <span class="in">`r sum(brcaTab2[,2])`</span>/<span class="in">`r sum(brcaTab2)`</span> = <span class="in">`r format(sum(brcaTab2[2,])*sum(brcaTab2[,2])/sum(brcaTab2),digits=4)`</span> ;</span>
+<span id="cb66-712"><a href="#cb66-712" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>$E_{12}$ = het verwachte aantal onder $H_0$ in de (1,2)-cel = <span class="in">`r sum(brcaTab2[1,])`</span> $\times$ <span class="in">`r sum(brcaTab2[,2])`</span>/<span class="in">`r sum(brcaTab2)`</span> = <span class="in">`r format(sum(brcaTab2[1,])*sum(brcaTab2[,2])/sum(brcaTab2),digits=4)`</span> ;</span>
 <span id="cb66-713"><a href="#cb66-713" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb66-714"><a href="#cb66-714" aria-hidden="true" tabindex="-1"></a>Toetsstatistiek:</span>
-<span id="cb66-715"><a href="#cb66-715" aria-hidden="true" tabindex="-1"></a>\begin{eqnarray*}</span>
-<span id="cb66-716"><a href="#cb66-716" aria-hidden="true" tabindex="-1"></a>X^2 &amp;=&amp; \frac{\left (|O_{11} - E_{11}| - .5 \right)^2 }{ E_{11}} + \frac{</span>
-<span id="cb66-717"><a href="#cb66-717" aria-hidden="true" tabindex="-1"></a>\left ( |O_{12} - E_{12}| - .5 \right)^2 }{E_{12} }+ <span class="sc">\\</span></span>
-<span id="cb66-718"><a href="#cb66-718" aria-hidden="true" tabindex="-1"></a>&amp;&amp;\quad\quad</span>
-<span id="cb66-719"><a href="#cb66-719" aria-hidden="true" tabindex="-1"></a>\frac{ \left ( |O_{21}</span>
-<span id="cb66-720"><a href="#cb66-720" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>E_{21}| - .5 \right)^2 }{E_{21}}+ \frac{ \left ( |O_{22} - E_{22}| - .5</span>
-<span id="cb66-721"><a href="#cb66-721" aria-hidden="true" tabindex="-1"></a>\right)^2 }{E_{22} }<span class="sc">\\</span></span>
-<span id="cb66-722"><a href="#cb66-722" aria-hidden="true" tabindex="-1"></a> X^2 &amp;\stackrel{H_0}{\longrightarrow}&amp; \chi^2(df=1)</span>
-<span id="cb66-723"><a href="#cb66-723" aria-hidden="true" tabindex="-1"></a>\end{eqnarray*}</span>
-<span id="cb66-724"><a href="#cb66-724" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb66-725"><a href="#cb66-725" aria-hidden="true" tabindex="-1"></a>***</span>
-<span id="cb66-726"><a href="#cb66-726" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb66-727"><a href="#cb66-727" aria-hidden="true" tabindex="-1"></a><span class="in">```{r, out.width=&#39;100%&#39;, fig.asp=.8, fig.align=&#39;center&#39;,echo=FALSE}</span></span>
-<span id="cb66-728"><a href="#cb66-728" aria-hidden="true" tabindex="-1"></a>grid<span class="ot">=</span><span class="fu">seq</span>(<span class="dv">0</span>,<span class="dv">10</span>,.<span class="dv">1</span>)</span>
-<span id="cb66-729"><a href="#cb66-729" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(grid,<span class="fu">dchisq</span>(grid,<span class="dv">1</span>),<span class="at">type=</span><span class="st">&quot;l&quot;</span>,<span class="at">lwd=</span><span class="dv">2</span>)</span>
-<span id="cb66-730"><a href="#cb66-730" aria-hidden="true" tabindex="-1"></a>dfs<span class="ot">=</span><span class="fu">c</span>(<span class="dv">1</span>,<span class="dv">2</span>,<span class="dv">5</span>)</span>
-<span id="cb66-731"><a href="#cb66-731" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (i <span class="cf">in</span> <span class="dv">2</span><span class="sc">:</span><span class="dv">3</span>)</span>
-<span id="cb66-732"><a href="#cb66-732" aria-hidden="true" tabindex="-1"></a>    <span class="fu">lines</span>(grid,<span class="fu">dchisq</span>(grid,dfs[i]),<span class="at">col=</span>i,<span class="at">lwd=</span><span class="dv">2</span>)</span>
-<span id="cb66-733"><a href="#cb66-733" aria-hidden="true" tabindex="-1"></a><span class="fu">legend</span>(<span class="st">&quot;topright&quot;</span>,<span class="at">lty=</span><span class="dv">1</span>,<span class="at">lwd=</span><span class="dv">2</span>,<span class="at">col=</span><span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>,<span class="at">legend=</span><span class="fu">sapply</span>(dfs, <span class="cf">function</span>(d) <span class="fu">as.expression</span>(<span class="fu">substitute</span>(chi[df<span class="sc">==</span>val]<span class="sc">^</span><span class="dv">2</span>,<span class="fu">list</span>(<span class="at">val=</span>d)))))</span>
-<span id="cb66-734"><a href="#cb66-734" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb66-735"><a href="#cb66-735" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb66-736"><a href="#cb66-736" aria-hidden="true" tabindex="-1"></a>***</span>
-<span id="cb66-737"><a href="#cb66-737" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb66-738"><a href="#cb66-738" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Toetsingsgrootheid  groot $\longrightarrow$ indicatie voor</span>
-<span id="cb66-739"><a href="#cb66-739" aria-hidden="true" tabindex="-1"></a>afwijking van $H_0$.</span>
-<span id="cb66-740"><a href="#cb66-740" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>De p-waarde voor een 2-zijdige toets is</span>
-<span id="cb66-741"><a href="#cb66-741" aria-hidden="true" tabindex="-1"></a>kans om grotere waarde voor toetsingsgrootheid te observeren dan</span>
-<span id="cb66-742"><a href="#cb66-742" aria-hidden="true" tabindex="-1"></a>geobserveerde waarde $x^2$ als nulhypothese waar is $\longrightarrow$ kans dat $\chi^2_1$-verdeelde toevalsveranderlijke waarden groter dan $x^2$</span>
-<span id="cb66-743"><a href="#cb66-743" aria-hidden="true" tabindex="-1"></a>aanneemt.</span>
-<span id="cb66-744"><a href="#cb66-744" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb66-745"><a href="#cb66-745" aria-hidden="true" tabindex="-1"></a>***</span>
-<span id="cb66-746"><a href="#cb66-746" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb66-749"><a href="#cb66-749" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb66-750"><a href="#cb66-750" aria-hidden="true" tabindex="-1"></a>expected <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="dv">0</span>,<span class="at">nrow=</span><span class="dv">2</span>,<span class="at">ncol=</span><span class="dv">2</span>)</span>
-<span id="cb66-751"><a href="#cb66-751" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (i <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>)</span>
-<span id="cb66-752"><a href="#cb66-752" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> (j <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>)</span>
-<span id="cb66-753"><a href="#cb66-753" aria-hidden="true" tabindex="-1"></a>        expected[i,j] <span class="ot">&lt;-</span></span>
-<span id="cb66-754"><a href="#cb66-754" aria-hidden="true" tabindex="-1"></a>            <span class="fu">sum</span>(brcaTab2[i,])<span class="sc">*</span><span class="fu">sum</span>(brcaTab2[,j])<span class="sc">/</span><span class="fu">sum</span>(brcaTab2)</span>
-<span id="cb66-755"><a href="#cb66-755" aria-hidden="true" tabindex="-1"></a>expected</span>
-<span id="cb66-756"><a href="#cb66-756" aria-hidden="true" tabindex="-1"></a>x2 <span class="ot">&lt;-</span> <span class="fu">sum</span>((<span class="fu">abs</span>(brcaTab2<span class="sc">-</span>expected) <span class="sc">-</span> .<span class="dv">5</span>)<span class="sc">^</span><span class="dv">2</span><span class="sc">/</span>expected)</span>
-<span id="cb66-757"><a href="#cb66-757" aria-hidden="true" tabindex="-1"></a><span class="dv">1</span><span class="sc">-</span><span class="fu">pchisq</span>(x2,<span class="dv">1</span>)</span>
-<span id="cb66-758"><a href="#cb66-758" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb66-759"><a href="#cb66-759" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb66-760"><a href="#cb66-760" aria-hidden="true" tabindex="-1"></a>***</span>
-<span id="cb66-761"><a href="#cb66-761" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb66-762"><a href="#cb66-762" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Omdat observaties $O_{ij}$ discrete getallen zijn, kan</span>
-<span id="cb66-763"><a href="#cb66-763" aria-hidden="true" tabindex="-1"></a>toetsingsgrootheid $X^2$ slechts discrete waarden aannemen en kan</span>
-<span id="cb66-764"><a href="#cb66-764" aria-hidden="true" tabindex="-1"></a>continue verdeling zoals $\chi^2_1$-verdeling slechts een benadering zijn.</span>
-<span id="cb66-765"><a href="#cb66-765" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>*continuïteitscorrectie*: in elke cel 0.5 aftrekken van $\lvert O_{ij}-E_{ij}\rvert$ (vóór het kwadrateren) $\longrightarrow$ om beter aan te laten sluiten bij $\chi^2_1$-verdeling</span>
-<span id="cb66-766"><a href="#cb66-766" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>*Pearson</span>
-<span id="cb66-767"><a href="#cb66-767" aria-hidden="true" tabindex="-1"></a>Chi-kwadraat toets met Yates correctie*.</span>
-<span id="cb66-768"><a href="#cb66-768" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Wanneer de correctie niet gebruikt</span>
-<span id="cb66-769"><a href="#cb66-769" aria-hidden="true" tabindex="-1"></a>wordt (d.w.z. wanneer de getallen &quot;0.5&quot; in de uitdrukking voor $X^2$ door 0</span>
-<span id="cb66-770"><a href="#cb66-770" aria-hidden="true" tabindex="-1"></a>vervangen worden), dan spreekt men van de *Pearson Chi-kwadraat toets*.</span>
-<span id="cb66-771"><a href="#cb66-771" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb66-772"><a href="#cb66-772" aria-hidden="true" tabindex="-1"></a>***</span>
-<span id="cb66-773"><a href="#cb66-773" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb66-774"><a href="#cb66-774" aria-hidden="true" tabindex="-1"></a>In R kan je deze toetsen uitvoeren door de optie <span class="in">`correct`</span> op TRUE of FALSE te zetten:</span>
-<span id="cb66-775"><a href="#cb66-775" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb66-778"><a href="#cb66-778" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb66-779"><a href="#cb66-779" aria-hidden="true" tabindex="-1"></a><span class="fu">chisq.test</span>(brcaTab2)</span>
-<span id="cb66-780"><a href="#cb66-780" aria-hidden="true" tabindex="-1"></a><span class="fu">chisq.test</span>(brcaTab2, <span class="at">correct=</span><span class="cn">FALSE</span>)</span>
-<span id="cb66-781"><a href="#cb66-781" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb66-782"><a href="#cb66-782" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb66-783"><a href="#cb66-783" aria-hidden="true" tabindex="-1"></a>***</span>
-<span id="cb66-784"><a href="#cb66-784" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb66-785"><a href="#cb66-785" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Zelfs met continuïteitscorrectie is $\chi^2_1$ benadering slechts</span>
-<span id="cb66-786"><a href="#cb66-786" aria-hidden="true" tabindex="-1"></a>verantwoord als in geen enkele van de cellen het verwachte aantal onder</span>
-<span id="cb66-787"><a href="#cb66-787" aria-hidden="true" tabindex="-1"></a>$H_0$ kleiner is dan 5.</span>
-<span id="cb66-788"><a href="#cb66-788" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Wanneer de $\chi^2$-benadering niet verantwoord is, kan men een  *Fisher&#39;s exact test* uitvoeren.</span>
-<span id="cb66-789"><a href="#cb66-789" aria-hidden="true" tabindex="-1"></a><span class="ss">-  </span>De nulhypothese van deze test is eveneens dat $X$ en $Y$ onafhankelijk zijn, en de alternatieve hypothese dat $X$ en $Y$</span>
-<span id="cb66-790"><a href="#cb66-790" aria-hidden="true" tabindex="-1"></a>afhankelijk zijn.</span>
-<span id="cb66-791"><a href="#cb66-791" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb66-794"><a href="#cb66-794" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb66-795"><a href="#cb66-795" aria-hidden="true" tabindex="-1"></a><span class="fu">fisher.test</span>(brcaTab2)</span>
-<span id="cb66-796"><a href="#cb66-796" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb66-797"><a href="#cb66-797" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb66-798"><a href="#cb66-798" aria-hidden="true" tabindex="-1"></a>***</span>
-<span id="cb66-799"><a href="#cb66-799" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb66-800"><a href="#cb66-800" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb66-801"><a href="#cb66-801" aria-hidden="true" tabindex="-1"></a><span class="fu">### Uitbreiding naar categorische variabelen met meerdere niveaus</span></span>
+<span id="cb66-714"><a href="#cb66-714" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>$E_{21}$ = het verwachte aantal onder $H_0$ in de (2,1)-cel = <span class="in">`r sum(brcaTab2[2,])`</span> $\times$ <span class="in">`r sum(brcaTab2[,1])`</span>/<span class="in">`r sum(brcaTab2)`</span> = <span class="in">`r format(sum(brcaTab2[2,])*sum(brcaTab2[,1])/sum(brcaTab2),digits=4)`</span> ;</span>
+<span id="cb66-715"><a href="#cb66-715" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb66-716"><a href="#cb66-716" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>$E_{22}$ = het verwachte aantal onder $H_0$ in de (2,2)-cel = <span class="in">`r sum(brcaTab2[2,])`</span> $\times$ <span class="in">`r sum(brcaTab2[,2])`</span>/<span class="in">`r sum(brcaTab2)`</span> = <span class="in">`r format(sum(brcaTab2[2,])*sum(brcaTab2[,2])/sum(brcaTab2),digits=4)`</span> ;</span>
+<span id="cb66-717"><a href="#cb66-717" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb66-718"><a href="#cb66-718" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb66-719"><a href="#cb66-719" aria-hidden="true" tabindex="-1"></a>Toetsstatistiek:</span>
+<span id="cb66-720"><a href="#cb66-720" aria-hidden="true" tabindex="-1"></a>\begin{eqnarray*}</span>
+<span id="cb66-721"><a href="#cb66-721" aria-hidden="true" tabindex="-1"></a>X^2 &amp;=&amp; \frac{\left (|O_{11} - E_{11}| - .5 \right)^2 }{ E_{11}} + \frac{</span>
+<span id="cb66-722"><a href="#cb66-722" aria-hidden="true" tabindex="-1"></a>\left ( |O_{12} - E_{12}| - .5 \right)^2 }{E_{12} }+ <span class="sc">\\</span></span>
+<span id="cb66-723"><a href="#cb66-723" aria-hidden="true" tabindex="-1"></a>&amp;&amp;\quad\quad</span>
+<span id="cb66-724"><a href="#cb66-724" aria-hidden="true" tabindex="-1"></a>\frac{ \left ( |O_{21}</span>
+<span id="cb66-725"><a href="#cb66-725" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>E_{21}| - .5 \right)^2 }{E_{21}}+ \frac{ \left ( |O_{22} - E_{22}| - .5</span>
+<span id="cb66-726"><a href="#cb66-726" aria-hidden="true" tabindex="-1"></a>\right)^2 }{E_{22} }<span class="sc">\\</span></span>
+<span id="cb66-727"><a href="#cb66-727" aria-hidden="true" tabindex="-1"></a> X^2 &amp;\stackrel{H_0}{\longrightarrow}&amp; \chi^2(df=1)</span>
+<span id="cb66-728"><a href="#cb66-728" aria-hidden="true" tabindex="-1"></a>\end{eqnarray*}</span>
+<span id="cb66-729"><a href="#cb66-729" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb66-730"><a href="#cb66-730" aria-hidden="true" tabindex="-1"></a>***</span>
+<span id="cb66-731"><a href="#cb66-731" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb66-732"><a href="#cb66-732" aria-hidden="true" tabindex="-1"></a><span class="in">```{r, out.width=&#39;100%&#39;, fig.asp=.8, fig.align=&#39;center&#39;,echo=FALSE}</span></span>
+<span id="cb66-733"><a href="#cb66-733" aria-hidden="true" tabindex="-1"></a>grid<span class="ot">=</span><span class="fu">seq</span>(<span class="dv">0</span>,<span class="dv">10</span>,.<span class="dv">1</span>)</span>
+<span id="cb66-734"><a href="#cb66-734" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(grid,<span class="fu">dchisq</span>(grid,<span class="dv">1</span>),<span class="at">type=</span><span class="st">&quot;l&quot;</span>,<span class="at">lwd=</span><span class="dv">2</span>)</span>
+<span id="cb66-735"><a href="#cb66-735" aria-hidden="true" tabindex="-1"></a>dfs<span class="ot">=</span><span class="fu">c</span>(<span class="dv">1</span>,<span class="dv">2</span>,<span class="dv">5</span>)</span>
+<span id="cb66-736"><a href="#cb66-736" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (i <span class="cf">in</span> <span class="dv">2</span><span class="sc">:</span><span class="dv">3</span>)</span>
+<span id="cb66-737"><a href="#cb66-737" aria-hidden="true" tabindex="-1"></a>    <span class="fu">lines</span>(grid,<span class="fu">dchisq</span>(grid,dfs[i]),<span class="at">col=</span>i,<span class="at">lwd=</span><span class="dv">2</span>)</span>
+<span id="cb66-738"><a href="#cb66-738" aria-hidden="true" tabindex="-1"></a><span class="fu">legend</span>(<span class="st">&quot;topright&quot;</span>,<span class="at">lty=</span><span class="dv">1</span>,<span class="at">lwd=</span><span class="dv">2</span>,<span class="at">col=</span><span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>,<span class="at">legend=</span><span class="fu">sapply</span>(dfs, <span class="cf">function</span>(d) <span class="fu">as.expression</span>(<span class="fu">substitute</span>(chi[df<span class="sc">==</span>val]<span class="sc">^</span><span class="dv">2</span>,<span class="fu">list</span>(<span class="at">val=</span>d)))))</span>
+<span id="cb66-739"><a href="#cb66-739" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb66-740"><a href="#cb66-740" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb66-741"><a href="#cb66-741" aria-hidden="true" tabindex="-1"></a>***</span>
+<span id="cb66-742"><a href="#cb66-742" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb66-743"><a href="#cb66-743" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Toetsingsgrootheid  groot $\longrightarrow$ indicatie voor</span>
+<span id="cb66-744"><a href="#cb66-744" aria-hidden="true" tabindex="-1"></a>afwijking van $H_0$.</span>
+<span id="cb66-745"><a href="#cb66-745" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>De p-waarde voor een 2-zijdige toets is</span>
+<span id="cb66-746"><a href="#cb66-746" aria-hidden="true" tabindex="-1"></a>kans om grotere waarde voor toetsingsgrootheid te observeren dan</span>
+<span id="cb66-747"><a href="#cb66-747" aria-hidden="true" tabindex="-1"></a>geobserveerde waarde $x^2$ als nulhypothese waar is $\longrightarrow$ kans dat $\chi^2_1$-verdeelde toevalsveranderlijke waarden groter dan $x^2$</span>
+<span id="cb66-748"><a href="#cb66-748" aria-hidden="true" tabindex="-1"></a>aanneemt.</span>
+<span id="cb66-749"><a href="#cb66-749" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb66-750"><a href="#cb66-750" aria-hidden="true" tabindex="-1"></a>***</span>
+<span id="cb66-751"><a href="#cb66-751" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb66-754"><a href="#cb66-754" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb66-755"><a href="#cb66-755" aria-hidden="true" tabindex="-1"></a>expected <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="dv">0</span>,<span class="at">nrow=</span><span class="dv">2</span>,<span class="at">ncol=</span><span class="dv">2</span>)</span>
+<span id="cb66-756"><a href="#cb66-756" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (i <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>)</span>
+<span id="cb66-757"><a href="#cb66-757" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> (j <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>)</span>
+<span id="cb66-758"><a href="#cb66-758" aria-hidden="true" tabindex="-1"></a>        expected[i,j] <span class="ot">&lt;-</span></span>
+<span id="cb66-759"><a href="#cb66-759" aria-hidden="true" tabindex="-1"></a>            <span class="fu">sum</span>(brcaTab2[i,])<span class="sc">*</span><span class="fu">sum</span>(brcaTab2[,j])<span class="sc">/</span><span class="fu">sum</span>(brcaTab2)</span>
+<span id="cb66-760"><a href="#cb66-760" aria-hidden="true" tabindex="-1"></a>expected</span>
+<span id="cb66-761"><a href="#cb66-761" aria-hidden="true" tabindex="-1"></a>x2 <span class="ot">&lt;-</span> <span class="fu">sum</span>((<span class="fu">abs</span>(brcaTab2<span class="sc">-</span>expected) <span class="sc">-</span> .<span class="dv">5</span>)<span class="sc">^</span><span class="dv">2</span><span class="sc">/</span>expected)</span>
+<span id="cb66-762"><a href="#cb66-762" aria-hidden="true" tabindex="-1"></a><span class="dv">1</span><span class="sc">-</span><span class="fu">pchisq</span>(x2,<span class="dv">1</span>)</span>
+<span id="cb66-763"><a href="#cb66-763" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb66-764"><a href="#cb66-764" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb66-765"><a href="#cb66-765" aria-hidden="true" tabindex="-1"></a>***</span>
+<span id="cb66-766"><a href="#cb66-766" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb66-767"><a href="#cb66-767" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Omdat observaties $O_{ij}$ discrete getallen zijn, kan</span>
+<span id="cb66-768"><a href="#cb66-768" aria-hidden="true" tabindex="-1"></a>toetsingsgrootheid $X^2$ slechts discrete waarden aannemen en kan</span>
+<span id="cb66-769"><a href="#cb66-769" aria-hidden="true" tabindex="-1"></a>continue verdeling zoals $\chi^2_1$-verdeling slechts een benadering zijn.</span>
+<span id="cb66-770"><a href="#cb66-770" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>*continuïteitscorrectie*: in elke cel 0.5 aftrekken van $\lvert O_{ij}-E_{ij}\rvert$ (vóór het kwadrateren) $\longrightarrow$ om beter aan te laten sluiten bij $\chi^2_1$-verdeling</span>
+<span id="cb66-771"><a href="#cb66-771" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>*Pearson</span>
+<span id="cb66-772"><a href="#cb66-772" aria-hidden="true" tabindex="-1"></a>Chi-kwadraat toets met Yates correctie*.</span>
+<span id="cb66-773"><a href="#cb66-773" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Wanneer de correctie niet gebruikt</span>
+<span id="cb66-774"><a href="#cb66-774" aria-hidden="true" tabindex="-1"></a>wordt (d.w.z. wanneer de getallen &quot;0.5&quot; in de uitdrukking voor $X^2$ door 0</span>
+<span id="cb66-775"><a href="#cb66-775" aria-hidden="true" tabindex="-1"></a>vervangen worden), dan spreekt men van de *Pearson Chi-kwadraat toets*.</span>
+<span id="cb66-776"><a href="#cb66-776" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb66-777"><a href="#cb66-777" aria-hidden="true" tabindex="-1"></a>***</span>
+<span id="cb66-778"><a href="#cb66-778" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb66-779"><a href="#cb66-779" aria-hidden="true" tabindex="-1"></a>In R kan je deze toetsen uitvoeren door de optie <span class="in">`correct`</span> op TRUE of FALSE te zetten:</span>
+<span id="cb66-780"><a href="#cb66-780" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb66-783"><a href="#cb66-783" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb66-784"><a href="#cb66-784" aria-hidden="true" tabindex="-1"></a><span class="fu">chisq.test</span>(brcaTab2)</span>
+<span id="cb66-785"><a href="#cb66-785" aria-hidden="true" tabindex="-1"></a><span class="fu">chisq.test</span>(brcaTab2, <span class="at">correct=</span><span class="cn">FALSE</span>)</span>
+<span id="cb66-786"><a href="#cb66-786" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb66-787"><a href="#cb66-787" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb66-788"><a href="#cb66-788" aria-hidden="true" tabindex="-1"></a>***</span>
+<span id="cb66-789"><a href="#cb66-789" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb66-790"><a href="#cb66-790" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Zelfs met continuïteitscorrectie is $\chi^2_1$ benadering slechts</span>
+<span id="cb66-791"><a href="#cb66-791" aria-hidden="true" tabindex="-1"></a>verantwoord als in geen enkele van de cellen het verwachte aantal onder</span>
+<span id="cb66-792"><a href="#cb66-792" aria-hidden="true" tabindex="-1"></a>$H_0$ kleiner is dan 5.</span>
+<span id="cb66-793"><a href="#cb66-793" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Wanneer de $\chi^2$-benadering niet verantwoord is, kan men een  *Fisher&#39;s exact test* uitvoeren.</span>
+<span id="cb66-794"><a href="#cb66-794" aria-hidden="true" tabindex="-1"></a><span class="ss">-  </span>De nulhypothese van deze test is eveneens dat $X$ en $Y$ onafhankelijk zijn, en de alternatieve hypothese dat $X$ en $Y$</span>
+<span id="cb66-795"><a href="#cb66-795" aria-hidden="true" tabindex="-1"></a>afhankelijk zijn.</span>
+<span id="cb66-796"><a href="#cb66-796" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb66-799"><a href="#cb66-799" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb66-800"><a href="#cb66-800" aria-hidden="true" tabindex="-1"></a><span class="fu">fisher.test</span>(brcaTab2)</span>
+<span id="cb66-801"><a href="#cb66-801" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb66-802"><a href="#cb66-802" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb66-803"><a href="#cb66-803" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>$\chi^2$-toets kan ook als minstens 1 van de discrete variabelen $X$ en $Y$ meer dan 2 mogelijke waarden aanneemt</span>
+<span id="cb66-803"><a href="#cb66-803" aria-hidden="true" tabindex="-1"></a>***</span>
 <span id="cb66-804"><a href="#cb66-804" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb66-805"><a href="#cb66-805" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Opnieuw: nulhypothese $H_0: X$ en $Y$ zijn onafhankelijk (niet-geassocieerd), ten opzichte van het tweezijdig alternatief $H_A: X$ en $Y$</span>
-<span id="cb66-806"><a href="#cb66-806" aria-hidden="true" tabindex="-1"></a>zijn niet onafhankelijk (geassocieerd).</span>
+<span id="cb66-805"><a href="#cb66-805" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb66-806"><a href="#cb66-806" aria-hidden="true" tabindex="-1"></a><span class="fu">### Uitbreiding naar categorische variabelen met meerdere niveaus</span></span>
 <span id="cb66-807"><a href="#cb66-807" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb66-808"><a href="#cb66-808" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Als de variabele voorgesteld op de rijen $r$ mogelijke uitkomsten heeft en die op de kolommen $c$ mogelijke uitkomsten,</span>
-<span id="cb66-809"><a href="#cb66-809" aria-hidden="true" tabindex="-1"></a>dan noemt men de kruistabel die $X$ tegenover $Y$ uitzet, een $r \times c$ tabel.</span>
-<span id="cb66-810"><a href="#cb66-810" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb66-811"><a href="#cb66-811" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Zoals voorheen vergelijkt men het aantal geobserveerde waarden in cel $(i,j)$, $O_{ij}$ genoteerd, met het aantal verwachte waarden onder de nulhypothese, $E_{ij}$.</span>
-<span id="cb66-812"><a href="#cb66-812" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Opnieuw is $E_{ij}$ het product van het $i$-de rijtotaal met het $j$-de</span>
-<span id="cb66-813"><a href="#cb66-813" aria-hidden="true" tabindex="-1"></a>kolomtotaal gedeeld door het algemene totaal.</span>
-<span id="cb66-814"><a href="#cb66-814" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb66-815"><a href="#cb66-815" aria-hidden="true" tabindex="-1"></a>\begin{equation*}</span>
-<span id="cb66-816"><a href="#cb66-816" aria-hidden="true" tabindex="-1"></a>X^2 = \sum_{ij} \frac{\left (O_{ij} - E_{ij}\right)^2 }{ E_{ij}}</span>
-<span id="cb66-817"><a href="#cb66-817" aria-hidden="true" tabindex="-1"></a>\end{equation*}</span>
-<span id="cb66-818"><a href="#cb66-818" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb66-819"><a href="#cb66-819" aria-hidden="true" tabindex="-1"></a>***</span>
-<span id="cb66-820"><a href="#cb66-820" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb66-821"><a href="#cb66-821" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Men kan aantonen dat ze een Chi-kwadraat verdeling volgt met $(r-1) \times</span>
-<span id="cb66-822"><a href="#cb66-822" aria-hidden="true" tabindex="-1"></a>(c-1)$ vrijheidsgraden als de nulhypothese waar is.</span>
-<span id="cb66-823"><a href="#cb66-823" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>De continuïteitscorrectie wordt meestal niet gebruikt bij meer dan 2 rijen of</span>
-<span id="cb66-824"><a href="#cb66-824" aria-hidden="true" tabindex="-1"></a>kolommen.</span>
-<span id="cb66-825"><a href="#cb66-825" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Pearson $\chi^2$ test** is analogon van de one-way variantie-analyse voor kwalitatieve i.p.v. continue variabelen.</span>
-<span id="cb66-826"><a href="#cb66-826" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb66-827"><a href="#cb66-827" aria-hidden="true" tabindex="-1"></a>***</span>
-<span id="cb66-828"><a href="#cb66-828" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb66-829"><a href="#cb66-829" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb66-832"><a href="#cb66-832" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb66-833"><a href="#cb66-833" aria-hidden="true" tabindex="-1"></a>brcaTab <span class="ot">&lt;-</span> <span class="fu">table</span>(brca<span class="sc">$</span>variant,brca<span class="sc">$</span>cancer)</span>
-<span id="cb66-834"><a href="#cb66-834" aria-hidden="true" tabindex="-1"></a><span class="fu">chisq.test</span>(brcaTab)</span>
-<span id="cb66-835"><a href="#cb66-835" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb66-836"><a href="#cb66-836" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb66-837"><a href="#cb66-837" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Om te onderzoeken of het BRCA1 gen geassocieerd is met borstkanker, berekenen we de Pearson chi-kwadraat toets voor de case-controle studie.</span>
-<span id="cb66-838"><a href="#cb66-838" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>De toetsingsgrootheid bedraagt nu <span class="in">`r format(chisq.test(brcaTab)$statistic,digits=4)`</span> en volgt een Chi-kwadraat verdeling met <span class="in">`r chisq.test(brcaTab)$parameter`</span> vrijheidsgraden. De kans dat zo’n $\chi^2$- verdeelde toevalsveranderlijke extremer is dan <span class="in">`r format(chisq.test(brcaTab)$statistic,digits=4)`</span>, bedraagt <span class="in">`r format(chisq.test(brcaTab)$p.value*100,digits=2)`</span>%.</span>
-<span id="cb66-839"><a href="#cb66-839" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Op het 5% significantieniveau kunnen we dus niet besluiten dat het BRCA1 gen geassocieerd is met borstkanker.</span>
-<span id="cb66-840"><a href="#cb66-840" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb66-841"><a href="#cb66-841" aria-hidden="true" tabindex="-1"></a>***</span>
-<span id="cb66-842"><a href="#cb66-842" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb66-843"><a href="#cb66-843" aria-hidden="true" tabindex="-1"></a><span class="fu"># Logistische regressie</span></span>
-<span id="cb66-844"><a href="#cb66-844" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb66-845"><a href="#cb66-845" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Raamwerk voor het modelleren van binaire data (vb. kanker vs geen kanker): *logistische regressie-modellen*.</span>
-<span id="cb66-846"><a href="#cb66-846" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Binaire gegevens modelleren a.d.h.v. continue en/of dummy variabelen.</span>
+<span id="cb66-808"><a href="#cb66-808" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>$\chi^2$-toets kan ook als minstens 1 van de discrete variabelen $X$ en $Y$ meer dan 2 mogelijke waarden aanneemt</span>
+<span id="cb66-809"><a href="#cb66-809" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb66-810"><a href="#cb66-810" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Opnieuw: nulhypothese $H_0: X$ en $Y$ zijn onafhankelijk (niet-geassocieerd), ten opzichte van het tweezijdig alternatief $H_A: X$ en $Y$</span>
+<span id="cb66-811"><a href="#cb66-811" aria-hidden="true" tabindex="-1"></a>zijn niet onafhankelijk (geassocieerd).</span>
+<span id="cb66-812"><a href="#cb66-812" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb66-813"><a href="#cb66-813" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Als de variabele voorgesteld op de rijen $r$ mogelijke uitkomsten heeft en die op de kolommen $c$ mogelijke uitkomsten,</span>
+<span id="cb66-814"><a href="#cb66-814" aria-hidden="true" tabindex="-1"></a>dan noemt men de kruistabel die $X$ tegenover $Y$ uitzet, een $r \times c$ tabel.</span>
+<span id="cb66-815"><a href="#cb66-815" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb66-816"><a href="#cb66-816" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Zoals voorheen vergelijkt men het aantal geobserveerde waarden in cel $(i,j)$, $O_{ij}$ genoteerd, met het aantal verwachte waarden onder de nulhypothese, $E_{ij}$.</span>
+<span id="cb66-817"><a href="#cb66-817" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Opnieuw is $E_{ij}$ het product van het $i$-de rijtotaal met het $j$-de</span>
+<span id="cb66-818"><a href="#cb66-818" aria-hidden="true" tabindex="-1"></a>kolomtotaal gedeeld door het algemene totaal.</span>
+<span id="cb66-819"><a href="#cb66-819" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb66-820"><a href="#cb66-820" aria-hidden="true" tabindex="-1"></a>\begin{equation*}</span>
+<span id="cb66-821"><a href="#cb66-821" aria-hidden="true" tabindex="-1"></a>X^2 = \sum_{ij} \frac{\left (O_{ij} - E_{ij}\right)^2 }{ E_{ij}}</span>
+<span id="cb66-822"><a href="#cb66-822" aria-hidden="true" tabindex="-1"></a>\end{equation*}</span>
+<span id="cb66-823"><a href="#cb66-823" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb66-824"><a href="#cb66-824" aria-hidden="true" tabindex="-1"></a>***</span>
+<span id="cb66-825"><a href="#cb66-825" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb66-826"><a href="#cb66-826" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Men kan aantonen dat ze een Chi-kwadraat verdeling volgt met $(r-1) \times</span>
+<span id="cb66-827"><a href="#cb66-827" aria-hidden="true" tabindex="-1"></a>(c-1)$ vrijheidsgraden als de nulhypothese waar is.</span>
+<span id="cb66-828"><a href="#cb66-828" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>De continuïteitscorrectie wordt meestal niet gebruikt bij meer dan 2 rijen of</span>
+<span id="cb66-829"><a href="#cb66-829" aria-hidden="true" tabindex="-1"></a>kolommen.</span>
+<span id="cb66-830"><a href="#cb66-830" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Pearson $\chi^2$ test** is analogon van de one-way variantie-analyse voor kwalitatieve i.p.v. continue variabelen.</span>
+<span id="cb66-831"><a href="#cb66-831" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb66-832"><a href="#cb66-832" aria-hidden="true" tabindex="-1"></a>***</span>
+<span id="cb66-833"><a href="#cb66-833" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb66-834"><a href="#cb66-834" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb66-837"><a href="#cb66-837" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb66-838"><a href="#cb66-838" aria-hidden="true" tabindex="-1"></a>brcaTab <span class="ot">&lt;-</span> <span class="fu">table</span>(brca<span class="sc">$</span>variant,brca<span class="sc">$</span>cancer)</span>
+<span id="cb66-839"><a href="#cb66-839" aria-hidden="true" tabindex="-1"></a><span class="fu">chisq.test</span>(brcaTab)</span>
+<span id="cb66-840"><a href="#cb66-840" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb66-841"><a href="#cb66-841" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb66-842"><a href="#cb66-842" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Om te onderzoeken of het BRCA1 gen geassocieerd is met borstkanker, berekenen we de Pearson chi-kwadraat toets voor de case-controle studie.</span>
+<span id="cb66-843"><a href="#cb66-843" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>De toetsingsgrootheid bedraagt nu <span class="in">`r format(chisq.test(brcaTab)$statistic,digits=4)`</span> en volgt een Chi-kwadraat verdeling met <span class="in">`r chisq.test(brcaTab)$parameter`</span> vrijheidsgraden. De kans dat zo’n $\chi^2$- verdeelde toevalsveranderlijke extremer is dan <span class="in">`r format(chisq.test(brcaTab)$statistic,digits=4)`</span>, bedraagt <span class="in">`r format(chisq.test(brcaTab)$p.value*100,digits=2)`</span>%.</span>
+<span id="cb66-844"><a href="#cb66-844" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Op het 5% significantieniveau kunnen we dus niet besluiten dat het BRCA1 gen geassocieerd is met borstkanker.</span>
+<span id="cb66-845"><a href="#cb66-845" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb66-846"><a href="#cb66-846" aria-hidden="true" tabindex="-1"></a>***</span>
 <span id="cb66-847"><a href="#cb66-847" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb66-848"><a href="#cb66-848" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>De modellen veronderstellen dat observaties voor subject $i=1,\ldots,n$ onafhankelijk zijn en een Bernoulli verdeling volgen.</span>
-<span id="cb66-849"><a href="#cb66-849" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Het logaritme van de odds wordt dan gemodelleerd d.m.v. een lineair model, ook wel lineaire predictor genoemd:</span>
-<span id="cb66-850"><a href="#cb66-850" aria-hidden="true" tabindex="-1"></a>\begin{equation}</span>
-<span id="cb66-851"><a href="#cb66-851" aria-hidden="true" tabindex="-1"></a>\left<span class="sc">\{</span></span>
-<span id="cb66-852"><a href="#cb66-852" aria-hidden="true" tabindex="-1"></a>\begin{array}{ccl}</span>
-<span id="cb66-853"><a href="#cb66-853" aria-hidden="true" tabindex="-1"></a>Y_i&amp;\sim&amp;B(\pi_i)<span class="sc">\\\\</span></span>
-<span id="cb66-854"><a href="#cb66-854" aria-hidden="true" tabindex="-1"></a>E<span class="co">[</span><span class="ot">Y_i</span><span class="co">]</span> &amp;=&amp; \pi_i<span class="sc">\\\\</span></span>
-<span id="cb66-855"><a href="#cb66-855" aria-hidden="true" tabindex="-1"></a>\log \frac{\pi_i}{1-\pi_i}&amp;=&amp;\beta_0 + \beta_1X_{i1} + \ldots + \beta_p X_{ip}</span>
-<span id="cb66-856"><a href="#cb66-856" aria-hidden="true" tabindex="-1"></a>\end{array}\right.</span>
-<span id="cb66-857"><a href="#cb66-857" aria-hidden="true" tabindex="-1"></a>\end{equation}</span>
-<span id="cb66-858"><a href="#cb66-858" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb66-859"><a href="#cb66-859" aria-hidden="true" tabindex="-1"></a>***</span>
-<span id="cb66-860"><a href="#cb66-860" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb66-861"><a href="#cb66-861" aria-hidden="true" tabindex="-1"></a><span class="fu">## Categorische predictor</span></span>
-<span id="cb66-862"><a href="#cb66-862" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb66-863"><a href="#cb66-863" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Borstkanker voorbeeld: is BRCA 1 variant geassocieerd is met het krijgen van borstkanker.</span>
-<span id="cb66-864"><a href="#cb66-864" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb66-865"><a href="#cb66-865" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Net zoals in de anova context, factor in het regressieraamwerk d.m.v. dummy variabelen.</span>
-<span id="cb66-866"><a href="#cb66-866" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>1 dummy variable minder nodig hebben dan er groepen zijn.</span>
+<span id="cb66-848"><a href="#cb66-848" aria-hidden="true" tabindex="-1"></a><span class="fu"># Logistische regressie</span></span>
+<span id="cb66-849"><a href="#cb66-849" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb66-850"><a href="#cb66-850" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Raamwerk voor het modelleren van binaire data (vb. kanker vs geen kanker): *logistische regressie-modellen*.</span>
+<span id="cb66-851"><a href="#cb66-851" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Binaire gegevens modelleren a.d.h.v. continue en/of dummy variabelen.</span>
+<span id="cb66-852"><a href="#cb66-852" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb66-853"><a href="#cb66-853" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>De modellen veronderstellen dat observaties voor subject $i=1,\ldots,n$ onafhankelijk zijn en een Bernoulli verdeling volgen.</span>
+<span id="cb66-854"><a href="#cb66-854" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Het logaritme van de odds wordt dan gemodelleerd d.m.v. een lineair model, ook wel lineaire predictor genoemd:</span>
+<span id="cb66-855"><a href="#cb66-855" aria-hidden="true" tabindex="-1"></a>\begin{equation}</span>
+<span id="cb66-856"><a href="#cb66-856" aria-hidden="true" tabindex="-1"></a>\left<span class="sc">\{</span></span>
+<span id="cb66-857"><a href="#cb66-857" aria-hidden="true" tabindex="-1"></a>\begin{array}{ccl}</span>
+<span id="cb66-858"><a href="#cb66-858" aria-hidden="true" tabindex="-1"></a>Y_i&amp;\sim&amp;B(\pi_i)<span class="sc">\\\\</span></span>
+<span id="cb66-859"><a href="#cb66-859" aria-hidden="true" tabindex="-1"></a>E<span class="co">[</span><span class="ot">Y_i</span><span class="co">]</span> &amp;=&amp; \pi_i<span class="sc">\\\\</span></span>
+<span id="cb66-860"><a href="#cb66-860" aria-hidden="true" tabindex="-1"></a>\log \frac{\pi_i}{1-\pi_i}&amp;=&amp;\beta_0 + \beta_1X_{i1} + \ldots + \beta_p X_{ip}</span>
+<span id="cb66-861"><a href="#cb66-861" aria-hidden="true" tabindex="-1"></a>\end{array}\right.</span>
+<span id="cb66-862"><a href="#cb66-862" aria-hidden="true" tabindex="-1"></a>\end{equation}</span>
+<span id="cb66-863"><a href="#cb66-863" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb66-864"><a href="#cb66-864" aria-hidden="true" tabindex="-1"></a>***</span>
+<span id="cb66-865"><a href="#cb66-865" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb66-866"><a href="#cb66-866" aria-hidden="true" tabindex="-1"></a><span class="fu">## Categorische predictor</span></span>
 <span id="cb66-867"><a href="#cb66-867" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb66-868"><a href="#cb66-868" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Voor het BRCA 1 voorbeeld zijn dus twee dummy variabelen nodig en kunnen we de data dus modelleren met onderstaande lineaire predictor:</span>
+<span id="cb66-868"><a href="#cb66-868" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Borstkanker voorbeeld: is BRCA 1 variant geassocieerd is met het krijgen van borstkanker.</span>
 <span id="cb66-869"><a href="#cb66-869" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb66-870"><a href="#cb66-870" aria-hidden="true" tabindex="-1"></a>\begin{eqnarray*}</span>
-<span id="cb66-871"><a href="#cb66-871" aria-hidden="true" tabindex="-1"></a>  \log \frac{\pi_i}{1-\pi_i} &amp;=&amp; \beta_0+\beta_1 x_{i1} +\beta_2 x_{i2}</span>
-<span id="cb66-872"><a href="#cb66-872" aria-hidden="true" tabindex="-1"></a>\end{eqnarray*}</span>
-<span id="cb66-873"><a href="#cb66-873" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb66-874"><a href="#cb66-874" aria-hidden="true" tabindex="-1"></a>***</span>
-<span id="cb66-875"><a href="#cb66-875" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb66-876"><a href="#cb66-876" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Waarbij de predictoren dummy-variabelen zijn:</span>
-<span id="cb66-877"><a href="#cb66-877" aria-hidden="true" tabindex="-1"></a>$$x_{i1} = \left<span class="sc">\{</span> \begin{array}{ll}</span>
-<span id="cb66-878"><a href="#cb66-878" aria-hidden="true" tabindex="-1"></a>1 &amp; \text{ als subject $i$ heterozygoot is, Pro/Leu variant} <span class="sc">\\</span></span>
-<span id="cb66-879"><a href="#cb66-879" aria-hidden="true" tabindex="-1"></a>0 &amp; \text{ als subject $i$ homozygoot is, (Pro/Pro of Leu/Leu variant)} \end{array}\right. .$$</span>
-<span id="cb66-880"><a href="#cb66-880" aria-hidden="true" tabindex="-1"></a>$$x_{i2} = \left<span class="sc">\{</span> \begin{array}{ll}</span>
-<span id="cb66-881"><a href="#cb66-881" aria-hidden="true" tabindex="-1"></a>1 &amp; \text{ als subject $i$ homozygoot is in de Leucine mutatie: Leu/Leu } <span class="sc">\\</span></span>
-<span id="cb66-882"><a href="#cb66-882" aria-hidden="true" tabindex="-1"></a>0 &amp; \text{ als subject $i$ niet homozygoot is in de Leu/Leu variant} \end{array}\right. .$$</span>
-<span id="cb66-883"><a href="#cb66-883" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb66-884"><a href="#cb66-884" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Homozygositeit in het wild type allel Pro/Pro wordt voor  dit model de **referentiegroep**.</span>
-<span id="cb66-885"><a href="#cb66-885" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb66-886"><a href="#cb66-886" aria-hidden="true" tabindex="-1"></a>***</span>
-<span id="cb66-887"><a href="#cb66-887" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb66-870"><a href="#cb66-870" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Net zoals in de anova context, factor in het regressieraamwerk d.m.v. dummy variabelen.</span>
+<span id="cb66-871"><a href="#cb66-871" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>1 dummy variable minder nodig hebben dan er groepen zijn.</span>
+<span id="cb66-872"><a href="#cb66-872" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb66-873"><a href="#cb66-873" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Voor het BRCA 1 voorbeeld zijn dus twee dummy variabelen nodig en kunnen we de data dus modelleren met onderstaande lineaire predictor:</span>
+<span id="cb66-874"><a href="#cb66-874" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb66-875"><a href="#cb66-875" aria-hidden="true" tabindex="-1"></a>\begin{eqnarray*}</span>
+<span id="cb66-876"><a href="#cb66-876" aria-hidden="true" tabindex="-1"></a>  \log \frac{\pi_i}{1-\pi_i} &amp;=&amp; \beta_0+\beta_1 x_{i1} +\beta_2 x_{i2}</span>
+<span id="cb66-877"><a href="#cb66-877" aria-hidden="true" tabindex="-1"></a>\end{eqnarray*}</span>
+<span id="cb66-878"><a href="#cb66-878" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb66-879"><a href="#cb66-879" aria-hidden="true" tabindex="-1"></a>***</span>
+<span id="cb66-880"><a href="#cb66-880" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb66-881"><a href="#cb66-881" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Waarbij de predictoren dummy-variabelen zijn:</span>
+<span id="cb66-882"><a href="#cb66-882" aria-hidden="true" tabindex="-1"></a>$$x_{i1} = \left<span class="sc">\{</span> \begin{array}{ll}</span>
+<span id="cb66-883"><a href="#cb66-883" aria-hidden="true" tabindex="-1"></a>1 &amp; \text{ als subject $i$ heterozygoot is, Pro/Leu variant} <span class="sc">\\</span></span>
+<span id="cb66-884"><a href="#cb66-884" aria-hidden="true" tabindex="-1"></a>0 &amp; \text{ als subject $i$ homozygoot is, (Pro/Pro of Leu/Leu variant)} \end{array}\right. .$$</span>
+<span id="cb66-885"><a href="#cb66-885" aria-hidden="true" tabindex="-1"></a>$$x_{i2} = \left<span class="sc">\{</span> \begin{array}{ll}</span>
+<span id="cb66-886"><a href="#cb66-886" aria-hidden="true" tabindex="-1"></a>1 &amp; \text{ als subject $i$ homozygoot is in de Leucine mutatie: Leu/Leu } <span class="sc">\\</span></span>
+<span id="cb66-887"><a href="#cb66-887" aria-hidden="true" tabindex="-1"></a>0 &amp; \text{ als subject $i$ niet homozygoot is in de Leu/Leu variant} \end{array}\right. .$$</span>
 <span id="cb66-888"><a href="#cb66-888" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb66-889"><a href="#cb66-889" aria-hidden="true" tabindex="-1"></a>We fitten het model in R.</span>
+<span id="cb66-889"><a href="#cb66-889" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Homozygositeit in het wild type allel Pro/Pro wordt voor  dit model de **referentiegroep**.</span>
 <span id="cb66-890"><a href="#cb66-890" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb66-891"><a href="#cb66-891" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Merk op dat we functie <span class="in">`as.factor`</span> gebruiken om de cancer variabele om te zetten naar een factor.</span>
-<span id="cb66-892"><a href="#cb66-892" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>en dat we de functie <span class="in">`relevel`</span> gebruiken om de controles als referentie groep de definiëren: eerste niveau van de factor.</span>
+<span id="cb66-891"><a href="#cb66-891" aria-hidden="true" tabindex="-1"></a>***</span>
+<span id="cb66-892"><a href="#cb66-892" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb66-893"><a href="#cb66-893" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb66-896"><a href="#cb66-896" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb66-897"><a href="#cb66-897" aria-hidden="true" tabindex="-1"></a>brca <span class="ot">&lt;-</span> brca <span class="sc">|&gt;</span></span>
-<span id="cb66-898"><a href="#cb66-898" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
-<span id="cb66-899"><a href="#cb66-899" aria-hidden="true" tabindex="-1"></a>    <span class="at">cancer =</span> cancer <span class="sc">|&gt;</span></span>
-<span id="cb66-900"><a href="#cb66-900" aria-hidden="true" tabindex="-1"></a>      <span class="fu">as.factor</span>() <span class="sc">|&gt;</span></span>
-<span id="cb66-901"><a href="#cb66-901" aria-hidden="true" tabindex="-1"></a>      <span class="fu">relevel</span>(<span class="st">&quot;control&quot;</span>),</span>
-<span id="cb66-902"><a href="#cb66-902" aria-hidden="true" tabindex="-1"></a>    <span class="at">variant =</span> variant <span class="sc">|&gt;</span></span>
-<span id="cb66-903"><a href="#cb66-903" aria-hidden="true" tabindex="-1"></a>      <span class="fu">as.factor</span>() <span class="sc">|&gt;</span></span>
-<span id="cb66-904"><a href="#cb66-904" aria-hidden="true" tabindex="-1"></a>      <span class="fu">relevel</span>(<span class="st">&quot;pro/pro&quot;</span>)</span>
-<span id="cb66-905"><a href="#cb66-905" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb66-906"><a href="#cb66-906" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb66-907"><a href="#cb66-907" aria-hidden="true" tabindex="-1"></a>brcaLogit <span class="ot">&lt;-</span> <span class="fu">glm</span>(</span>
-<span id="cb66-908"><a href="#cb66-908" aria-hidden="true" tabindex="-1"></a>  cancer <span class="sc">~</span> variant,</span>
-<span id="cb66-909"><a href="#cb66-909" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> brca,</span>
-<span id="cb66-910"><a href="#cb66-910" aria-hidden="true" tabindex="-1"></a>  <span class="at">family =</span> binomial)</span>
+<span id="cb66-894"><a href="#cb66-894" aria-hidden="true" tabindex="-1"></a>We fitten het model in R.</span>
+<span id="cb66-895"><a href="#cb66-895" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb66-896"><a href="#cb66-896" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Merk op dat we functie <span class="in">`as.factor`</span> gebruiken om de cancer variabele om te zetten naar een factor.</span>
+<span id="cb66-897"><a href="#cb66-897" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>en dat we de functie <span class="in">`relevel`</span> gebruiken om de controles als referentie groep de definiëren: eerste niveau van de factor.</span>
+<span id="cb66-898"><a href="#cb66-898" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb66-901"><a href="#cb66-901" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb66-902"><a href="#cb66-902" aria-hidden="true" tabindex="-1"></a>brca <span class="ot">&lt;-</span> brca <span class="sc">|&gt;</span></span>
+<span id="cb66-903"><a href="#cb66-903" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb66-904"><a href="#cb66-904" aria-hidden="true" tabindex="-1"></a>    <span class="at">cancer =</span> cancer <span class="sc">|&gt;</span></span>
+<span id="cb66-905"><a href="#cb66-905" aria-hidden="true" tabindex="-1"></a>      <span class="fu">as.factor</span>() <span class="sc">|&gt;</span></span>
+<span id="cb66-906"><a href="#cb66-906" aria-hidden="true" tabindex="-1"></a>      <span class="fu">relevel</span>(<span class="st">&quot;control&quot;</span>),</span>
+<span id="cb66-907"><a href="#cb66-907" aria-hidden="true" tabindex="-1"></a>    <span class="at">variant =</span> variant <span class="sc">|&gt;</span></span>
+<span id="cb66-908"><a href="#cb66-908" aria-hidden="true" tabindex="-1"></a>      <span class="fu">as.factor</span>() <span class="sc">|&gt;</span></span>
+<span id="cb66-909"><a href="#cb66-909" aria-hidden="true" tabindex="-1"></a>      <span class="fu">relevel</span>(<span class="st">&quot;pro/pro&quot;</span>)</span>
+<span id="cb66-910"><a href="#cb66-910" aria-hidden="true" tabindex="-1"></a>  )</span>
 <span id="cb66-911"><a href="#cb66-911" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb66-912"><a href="#cb66-912" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(brcaLogit)</span>
-<span id="cb66-913"><a href="#cb66-913" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb66-914"><a href="#cb66-914" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb66-915"><a href="#cb66-915" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb66-916"><a href="#cb66-916" aria-hidden="true" tabindex="-1"></a>Het intercept is de log-odds op kanker in de referentieklasse (Pro/Pro) en de hellingstermen zijn log odds ratio&#39;s tussen de behandeling en de referentieklasse:</span>
-<span id="cb66-917"><a href="#cb66-917" aria-hidden="true" tabindex="-1"></a>\begin{eqnarray*}</span>
-<span id="cb66-918"><a href="#cb66-918" aria-hidden="true" tabindex="-1"></a>\log \text{ODDS}_\text{Pro/Pro}&amp;=&amp;\beta_0<span class="sc">\\\\</span></span>
-<span id="cb66-919"><a href="#cb66-919" aria-hidden="true" tabindex="-1"></a>\log \text{ODDS}_\text{Pro/Leu}&amp;=&amp;\beta_0+\beta_1<span class="sc">\\\\</span></span>
-<span id="cb66-920"><a href="#cb66-920" aria-hidden="true" tabindex="-1"></a>\log \text{ODDS}_\text{Leu/Leu}&amp;=&amp;\beta_0+\beta_2<span class="sc">\\\\</span></span>
-<span id="cb66-921"><a href="#cb66-921" aria-hidden="true" tabindex="-1"></a>\log  \frac{\text{ODDS}_\text{Pro/Leu}}{\text{ODDS}_\text{Pro/Pro}}&amp;=&amp;\log \text{ODDS}_\text{Pro/Leu}-\log ODDS_{Pro/Pro}<span class="sc">\\</span></span>
-<span id="cb66-922"><a href="#cb66-922" aria-hidden="true" tabindex="-1"></a>&amp;=&amp;\beta_0+\beta_1-\beta_0=\beta_1<span class="sc">\\\\</span></span>
-<span id="cb66-923"><a href="#cb66-923" aria-hidden="true" tabindex="-1"></a>\log  \frac{\text{ODDS}_\text{Leu/Leu}}{\text{ODDS}_\text{Pro/Pro}}&amp;=&amp;\beta_2</span>
-<span id="cb66-924"><a href="#cb66-924" aria-hidden="true" tabindex="-1"></a>\end{eqnarray*}</span>
+<span id="cb66-912"><a href="#cb66-912" aria-hidden="true" tabindex="-1"></a>brcaLogit <span class="ot">&lt;-</span> <span class="fu">glm</span>(</span>
+<span id="cb66-913"><a href="#cb66-913" aria-hidden="true" tabindex="-1"></a>  cancer <span class="sc">~</span> variant,</span>
+<span id="cb66-914"><a href="#cb66-914" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> brca,</span>
+<span id="cb66-915"><a href="#cb66-915" aria-hidden="true" tabindex="-1"></a>  <span class="at">family =</span> binomial)</span>
+<span id="cb66-916"><a href="#cb66-916" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb66-917"><a href="#cb66-917" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(brcaLogit)</span>
+<span id="cb66-918"><a href="#cb66-918" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb66-919"><a href="#cb66-919" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb66-920"><a href="#cb66-920" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb66-921"><a href="#cb66-921" aria-hidden="true" tabindex="-1"></a>::: {style=&quot;color: red;&quot;}</span>
+<span id="cb66-922"><a href="#cb66-922" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Het intercept zou de log-odds op kanker zijn in de referentieklasse (Pro/Pro) maar heeft hier geen interpretatie gezien het aantal cases en controles in de steekproef vast zijn gekozen en geen weerspiegeling zijn van de prevalentie in de populatie.</span>
+<span id="cb66-923"><a href="#cb66-923" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb66-924"><a href="#cb66-924" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>De hellingsparameters zijn log odds ratio&#39;s. Gezien de odds ratio een symmetrische maat is, is de interpretatie van de hellingsparameters als de log odds ratio op kanker tussen de behandeling en de referentieklasse toch correct.</span>
 <span id="cb66-925"><a href="#cb66-925" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb66-926"><a href="#cb66-926" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>De analyse laat dus toe om de resultaten onmiddellijk te interpreteren in termen van Odds&#39;es en Odds-ratio&#39;s!</span>
+<span id="cb66-926"><a href="#cb66-926" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>De analyse laat dus toe om de resultaten onmiddellijk te interpreteren in termen van Odds-ratio&#39;s. </span>
 <span id="cb66-927"><a href="#cb66-927" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb66-928"><a href="#cb66-928" aria-hidden="true" tabindex="-1"></a>***</span>
-<span id="cb66-929"><a href="#cb66-929" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb66-932"><a href="#cb66-932" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb66-933"><a href="#cb66-933" aria-hidden="true" tabindex="-1"></a><span class="fu">anova</span>(brcaLogit, <span class="at">test =</span> <span class="st">&quot;Chisq&quot;</span>)</span>
-<span id="cb66-934"><a href="#cb66-934" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb66-935"><a href="#cb66-935" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb66-936"><a href="#cb66-936" aria-hidden="true" tabindex="-1"></a>De $\chi^2$-test op het logistische regressiemodel geeft eveneens aan dat er geen significante associatie is tussen de uitkomst (voorkomen van kanker) en de factor ( de genetische variant van het BRCA gen) ($p=$ <span class="in">`r format(anova(brcaLogit,test=&quot;Chisq&quot;)[2,&quot;Pr(&gt;Chi)&quot;],digits=3)`</span>).</span>
-<span id="cb66-937"><a href="#cb66-937" aria-hidden="true" tabindex="-1"></a>De p-waarde is bijna equivalent aan de p-waarde van de $\chi^2$-test uit de vorige sectie.</span>
-<span id="cb66-938"><a href="#cb66-938" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb66-939"><a href="#cb66-939" aria-hidden="true" tabindex="-1"></a>***</span>
-<span id="cb66-940"><a href="#cb66-940" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb66-941"><a href="#cb66-941" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Significante associatie? Post-hoc tests om te evalueren welke odds ratio&#39;s verschillend zijn.</span>
-<span id="cb66-942"><a href="#cb66-942" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Voor het BRCA1 voorbeeld zouden we uiteraard geen post-hoc testen</span>
-<span id="cb66-943"><a href="#cb66-943" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Toch illustratie zodat jullie over de code beschikken</span>
-<span id="cb66-944"><a href="#cb66-944" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb66-945"><a href="#cb66-945" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb66-946"><a href="#cb66-946" aria-hidden="true" tabindex="-1"></a>***</span>
+<span id="cb66-928"><a href="#cb66-928" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Maar hier niet in termen van de odds zelf omwille van het case-control design. Bij andere designs kan dat wel. </span>
+<span id="cb66-929"><a href="#cb66-929" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb66-930"><a href="#cb66-930" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb66-931"><a href="#cb66-931" aria-hidden="true" tabindex="-1"></a>\begin{eqnarray*}</span>
+<span id="cb66-932"><a href="#cb66-932" aria-hidden="true" tabindex="-1"></a>\log \text{ODDS}_\text{Pro/Pro}&amp;=&amp;\beta_0<span class="sc">\\\\</span></span>
+<span id="cb66-933"><a href="#cb66-933" aria-hidden="true" tabindex="-1"></a>\log \text{ODDS}_\text{Pro/Leu}&amp;=&amp;\beta_0+\beta_1<span class="sc">\\\\</span></span>
+<span id="cb66-934"><a href="#cb66-934" aria-hidden="true" tabindex="-1"></a>\log \text{ODDS}_\text{Leu/Leu}&amp;=&amp;\beta_0+\beta_2<span class="sc">\\\\</span></span>
+<span id="cb66-935"><a href="#cb66-935" aria-hidden="true" tabindex="-1"></a>\log  \frac{\text{ODDS}_\text{Pro/Leu}}{\text{ODDS}_\text{Pro/Pro}}&amp;=&amp;\log \text{ODDS}_\text{Pro/Leu}-\log ODDS_{Pro/Pro}<span class="sc">\\</span></span>
+<span id="cb66-936"><a href="#cb66-936" aria-hidden="true" tabindex="-1"></a>&amp;=&amp;\beta_0+\beta_1-\beta_0=\beta_1<span class="sc">\\\\</span></span>
+<span id="cb66-937"><a href="#cb66-937" aria-hidden="true" tabindex="-1"></a>\log  \frac{\text{ODDS}_\text{Leu/Leu}}{\text{ODDS}_\text{Pro/Pro}}&amp;=&amp;\beta_2</span>
+<span id="cb66-938"><a href="#cb66-938" aria-hidden="true" tabindex="-1"></a>\end{eqnarray*}</span>
+<span id="cb66-939"><a href="#cb66-939" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb66-940"><a href="#cb66-940" aria-hidden="true" tabindex="-1"></a>***</span>
+<span id="cb66-941"><a href="#cb66-941" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb66-944"><a href="#cb66-944" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb66-945"><a href="#cb66-945" aria-hidden="true" tabindex="-1"></a><span class="fu">anova</span>(brcaLogit, <span class="at">test =</span> <span class="st">&quot;Chisq&quot;</span>)</span>
+<span id="cb66-946"><a href="#cb66-946" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb66-947"><a href="#cb66-947" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb66-950"><a href="#cb66-950" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb66-951"><a href="#cb66-951" aria-hidden="true" tabindex="-1"></a><span class="fu">suppressPackageStartupMessages</span>({<span class="fu">library</span>(multcomp)})</span>
-<span id="cb66-952"><a href="#cb66-952" aria-hidden="true" tabindex="-1"></a>posthoc <span class="ot">&lt;-</span> <span class="fu">glht</span>(brcaLogit, <span class="at">linfct =</span> <span class="fu">mcp</span>(<span class="at">variant =</span> <span class="st">&quot;Tukey&quot;</span>))</span>
-<span id="cb66-953"><a href="#cb66-953" aria-hidden="true" tabindex="-1"></a>posthocTests <span class="ot">&lt;-</span> <span class="fu">summary</span>(posthoc)</span>
-<span id="cb66-954"><a href="#cb66-954" aria-hidden="true" tabindex="-1"></a>posthocTests</span>
-<span id="cb66-955"><a href="#cb66-955" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb66-948"><a href="#cb66-948" aria-hidden="true" tabindex="-1"></a>De $\chi^2$-test op het logistische regressiemodel geeft eveneens aan dat er geen significante associatie is tussen de uitkomst (voorkomen van kanker) en de factor ( de genetische variant van het BRCA gen) ($p=$ <span class="in">`r format(anova(brcaLogit,test=&quot;Chisq&quot;)[2,&quot;Pr(&gt;Chi)&quot;],digits=3)`</span>).</span>
+<span id="cb66-949"><a href="#cb66-949" aria-hidden="true" tabindex="-1"></a>De p-waarde is bijna equivalent aan de p-waarde van de $\chi^2$-test uit de vorige sectie.</span>
+<span id="cb66-950"><a href="#cb66-950" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb66-951"><a href="#cb66-951" aria-hidden="true" tabindex="-1"></a>***</span>
+<span id="cb66-952"><a href="#cb66-952" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb66-953"><a href="#cb66-953" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Significante associatie? Post-hoc tests om te evalueren welke odds ratio&#39;s verschillend zijn.</span>
+<span id="cb66-954"><a href="#cb66-954" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Voor het BRCA1 voorbeeld zouden we uiteraard geen post-hoc testen</span>
+<span id="cb66-955"><a href="#cb66-955" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Toch illustratie zodat jullie over de code beschikken</span>
 <span id="cb66-956"><a href="#cb66-956" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb66-957"><a href="#cb66-957" aria-hidden="true" tabindex="-1"></a>***</span>
-<span id="cb66-958"><a href="#cb66-958" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb66-961"><a href="#cb66-961" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb66-962"><a href="#cb66-962" aria-hidden="true" tabindex="-1"></a>posthocBI <span class="ot">&lt;-</span> <span class="fu">confint</span>(posthoc)</span>
-<span id="cb66-963"><a href="#cb66-963" aria-hidden="true" tabindex="-1"></a>posthocBI</span>
-<span id="cb66-964"><a href="#cb66-964" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb66-965"><a href="#cb66-965" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Door middel van de <span class="in">`confint`</span> functie worden BI&#39;s verkregen op de log-odds ratios die gecorrigeerd zijn voor multiple testing.</span>
-<span id="cb66-966"><a href="#cb66-966" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb66-967"><a href="#cb66-967" aria-hidden="true" tabindex="-1"></a>***</span>
+<span id="cb66-957"><a href="#cb66-957" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb66-958"><a href="#cb66-958" aria-hidden="true" tabindex="-1"></a>***</span>
+<span id="cb66-959"><a href="#cb66-959" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb66-962"><a href="#cb66-962" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb66-963"><a href="#cb66-963" aria-hidden="true" tabindex="-1"></a><span class="fu">suppressPackageStartupMessages</span>({<span class="fu">library</span>(multcomp)})</span>
+<span id="cb66-964"><a href="#cb66-964" aria-hidden="true" tabindex="-1"></a>posthoc <span class="ot">&lt;-</span> <span class="fu">glht</span>(brcaLogit, <span class="at">linfct =</span> <span class="fu">mcp</span>(<span class="at">variant =</span> <span class="st">&quot;Tukey&quot;</span>))</span>
+<span id="cb66-965"><a href="#cb66-965" aria-hidden="true" tabindex="-1"></a>posthocTests <span class="ot">&lt;-</span> <span class="fu">summary</span>(posthoc)</span>
+<span id="cb66-966"><a href="#cb66-966" aria-hidden="true" tabindex="-1"></a>posthocTests</span>
+<span id="cb66-967"><a href="#cb66-967" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb66-968"><a href="#cb66-968" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb66-969"><a href="#cb66-969" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>BI&#39;s kunnen als volgt worden teruggetransformeerd naar odds ratios:</span>
+<span id="cb66-969"><a href="#cb66-969" aria-hidden="true" tabindex="-1"></a>***</span>
 <span id="cb66-970"><a href="#cb66-970" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb66-973"><a href="#cb66-973" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb66-974"><a href="#cb66-974" aria-hidden="true" tabindex="-1"></a>OR <span class="ot">&lt;-</span> <span class="fu">exp</span>(posthocBI<span class="sc">$</span>confint)</span>
-<span id="cb66-975"><a href="#cb66-975" aria-hidden="true" tabindex="-1"></a>OR</span>
+<span id="cb66-974"><a href="#cb66-974" aria-hidden="true" tabindex="-1"></a>posthocBI <span class="ot">&lt;-</span> <span class="fu">confint</span>(posthoc)</span>
+<span id="cb66-975"><a href="#cb66-975" aria-hidden="true" tabindex="-1"></a>posthocBI</span>
 <span id="cb66-976"><a href="#cb66-976" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb66-977"><a href="#cb66-977" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb66-978"><a href="#cb66-978" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>De odds ratios die worden bekomen met het logistisch regressiemodel zijn exact gelijk aan de odds ratios die we zouden bekomen op basis van Tabel:</span>
-<span id="cb66-979"><a href="#cb66-979" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>vb.  $\text{OR}_\text{Leu/Leu-Pro/Pro}=89\times 266/(56\times 342)=$ <span class="in">`r format((89/56)/(342/266),digits=4)`</span>.</span>
+<span id="cb66-977"><a href="#cb66-977" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Door middel van de <span class="in">`confint`</span> functie worden BI&#39;s verkregen op de log-odds ratios die gecorrigeerd zijn voor multiple testing.</span>
+<span id="cb66-978"><a href="#cb66-978" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb66-979"><a href="#cb66-979" aria-hidden="true" tabindex="-1"></a>***</span>
 <span id="cb66-980"><a href="#cb66-980" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb66-981"><a href="#cb66-981" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Merk op dat de statistische besluitvorming bij logistische modellen beroep doet op asymptotische theorie.</span>
+<span id="cb66-981"><a href="#cb66-981" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>BI&#39;s kunnen als volgt worden teruggetransformeerd naar odds ratios:</span>
 <span id="cb66-982"><a href="#cb66-982" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb66-983"><a href="#cb66-983" aria-hidden="true" tabindex="-1"></a>***</span>
-<span id="cb66-984"><a href="#cb66-984" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb66-985"><a href="#cb66-985" aria-hidden="true" tabindex="-1"></a><span class="fu">## Continue predictor</span></span>
-<span id="cb66-986"><a href="#cb66-986" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb66-987"><a href="#cb66-987" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Toxicologisch effect van koolstofdisulfide (CS$_2$) op kevers.</span>
-<span id="cb66-988"><a href="#cb66-988" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb66-989"><a href="#cb66-989" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>De centrale onderzoeksvraag is of de concentratie van CS$_2$ een effect heeft op de mortaliteit (i.e. kans op sterven) van de kevers?</span>
-<span id="cb66-990"><a href="#cb66-990" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb66-991"><a href="#cb66-991" aria-hidden="true" tabindex="-1"></a>**Design**</span>
+<span id="cb66-985"><a href="#cb66-985" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb66-986"><a href="#cb66-986" aria-hidden="true" tabindex="-1"></a>OR <span class="ot">&lt;-</span> <span class="fu">exp</span>(posthocBI<span class="sc">$</span>confint)</span>
+<span id="cb66-987"><a href="#cb66-987" aria-hidden="true" tabindex="-1"></a>OR</span>
+<span id="cb66-988"><a href="#cb66-988" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb66-989"><a href="#cb66-989" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb66-990"><a href="#cb66-990" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>De odds ratios die worden bekomen met het logistisch regressiemodel zijn exact gelijk aan de odds ratios die we zouden bekomen op basis van Tabel:</span>
+<span id="cb66-991"><a href="#cb66-991" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>vb.  $\text{OR}_\text{Leu/Leu-Pro/Pro}=89\times 266/(56\times 342)=$ <span class="in">`r format((89/56)/(342/266),digits=4)`</span>.</span>
 <span id="cb66-992"><a href="#cb66-992" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb66-993"><a href="#cb66-993" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>32 onafhankelijk experimenten</span>
-<span id="cb66-994"><a href="#cb66-994" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Telkens 1 kever blootgesteld aan één van 8 concentraties (mg/l) van CS$_2$ voor een gegeven periode.</span>
-<span id="cb66-995"><a href="#cb66-995" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>De uitkomst van het experiment is: de kever sterft ($y=1$) of de kever overleeft ($y=0$).</span>
+<span id="cb66-993"><a href="#cb66-993" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Merk op dat de statistische besluitvorming bij logistische modellen beroep doet op asymptotische theorie.</span>
+<span id="cb66-994"><a href="#cb66-994" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb66-995"><a href="#cb66-995" aria-hidden="true" tabindex="-1"></a>***</span>
 <span id="cb66-996"><a href="#cb66-996" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb66-999"><a href="#cb66-999" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb66-1000"><a href="#cb66-1000" aria-hidden="true" tabindex="-1"></a>beetles <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">&quot;https://raw.githubusercontent.com/statomics/sbc/master/data/beetles.csv&quot;</span>)</span>
-<span id="cb66-1001"><a href="#cb66-1001" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(beetles)</span>
-<span id="cb66-1002"><a href="#cb66-1002" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(beetles<span class="sc">$</span>dose, beetles<span class="sc">$</span>status)</span>
-<span id="cb66-1003"><a href="#cb66-1003" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb66-997"><a href="#cb66-997" aria-hidden="true" tabindex="-1"></a><span class="fu">## Continue predictor</span></span>
+<span id="cb66-998"><a href="#cb66-998" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb66-999"><a href="#cb66-999" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Toxicologisch effect van koolstofdisulfide (CS$_2$) op kevers.</span>
+<span id="cb66-1000"><a href="#cb66-1000" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb66-1001"><a href="#cb66-1001" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>De centrale onderzoeksvraag is of de concentratie van CS$_2$ een effect heeft op de mortaliteit (i.e. kans op sterven) van de kevers?</span>
+<span id="cb66-1002"><a href="#cb66-1002" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb66-1003"><a href="#cb66-1003" aria-hidden="true" tabindex="-1"></a>**Design**</span>
 <span id="cb66-1004"><a href="#cb66-1004" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb66-1005"><a href="#cb66-1005" aria-hidden="true" tabindex="-1"></a>***</span>
-<span id="cb66-1006"><a href="#cb66-1006" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb66-1007"><a href="#cb66-1007" aria-hidden="true" tabindex="-1"></a>Logistisch regressiemodel dat log odds modelleert in functie van dosis $x_i$:</span>
-<span id="cb66-1008"><a href="#cb66-1008" aria-hidden="true" tabindex="-1"></a>$$\log \frac{\pi_i}{1-\pi_i}=\beta_0+\beta_1 \times x_i.$$</span>
-<span id="cb66-1009"><a href="#cb66-1009" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb66-1012"><a href="#cb66-1012" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb66-1013"><a href="#cb66-1013" aria-hidden="true" tabindex="-1"></a>beetleModel<span class="ot">&lt;-</span><span class="fu">glm</span>(</span>
-<span id="cb66-1014"><a href="#cb66-1014" aria-hidden="true" tabindex="-1"></a>  status<span class="sc">~</span>dose,</span>
-<span id="cb66-1015"><a href="#cb66-1015" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> beetles,</span>
-<span id="cb66-1016"><a href="#cb66-1016" aria-hidden="true" tabindex="-1"></a>  <span class="at">family =</span> binomial)</span>
-<span id="cb66-1017"><a href="#cb66-1017" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb66-1018"><a href="#cb66-1018" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(beetleModel)</span>
-<span id="cb66-1019"><a href="#cb66-1019" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb66-1020"><a href="#cb66-1020" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb66-1021"><a href="#cb66-1021" aria-hidden="true" tabindex="-1"></a>----</span>
-<span id="cb66-1022"><a href="#cb66-1022" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb66-1023"><a href="#cb66-1023" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Intercept: log odds op mortaliteit wanneer er geen $\text{CS}_2$ gas wordt toegediend.</span>
-<span id="cb66-1024"><a href="#cb66-1024" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Erg lage odds op sterfte ($\pi/(1-\pi)=\exp(-53.2)$) en dus op een kans die nagenoeg nul is.</span>
-<span id="cb66-1025"><a href="#cb66-1025" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Merk op: heel sterke extrapolatie: minimum dosis in de dataset <span class="in">`r min(beetles$dose)`</span> mg/l.</span>
-<span id="cb66-1026"><a href="#cb66-1026" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb66-1027"><a href="#cb66-1027" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb66-1028"><a href="#cb66-1028" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Geschatte odds ratio voor dosis effect op de mortaliteitskans is $\exp(0.3013)=1.35$.</span>
-<span id="cb66-1029"><a href="#cb66-1029" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Dus bij een toename van de dosis CS$_2$ met 1 mg/l, is de odds ratio voor de mortaliteit $1.35$.</span>
-<span id="cb66-1030"><a href="#cb66-1030" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb66-1031"><a href="#cb66-1031" aria-hidden="true" tabindex="-1"></a>***</span>
+<span id="cb66-1005"><a href="#cb66-1005" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>32 onafhankelijk experimenten</span>
+<span id="cb66-1006"><a href="#cb66-1006" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Telkens 1 kever blootgesteld aan één van 8 concentraties (mg/l) van CS$_2$ voor een gegeven periode.</span>
+<span id="cb66-1007"><a href="#cb66-1007" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>De uitkomst van het experiment is: de kever sterft ($y=1$) of de kever overleeft ($y=0$).</span>
+<span id="cb66-1008"><a href="#cb66-1008" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb66-1011"><a href="#cb66-1011" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb66-1012"><a href="#cb66-1012" aria-hidden="true" tabindex="-1"></a>beetles <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">&quot;https://raw.githubusercontent.com/statomics/sbc/master/data/beetles.csv&quot;</span>)</span>
+<span id="cb66-1013"><a href="#cb66-1013" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(beetles)</span>
+<span id="cb66-1014"><a href="#cb66-1014" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(beetles<span class="sc">$</span>dose, beetles<span class="sc">$</span>status)</span>
+<span id="cb66-1015"><a href="#cb66-1015" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb66-1016"><a href="#cb66-1016" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb66-1017"><a href="#cb66-1017" aria-hidden="true" tabindex="-1"></a>***</span>
+<span id="cb66-1018"><a href="#cb66-1018" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb66-1019"><a href="#cb66-1019" aria-hidden="true" tabindex="-1"></a>Logistisch regressiemodel dat log odds modelleert in functie van dosis $x_i$:</span>
+<span id="cb66-1020"><a href="#cb66-1020" aria-hidden="true" tabindex="-1"></a>$$\log \frac{\pi_i}{1-\pi_i}=\beta_0+\beta_1 \times x_i.$$</span>
+<span id="cb66-1021"><a href="#cb66-1021" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb66-1024"><a href="#cb66-1024" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb66-1025"><a href="#cb66-1025" aria-hidden="true" tabindex="-1"></a>beetleModel<span class="ot">&lt;-</span><span class="fu">glm</span>(</span>
+<span id="cb66-1026"><a href="#cb66-1026" aria-hidden="true" tabindex="-1"></a>  status<span class="sc">~</span>dose,</span>
+<span id="cb66-1027"><a href="#cb66-1027" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> beetles,</span>
+<span id="cb66-1028"><a href="#cb66-1028" aria-hidden="true" tabindex="-1"></a>  <span class="at">family =</span> binomial)</span>
+<span id="cb66-1029"><a href="#cb66-1029" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb66-1030"><a href="#cb66-1030" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(beetleModel)</span>
+<span id="cb66-1031"><a href="#cb66-1031" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb66-1032"><a href="#cb66-1032" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb66-1033"><a href="#cb66-1033" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>We besluiten dat dit effect heel significant is ($p=$ <span class="in">`r round(summary(beetleModel)$coef[2,4],3)`</span>).</span>
-<span id="cb66-1034"><a href="#cb66-1034" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Een toename in de CS$_2$  dosis doet de kans op sterven toenemen.</span>
-<span id="cb66-1035"><a href="#cb66-1035" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb66-1036"><a href="#cb66-1036" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb66-1039"><a href="#cb66-1039" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb66-1040"><a href="#cb66-1040" aria-hidden="true" tabindex="-1"></a>beetlesTab<span class="ot">&lt;-</span><span class="fu">table</span>(beetles) <span class="sc">|&gt;</span> <span class="fu">data.frame</span>()</span>
-<span id="cb66-1041"><a href="#cb66-1041" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb66-1042"><a href="#cb66-1042" aria-hidden="true" tabindex="-1"></a><span class="fu">data.frame</span>(</span>
-<span id="cb66-1043"><a href="#cb66-1043" aria-hidden="true" tabindex="-1"></a>    <span class="at">grid =</span> <span class="fu">seq</span>(</span>
-<span id="cb66-1044"><a href="#cb66-1044" aria-hidden="true" tabindex="-1"></a>      <span class="fu">min</span>(beetles<span class="sc">$</span>dose),</span>
-<span id="cb66-1045"><a href="#cb66-1045" aria-hidden="true" tabindex="-1"></a>      <span class="fu">max</span>(beetles<span class="sc">$</span>dose),.<span class="dv">1</span>)</span>
-<span id="cb66-1046"><a href="#cb66-1046" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
-<span id="cb66-1047"><a href="#cb66-1047" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">piHat =</span> <span class="fu">predict</span>(beetleModel,</span>
-<span id="cb66-1048"><a href="#cb66-1048" aria-hidden="true" tabindex="-1"></a>          <span class="at">newdata =</span> <span class="fu">data.frame</span>(<span class="at">dose=</span>grid),</span>
-<span id="cb66-1049"><a href="#cb66-1049" aria-hidden="true" tabindex="-1"></a>          <span class="at">type =</span> <span class="st">&quot;response&quot;</span>)</span>
-<span id="cb66-1050"><a href="#cb66-1050" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
-<span id="cb66-1051"><a href="#cb66-1051" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(grid, piHat))<span class="sc">+</span></span>
-<span id="cb66-1052"><a href="#cb66-1052" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>() <span class="sc">+</span></span>
-<span id="cb66-1053"><a href="#cb66-1053" aria-hidden="true" tabindex="-1"></a>  <span class="fu">xlab</span>(<span class="st">&quot;dose&quot;</span>) <span class="sc">+</span></span>
-<span id="cb66-1054"><a href="#cb66-1054" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ylab</span>(<span class="st">&quot;probability (dead)&quot;</span>) <span class="sc">+</span></span>
-<span id="cb66-1055"><a href="#cb66-1055" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_text</span>(</span>
-<span id="cb66-1056"><a href="#cb66-1056" aria-hidden="true" tabindex="-1"></a>    <span class="fu">aes</span>(<span class="at">x =</span> dose <span class="sc">|&gt;</span></span>
-<span id="cb66-1057"><a href="#cb66-1057" aria-hidden="true" tabindex="-1"></a>          <span class="fu">as.character</span>() <span class="sc">|&gt;</span></span>
-<span id="cb66-1058"><a href="#cb66-1058" aria-hidden="true" tabindex="-1"></a>          <span class="fu">as.double</span>(),</span>
-<span id="cb66-1059"><a href="#cb66-1059" aria-hidden="true" tabindex="-1"></a>        <span class="at">y =</span> status <span class="sc">|&gt;</span></span>
-<span id="cb66-1060"><a href="#cb66-1060" aria-hidden="true" tabindex="-1"></a>          <span class="fu">as.character</span>() <span class="sc">|&gt;</span></span>
-<span id="cb66-1061"><a href="#cb66-1061" aria-hidden="true" tabindex="-1"></a>          <span class="fu">as.double</span>(),</span>
-<span id="cb66-1062"><a href="#cb66-1062" aria-hidden="true" tabindex="-1"></a>        <span class="at">label =</span> Freq),</span>
-<span id="cb66-1063"><a href="#cb66-1063" aria-hidden="true" tabindex="-1"></a>    beetlesTab <span class="sc">|&gt;</span></span>
-<span id="cb66-1064"><a href="#cb66-1064" aria-hidden="true" tabindex="-1"></a>      <span class="fu">filter</span>(status<span class="sc">==</span><span class="dv">0</span>)</span>
-<span id="cb66-1065"><a href="#cb66-1065" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
-<span id="cb66-1066"><a href="#cb66-1066" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_text</span>(</span>
-<span id="cb66-1067"><a href="#cb66-1067" aria-hidden="true" tabindex="-1"></a>    <span class="fu">aes</span>(<span class="at">x =</span> dose <span class="sc">|&gt;</span></span>
-<span id="cb66-1068"><a href="#cb66-1068" aria-hidden="true" tabindex="-1"></a>          <span class="fu">as.character</span>() <span class="sc">|&gt;</span></span>
-<span id="cb66-1069"><a href="#cb66-1069" aria-hidden="true" tabindex="-1"></a>          <span class="fu">as.double</span>(),</span>
-<span id="cb66-1070"><a href="#cb66-1070" aria-hidden="true" tabindex="-1"></a>        <span class="at">y =</span> status <span class="sc">|&gt;</span></span>
-<span id="cb66-1071"><a href="#cb66-1071" aria-hidden="true" tabindex="-1"></a>          <span class="fu">as.character</span>() <span class="sc">|&gt;</span></span>
-<span id="cb66-1072"><a href="#cb66-1072" aria-hidden="true" tabindex="-1"></a>          <span class="fu">as.double</span>(),</span>
-<span id="cb66-1073"><a href="#cb66-1073" aria-hidden="true" tabindex="-1"></a>       <span class="at">label=</span>Freq),</span>
-<span id="cb66-1074"><a href="#cb66-1074" aria-hidden="true" tabindex="-1"></a>   beetlesTab <span class="sc">|&gt;</span></span>
-<span id="cb66-1075"><a href="#cb66-1075" aria-hidden="true" tabindex="-1"></a>    <span class="fu">filter</span>(status<span class="sc">==</span><span class="dv">1</span>)</span>
-<span id="cb66-1076"><a href="#cb66-1076" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb66-1077"><a href="#cb66-1077" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb66-1078"><a href="#cb66-1078" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb66-1079"><a href="#cb66-1079" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb66-1080"><a href="#cb66-1080" aria-hidden="true" tabindex="-1"></a>***</span>
+<span id="cb66-1033"><a href="#cb66-1033" aria-hidden="true" tabindex="-1"></a>----</span>
+<span id="cb66-1034"><a href="#cb66-1034" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb66-1035"><a href="#cb66-1035" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Intercept: log odds op mortaliteit wanneer er geen $\text{CS}_2$ gas wordt toegediend.</span>
+<span id="cb66-1036"><a href="#cb66-1036" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Erg lage odds op sterfte ($\pi/(1-\pi)=\exp(-53.2)$) en dus op een kans die nagenoeg nul is.</span>
+<span id="cb66-1037"><a href="#cb66-1037" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Merk op: heel sterke extrapolatie: minimum dosis in de dataset <span class="in">`r min(beetles$dose)`</span> mg/l.</span>
+<span id="cb66-1038"><a href="#cb66-1038" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb66-1039"><a href="#cb66-1039" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb66-1040"><a href="#cb66-1040" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Geschatte odds ratio voor dosis effect op de mortaliteitskans is $\exp(0.3013)=1.35$.</span>
+<span id="cb66-1041"><a href="#cb66-1041" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Dus bij een toename van de dosis CS$_2$ met 1 mg/l, is de odds ratio voor de mortaliteit $1.35$.</span>
+<span id="cb66-1042"><a href="#cb66-1042" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb66-1043"><a href="#cb66-1043" aria-hidden="true" tabindex="-1"></a>***</span>
+<span id="cb66-1044"><a href="#cb66-1044" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb66-1045"><a href="#cb66-1045" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>We besluiten dat dit effect heel significant is ($p=$ <span class="in">`r round(summary(beetleModel)$coef[2,4],3)`</span>).</span>
+<span id="cb66-1046"><a href="#cb66-1046" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Een toename in de CS$_2$  dosis doet de kans op sterven toenemen.</span>
+<span id="cb66-1047"><a href="#cb66-1047" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb66-1048"><a href="#cb66-1048" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb66-1051"><a href="#cb66-1051" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb66-1052"><a href="#cb66-1052" aria-hidden="true" tabindex="-1"></a>beetlesTab<span class="ot">&lt;-</span><span class="fu">table</span>(beetles) <span class="sc">|&gt;</span> <span class="fu">data.frame</span>()</span>
+<span id="cb66-1053"><a href="#cb66-1053" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb66-1054"><a href="#cb66-1054" aria-hidden="true" tabindex="-1"></a><span class="fu">data.frame</span>(</span>
+<span id="cb66-1055"><a href="#cb66-1055" aria-hidden="true" tabindex="-1"></a>    <span class="at">grid =</span> <span class="fu">seq</span>(</span>
+<span id="cb66-1056"><a href="#cb66-1056" aria-hidden="true" tabindex="-1"></a>      <span class="fu">min</span>(beetles<span class="sc">$</span>dose),</span>
+<span id="cb66-1057"><a href="#cb66-1057" aria-hidden="true" tabindex="-1"></a>      <span class="fu">max</span>(beetles<span class="sc">$</span>dose),.<span class="dv">1</span>)</span>
+<span id="cb66-1058"><a href="#cb66-1058" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb66-1059"><a href="#cb66-1059" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">piHat =</span> <span class="fu">predict</span>(beetleModel,</span>
+<span id="cb66-1060"><a href="#cb66-1060" aria-hidden="true" tabindex="-1"></a>          <span class="at">newdata =</span> <span class="fu">data.frame</span>(<span class="at">dose=</span>grid),</span>
+<span id="cb66-1061"><a href="#cb66-1061" aria-hidden="true" tabindex="-1"></a>          <span class="at">type =</span> <span class="st">&quot;response&quot;</span>)</span>
+<span id="cb66-1062"><a href="#cb66-1062" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb66-1063"><a href="#cb66-1063" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(grid, piHat))<span class="sc">+</span></span>
+<span id="cb66-1064"><a href="#cb66-1064" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>() <span class="sc">+</span></span>
+<span id="cb66-1065"><a href="#cb66-1065" aria-hidden="true" tabindex="-1"></a>  <span class="fu">xlab</span>(<span class="st">&quot;dose&quot;</span>) <span class="sc">+</span></span>
+<span id="cb66-1066"><a href="#cb66-1066" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ylab</span>(<span class="st">&quot;probability (dead)&quot;</span>) <span class="sc">+</span></span>
+<span id="cb66-1067"><a href="#cb66-1067" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_text</span>(</span>
+<span id="cb66-1068"><a href="#cb66-1068" aria-hidden="true" tabindex="-1"></a>    <span class="fu">aes</span>(<span class="at">x =</span> dose <span class="sc">|&gt;</span></span>
+<span id="cb66-1069"><a href="#cb66-1069" aria-hidden="true" tabindex="-1"></a>          <span class="fu">as.character</span>() <span class="sc">|&gt;</span></span>
+<span id="cb66-1070"><a href="#cb66-1070" aria-hidden="true" tabindex="-1"></a>          <span class="fu">as.double</span>(),</span>
+<span id="cb66-1071"><a href="#cb66-1071" aria-hidden="true" tabindex="-1"></a>        <span class="at">y =</span> status <span class="sc">|&gt;</span></span>
+<span id="cb66-1072"><a href="#cb66-1072" aria-hidden="true" tabindex="-1"></a>          <span class="fu">as.character</span>() <span class="sc">|&gt;</span></span>
+<span id="cb66-1073"><a href="#cb66-1073" aria-hidden="true" tabindex="-1"></a>          <span class="fu">as.double</span>(),</span>
+<span id="cb66-1074"><a href="#cb66-1074" aria-hidden="true" tabindex="-1"></a>        <span class="at">label =</span> Freq),</span>
+<span id="cb66-1075"><a href="#cb66-1075" aria-hidden="true" tabindex="-1"></a>    beetlesTab <span class="sc">|&gt;</span></span>
+<span id="cb66-1076"><a href="#cb66-1076" aria-hidden="true" tabindex="-1"></a>      <span class="fu">filter</span>(status<span class="sc">==</span><span class="dv">0</span>)</span>
+<span id="cb66-1077"><a href="#cb66-1077" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb66-1078"><a href="#cb66-1078" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_text</span>(</span>
+<span id="cb66-1079"><a href="#cb66-1079" aria-hidden="true" tabindex="-1"></a>    <span class="fu">aes</span>(<span class="at">x =</span> dose <span class="sc">|&gt;</span></span>
+<span id="cb66-1080"><a href="#cb66-1080" aria-hidden="true" tabindex="-1"></a>          <span class="fu">as.character</span>() <span class="sc">|&gt;</span></span>
+<span id="cb66-1081"><a href="#cb66-1081" aria-hidden="true" tabindex="-1"></a>          <span class="fu">as.double</span>(),</span>
+<span id="cb66-1082"><a href="#cb66-1082" aria-hidden="true" tabindex="-1"></a>        <span class="at">y =</span> status <span class="sc">|&gt;</span></span>
+<span id="cb66-1083"><a href="#cb66-1083" aria-hidden="true" tabindex="-1"></a>          <span class="fu">as.character</span>() <span class="sc">|&gt;</span></span>
+<span id="cb66-1084"><a href="#cb66-1084" aria-hidden="true" tabindex="-1"></a>          <span class="fu">as.double</span>(),</span>
+<span id="cb66-1085"><a href="#cb66-1085" aria-hidden="true" tabindex="-1"></a>       <span class="at">label=</span>Freq),</span>
+<span id="cb66-1086"><a href="#cb66-1086" aria-hidden="true" tabindex="-1"></a>   beetlesTab <span class="sc">|&gt;</span></span>
+<span id="cb66-1087"><a href="#cb66-1087" aria-hidden="true" tabindex="-1"></a>    <span class="fu">filter</span>(status<span class="sc">==</span><span class="dv">1</span>)</span>
+<span id="cb66-1088"><a href="#cb66-1088" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb66-1089"><a href="#cb66-1089" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb66-1090"><a href="#cb66-1090" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb66-1091"><a href="#cb66-1091" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb66-1092"><a href="#cb66-1092" aria-hidden="true" tabindex="-1"></a>***</span>
 </code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->

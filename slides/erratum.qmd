@@ -93,6 +93,8 @@ Legende: **[Formule]** = rekenfout of foute notatie gecorrigeerd · **[Inhoud]**
   - Was: $$\pi_1 \text{ en } \pi_2$$
   - Nu: $$\pi_1 \text{ en } \pi_0$$
 - **[Inhoud]** Kleine verduidelijking bij een kansuitspraak: "we besluiten dat er ~~gemiddeld~~ meer kans is…" — het woord "gemiddeld" is weggelaten omdat het hier verwarrend/onjuist gebruikt werd.
+- **[Formule] [Belangrijk]** In het BRCA1-voorbeeld (2×2-tabel andere/Leu-Leu vs. controles/cases) kwam de volgorde van rijen/kolommen in de R-tabel (`table(brca$variant2, brca$cancer)`) niet overeen met de getoonde illustratietabel, waardoor de berekende verwachte aantallen $E_{11}, E_{12}, E_{21}, E_{22}$ niet overeenstemden met cel (1,1), (1,2), (2,1), (2,2) zoals getoond in de tabel. De factor-niveaus worden nu expliciet vastgelegd zodat de indexering klopt; de Chi-kwadraat- en Fisher-testresultaten zelf waren niet beïnvloed.
+- **[Inhoud] [Belangrijk]** Bij de logistische regressie op het BRCA1-voorbeeld werd toegevoegd dat het **intercept** hier geen zinvolle populatie-interpretatie heeft als log-odds op kanker in de referentieklasse, omdat het aantal cases en controles in deze retrospectieve case-control studie vooraf vastgelegd werd (en dus niet de prevalentie in de populatie weerspiegelt). De **hellingstermen** (log odds ratio's) blijven wel correct interpreteerbaar, omdat de odds ratio een symmetrische maat is. Bij andere studiedesigns (bv. cohortstudies) is het intercept en andere berekende log ODDs wel interpreteerbaar.
 
 ## 10. Algemeen lineair model
 

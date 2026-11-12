@@ -959,13 +959,16 @@ Tabel&nbsp;9.2: Kruistabel van borstkanker-status versus BRCA1-allel.
 In voorbeeld <a href="03-Proefopzet.html#exm-brcaLeu" class="quarto-xref"><span>3.16</span></a> konden we daarom de odds op borstkanker berekenen voor vrouwen met allel Leu/Leu versus vrouwen zonder de dubbele mutatie als <span class="math inline">\(OR=89\times (266+250)/(56\times (342+369))=89\times 512/(56 \times 711)=1.15\)</span>. De odds op borstkanker is bijgevolg 15% hoger bij vrouwen met die specifieke allelcombinatie. We kunnen ons nu afvragen of dat verschil groot genoeg is zodat we het effect die we in de steekproef zien kunnen veralgemenen naar de populatie toe.</p>
 <p>Hiertoe zullen we de kruistabel eerst herschrijven tot een 2x2 tabel zodat we de vrouwen met een Leu/Leu variant vergelijken met de vrouwen in de studie die niet homozygoot zijn in de mutatie<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a> (Tabel <a href="#tbl-leu4" class="quarto-xref"><span>9.3</span></a>).</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb44"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a>brcaTab2 <span class="ot">&lt;-</span> <span class="fu">table</span>(brca<span class="sc">$</span>variant2, brca<span class="sc">$</span>cancer)</span>
-<span id="cb44-2"><a href="#cb44-2" aria-hidden="true" tabindex="-1"></a>brcaTab2</span></code></pre></div><button title="Kopieer naar klembord" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb44"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a>brcaTab2 <span class="ot">&lt;-</span> <span class="fu">table</span>(</span>
+<span id="cb44-2"><a href="#cb44-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">factor</span>(brca<span class="sc">$</span>variant2, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"other"</span>, <span class="st">"leu/leu"</span>)),</span>
+<span id="cb44-3"><a href="#cb44-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">factor</span>(brca<span class="sc">$</span>cancer, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"control"</span>, <span class="st">"case"</span>))</span>
+<span id="cb44-4"><a href="#cb44-4" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb44-5"><a href="#cb44-5" aria-hidden="true" tabindex="-1"></a>brcaTab2</span></code></pre></div><button title="Kopieer naar klembord" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>         
-          case control
-  leu/leu   89      56
-  other    711     516</code></pre>
+          control case
+  other       516  711
+  leu/leu      56   89</code></pre>
 </div>
 </div>
 <div class="cell">
@@ -1021,12 +1024,14 @@ Tabel&nbsp;9.3: Kruistabel van borstkanker-status versus Leu/Leu-variant.
 <p><span class="math display">\[H_0: \text{Er is geen associatie tussen } X \text{ en } Y \text{ vs } H_1: X \text{ en } Y \text{ zijn geassocieerd}\]</span></p>
 <p>testen.</p>
 <p>Beschouw de rijtotalen <span class="math inline">\(n_\text{andere}=a+c\)</span>, <span class="math inline">\(n_\text{leu,leu}=b+d\)</span> enerzijds en de kolomtotalen <span class="math inline">\(n_\text{contr}=a+b\)</span> en <span class="math inline">\(n_\text{case}=c+d\)</span> anderzijds. Zij verstrekken informatie over de <em>marginale verdeling</em> van de blootstelling (bvb. variant, X) en de uitkomst (bvb. ziekte, Y), maar niet over de associatie tussen die veranderlijken. Als de nulhypothese waar is dat <span class="math inline">\(X\)</span> en <span class="math inline">\(Y\)</span> onafhankelijk zijn, dan verwacht men dat een proportie <span class="math inline">\((b+d)/n\)</span> van <span class="math inline">\(a+b\)</span> controles met een Leu/Leu variant, of dat <span class="math inline">\((a+b)(b+d)/n\)</span> een Leu/Leu variant hebben omdat een proportie <span class="math inline">\((b+d)/n\)</span> van alle geobserveerde individuen een Leu/Leu variant heeft. Analoog kan men op basis van de marginale gegevens het verwachte aantal berekenen dat onder de nulhypothese in <em>elke cel</em> van de <span class="math inline">\(2\times 2\)</span> tabel zou liggen. Dit verwachte aantal onder <span class="math inline">\(H_0\)</span> in de <span class="math inline">\((i,j)\)</span>-de cel (conditioneel op de marges van de tabel) wordt aangeduid met <span class="math inline">\(E_{ij}\)</span> en is het product van het <span class="math inline">\(i\)</span>-de rijtotaal met het <span class="math inline">\(j\)</span>-de kolomtotaal gedeeld door het algemene totaal. In bovenstaand voorbeeld vinden we</p>
+<div style="color: red;">
 <ul>
-<li><p><span class="math inline">\(E_{11}\)</span> = het verwachte aantal onder <span class="math inline">\(H_0\)</span> in de (1,1)-cel = 145 <span class="math inline">\(\times\)</span> 800/1372 = 84.55 ;</p></li>
-<li><p><span class="math inline">\(E_{12}\)</span> = het verwachte aantal onder <span class="math inline">\(H_0\)</span> in de (1,2)-cel = 145 <span class="math inline">\(\times\)</span> 572/1372 = 60.45 ;</p></li>
-<li><p><span class="math inline">\(E_{21}\)</span> = het verwachte aantal onder <span class="math inline">\(H_0\)</span> in de (2,1)-cel = 1227 <span class="math inline">\(\times\)</span> 800/1372 = 715.5 ;</p></li>
-<li><p><span class="math inline">\(E_{22}\)</span> = het verwachte aantal onder <span class="math inline">\(H_0\)</span> in de (2,2)-cel = 1227 <span class="math inline">\(\times\)</span> 572/1372 = 511.5 ;</p></li>
+<li><p><span class="math inline">\(E_{11}\)</span> = het verwachte aantal onder <span class="math inline">\(H_0\)</span> in de (1,1)-cel = 1227 <span class="math inline">\(\times\)</span> 572/1372 = 511.5 ;</p></li>
+<li><p><span class="math inline">\(E_{12}\)</span> = het verwachte aantal onder <span class="math inline">\(H_0\)</span> in de (1,2)-cel = 1227 <span class="math inline">\(\times\)</span> 800/1372 = 715.5 ;</p></li>
+<li><p><span class="math inline">\(E_{21}\)</span> = het verwachte aantal onder <span class="math inline">\(H_0\)</span> in de (2,1)-cel = 145 <span class="math inline">\(\times\)</span> 572/1372 = 60.45 ;</p></li>
+<li><p><span class="math inline">\(E_{22}\)</span> = het verwachte aantal onder <span class="math inline">\(H_0\)</span> in de (2,2)-cel = 145 <span class="math inline">\(\times\)</span> 800/1372 = 84.55 ;</p></li>
 </ul>
+</div>
 <p>Een toets van de nulhypothese gebeurt nu op basis van een vergelijking tussen de geobserveerde aantallen in cellen <span class="math inline">\((i,j),\)</span> genoteerd met <span class="math inline">\(O_{ij}\)</span> en de verwachte aantallen <span class="math inline">\(E_{ij}\)</span>. In dat opzicht levert de toetsingsgrootheid</p>
 <p><span class="math display">\[\begin{equation*}
 X^2 = \frac{\left (|O_{11} - E_{11}| - .5 \right)^2 }{ E_{11}} + \frac{
@@ -1060,8 +1065,8 @@ Figuur&nbsp;9.5: Dichtheidsfuncties voor enkele Chi-kwadraat verdelingen
 <span id="cb46-5"><a href="#cb46-5" aria-hidden="true" tabindex="-1"></a>expected</span></code></pre></div><button title="Kopieer naar klembord" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>         [,1]     [,2]
-[1,]  84.5481  60.4519
-[2,] 715.4519 511.5481</code></pre>
+[1,] 511.5481 715.4519
+[2,]  60.4519  84.5481</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb48"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb48-1"><a href="#cb48-1" aria-hidden="true" tabindex="-1"></a>x2 <span class="ot">&lt;-</span> <span class="fu">sum</span>((<span class="fu">abs</span>(brcaTab2 <span class="sc">-</span> expected) <span class="sc">-</span> .<span class="dv">5</span>)<span class="sc">^</span><span class="dv">2</span> <span class="sc">/</span> expected)</span>
 <span id="cb48-2"><a href="#cb48-2" aria-hidden="true" tabindex="-1"></a><span class="dv">1</span><span class="sc">-</span><span class="fu">pchisq</span>(x2, <span class="dv">1</span>)</span></code></pre></div><button title="Kopieer naar klembord" class="code-copy-button"><i class="bi"></i></button></div>
@@ -1208,7 +1213,14 @@ AIC: 1867.9
 Number of Fisher Scoring iterations: 4</code></pre>
 </div>
 </div>
-<p>Het intercept is de log-odds op kanker in de referentieklasse (Pro/Pro) en de hellingstermen zijn log odds ratio’s tussen de behandeling en de referentieklasse:</p>
+<div style="color: red;">
+<ul>
+<li><p>Het intercept zou de log-odds op kanker zijn in de referentieklasse (Pro/Pro) maar heeft hier geen interpretatie gezien het aantal cases en controles in de steekproef vast zijn gekozen en geen weerspiegeling zijn van de prevalentie in de populatie.</p></li>
+<li><p>De hellingsparameters zijn log odds ratio’s. Gezien de odds ratio een symmetrische maat is, is de interpretatie van de hellingsparameters als de log odds ratio op kanker tussen de behandeling en de referentieklasse toch correct.</p></li>
+<li><p>De analyse laat dus toe om de resultaten onmiddellijk te interpreteren in termen van Odds-ratio’s.</p></li>
+<li><p>Maar hier niet in termen van de odds zelf omwille van het case-control design. Bij andere designs kan dat wel.</p></li>
+</ul>
+</div>
 <p><span class="math display">\[\begin{eqnarray*}
 \log \text{ODDS}_\text{Pro/Pro}&amp;=&amp;\beta_0\\\\
 \log \text{ODDS}_\text{Pro/Leu}&amp;=&amp;\beta_0+\beta_1\\\\
@@ -1217,7 +1229,7 @@ Number of Fisher Scoring iterations: 4</code></pre>
 &amp;=&amp;\beta_0+\beta_1-\beta_0=\beta_1\\\\
 \log  \frac{\text{ODDS}_\text{Leu/Leu}}{\text{ODDS}_\text{Pro/Pro}}&amp;=&amp;\beta_2
 \end{eqnarray*}\]</span></p>
-<p>De analyse laat dus toe om de resultaten onmiddellijk te interpreteren in termen van Odds’es en Odds-ratio’s!</p>
+<p>De analyse laat dus toe om de resultaten onmiddellijk te interpreteren in termen van Odds-ratio’s!</p>
 <p>Net zoals bij een ANOVA analyse bij een continue response, kan de anova functie worden gebruikt voor het testen of er een associatie is tussen het voorkomen van kanker en de genetische variant.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb60"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb60-1"><a href="#cb60-1" aria-hidden="true" tabindex="-1"></a><span class="fu">anova</span>(brcaLogit, <span class="at">test =</span> <span class="st">"Chisq"</span>)</span></code></pre></div><button title="Kopieer naar klembord" class="code-copy-button"><i class="bi"></i></button></div>
@@ -1271,15 +1283,15 @@ Multiple Comparisons of Means: Tukey Contrasts
 
 Fit: glm(formula = cancer ~ variant, family = binomial, data = brca)
 
-Quantile = 2.3238
+Quantile = 2.3251
 95% family-wise confidence level
  
 
 Linear Hypotheses:
                        Estimate lwr      upr     
-leu/leu - pro/pro == 0  0.21197 -0.22757  0.65151
-pro/leu - pro/pro == 0  0.13802 -0.13091  0.40696
-pro/leu - leu/leu == 0 -0.07395 -0.51366  0.36576</code></pre>
+leu/leu - pro/pro == 0  0.21197 -0.22782  0.65176
+pro/leu - pro/pro == 0  0.13802 -0.13107  0.40711
+pro/leu - leu/leu == 0 -0.07395 -0.51391  0.36601</code></pre>
 </div>
 </div>
 <p>Door middel van de <code>confint</code> functie worden BI’s verkregen op de log-odds ratios die gecorrigeerd zijn voor multiple testing. Deze kunnen als volgt worden teruggetransformeerd naar odds ratios:</p>
@@ -1288,13 +1300,13 @@ pro/leu - leu/leu == 0 -0.07395 -0.51366  0.36576</code></pre>
 <span id="cb66-2"><a href="#cb66-2" aria-hidden="true" tabindex="-1"></a>OR</span></code></pre></div><button title="Kopieer naar klembord" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>                   Estimate       lwr      upr
-leu/leu - pro/pro 1.2361111 0.7964646 1.918442
-pro/leu - pro/pro 1.1480000 0.8772931 1.502239
-pro/leu - leu/leu 0.9287191 0.5983045 1.441606
+leu/leu - pro/pro 1.2361111 0.7962645 1.918923
+pro/leu - pro/pro 1.1480000 0.8771583 1.502470
+pro/leu - leu/leu 0.9287191 0.5981541 1.441968
 attr(,"conf.level")
 [1] 0.95
 attr(,"calpha")
-[1] 2.32382</code></pre>
+[1] 2.325148</code></pre>
 </div>
 </div>
 <p>De odds ratios die worden bekomen met het logistisch regressiemodel zijn exact gelijk aan de odds ratios die we zouden bekomen op basis van Tabel <a href="#tbl-leu3" class="quarto-xref"><span>9.2</span></a>: vb. <span class="math inline">\(\text{OR}_\text{Leu/Leu-Pro/Pro}=89\times 266/(56\times 342)=\)</span> 1.236.</p>
