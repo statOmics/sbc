@@ -44,8 +44,8 @@ frameborder="0"
 style="display: block; margin: auto;"
 allow="autoplay; encrypted-media" allowfullscreen></iframe>
 
-Stamey et al., 1989, bestudeerden het niveau van het prostaat specific antigen (PSA) en een aantal klinische metingen bij 97 mannen waarvan de prostaat werd verwijderd.
-Het doel van de studie is om de associatie van de PSA te bestuderen in functie van het tumorvolume (lcavol), het gewicht van de prostaat (lweight), leeftijd (age), de goedaardige prostaathypertrofie hoeveelheid (lbph), een indicator voor de aantasting van de zaadblaasjes (svi), capsulaire penetratie (lcp), Gleason score (gleason) die de graad van kwaadaardigheid van de kanker weergeeft (hoe hoger de score hoe minder de kankercellen op normaal prostaatweefsel lijken), en, het precentage gleason score 4/5 (pgg45), die de proportie aangeeft van de tumor die ingenomen wordt door kankerweefsel van een hoge graad. De onderzoekers die de dataset verspreidden hebben het tumorvolume, het gewicht, de goedaardige prostraat hypertrofie hoeveelheid en de capsulaire penetratie reeds log-getransformeerd.
+Stamey et al., 1989, bestudeerden het niveau van het prostaatspecifiek antigeen (PSA) en een aantal klinische metingen bij 97 mannen waarvan de prostaat werd verwijderd.
+Het doel van de studie is om de associatie van de PSA te bestuderen in functie van het tumorvolume (lcavol), het gewicht van de prostaat (lweight), leeftijd (age), de goedaardige prostaathypertrofie hoeveelheid (lbph), een indicator voor de aantasting van de zaadblaasjes (svi), capsulaire penetratie (lcp), Gleason score (gleason) die de graad van kwaadaardigheid van de kanker weergeeft (hoe hoger de score hoe minder de kankercellen op normaal prostaatweefsel lijken), en, het percentage Gleason score 4/5 (pgg45), die de proportie aangeeft van de tumor die ingenomen wordt door kankerweefsel van een hoge graad. De onderzoekers die de dataset verspreidden hebben het tumorvolume, het gewicht, de goedaardige prostaathypertrofie hoeveelheid en de capsulaire penetratie reeds log-getransformeerd.
 
 ```{r}
 prostate <- read_csv("https://raw.githubusercontent.com/statomics/sbc/master/data/prostate.csv")
@@ -104,10 +104,10 @@ waarden $x_1,...,x_{p-1}$ voor de verklarende variabelen.
 Dit kan geschat worden als
 
 $$
-E[Y\vert X_1=x_1, \ldots X_{p-1}=x_{p-1}]=\hat{\beta}_0+\hat{\beta}_1x_1+...+\hat{\beta}_{p-1}x_{p-1}
+\textcolor{red}{\hat E}[Y\vert X_1=x_1, \ldots, X_{p-1}=x_{p-1}]=\hat{\beta}_0+\hat{\beta}_1x_1+...+\hat{\beta}_{p-1}x_{p-1}
 $$
 
-2. na te gaan in welke mate de gemiddelde uitkomst verschilt tussen 2 groepen subjecten met $\delta$ eenheden verschil in een verklarende variabele $X_j$ met $j=1,\ldots,p$, maar met dezelfde waarden voor alle andere variabelen $\{X_k,k=1,...,p,k\ne j\}$.
+2. na te gaan in welke mate de gemiddelde uitkomst verschilt tussen 2 groepen subjecten met $\delta$ eenheden verschil in een verklarende variabele $X_j$ met $j=1,\ldots,\textcolor{red}{p-1}$, maar met dezelfde waarden voor alle andere variabelen $\{X_k,k=1,\ldots,\textcolor{red}{p-1},k\ne j\}$.
 Namelijk:
 
 $$
@@ -153,12 +153,12 @@ lmVWS <- lm(lpsa~lcavol + lweight + svi, prostate)
 summary(lmVWS)
 ```
 
-De parameter bij lcavol geeft nu aan dat patiënten met een tumorvolume dat  1% hoger ligt, maar eenzelfde prostaat gewicht en svi status hebben, een prostaat antigeen concentratie zullen hebben dat gemiddeld slechts `r round(lmVWS$coef[2],2)`% hoger ligt.
-De reden dat we eerder een verschil van meer dan 0.7% vonden, kan worden verklaard doordat patiënten met een verschil in tumorvolume vaak ook verschillen in prostaat gewicht en svi status.
+De parameter bij lcavol geeft nu aan dat patiënten met een tumorvolume dat  1% hoger ligt, maar eenzelfde prostaatgewicht en svi status hebben, een prostaat antigeen concentratie zullen hebben dat gemiddeld slechts `r round(lmVWS$coef[2],2)`% hoger ligt.
+De reden dat we eerder een verschil van meer dan 0.7% vonden, kan worden verklaard doordat patiënten met een verschil in tumorvolume vaak ook verschillen in prostaatgewicht en svi status.
 
-De parameter voor svi kunnen we als volgt interpreteren: de prostaat antigeen concentratie ligt gemiddeld een factor exp(`r round(lmVWS$coef[4],3)`)=`r round(exp(lmVWS$coef[4]),2)` hoger voor patiënten met invasie van de zaadblaasjes dan voor patiënten zonder invasie van de zaadblaasjes na correctie voor het prostaat gewicht en het tumorvolume. De introductie van de factor svi in het additieve model zorgt ervoor dat we twee regressievlakken bekomen die evenwijdig zijn maar een verschillend intercept hebben (zie Figuur -@fig-prosAdditiveFit).
+De parameter voor svi kunnen we als volgt interpreteren: de prostaat antigeen concentratie ligt gemiddeld een factor exp(`r round(lmVWS$coef[4],3)`)=`r round(exp(lmVWS$coef[4]),2)` hoger voor patiënten met invasie van de zaadblaasjes dan voor patiënten zonder invasie van de zaadblaasjes na correctie voor het prostaatgewicht en het tumorvolume. De introductie van de factor svi in het additieve model zorgt ervoor dat we twee regressievlakken bekomen die evenwijdig zijn maar een verschillend intercept hebben (zie Figuur -@fig-prosAdditiveFit).
 
-De $R^2$-waarde in bovenstaande analyse bedraagt `r round(summary(lmVWS)$r.squared*100,1)`%  en geeft aan  `r round(summary(lmVWS)$r.squared*100,1)`% in de variabiliteit van het log-PSA verklaard kan worden d.m.v. het tumorvolume, het prostaat gewicht en de status van de zaadblaasjes.
+De $R^2$-waarde in bovenstaande analyse bedraagt `r round(summary(lmVWS)$r.squared*100,1)`%  en geeft aan  `r round(summary(lmVWS)$r.squared*100,1)`% in de variabiliteit van het log-PSA verklaard kan worden d.m.v. het tumorvolume, het prostaatgewicht en de status van de zaadblaasjes.
 
 ```{r fig-prosAdditiveFit,fig.cap='Fit van het additieve model met termen lcavol, lweight en svi. De figuur geeft duidelijk weer dat de gemiddelde lpsa toeneemt i.f.v. het log-tumorvolume, het log-prostaatgewicht en de invasie van de zaadblaasjes. Merk op dat de fit resulteert in twee parallele vlakken, een regressievlak voor patiënten zonder (blauw) en met invasie van de zaadblaasjes (oranje).', out.width='100%', fig.asp=.8, fig.align='center', message=FALSE,echo=FALSE}
 library(plot3D)
@@ -166,7 +166,6 @@ grid.lines = 10
 x<-prostate$lcavol
 y<-prostate$lweight
 z<-prostate$lpsa
-fit<-lm(z~x+y+svi,data=prostate)
 x.pred <- seq(min(x), max(x), length.out = grid.lines)
 y.pred <- seq(min(y), max(y), length.out = grid.lines)
 
@@ -197,7 +196,21 @@ frameborder="0"
 style="display: block; margin: auto;"
 allow="autoplay; encrypted-media" allowfullscreen></iframe>
 
-Als de gegevens representatief zijn voor de populatie kan men in de meervoudige lineaire regressiecontext eveneens aantonen dat de kleinste kwadraten schatters voor het intercept en de hellingen onvertekend zijn, m.a.w
+::: {.content-visible when-format="pdf"}
+```{=latex}
+\begingroup\color{red}
+```
+Als de gegevens representatief zijn voor de populatie en het model correct is (lineariteit) kan men in de meervoudige lineaire regressiecontext eveneens aantonen dat de kleinste kwadraten schatters voor het intercept en de hellingen onvertekend zijn, m.a.w
+```{=latex}
+\endgroup
+```
+:::
+
+::: {.content-hidden when-format="pdf"}
+::: {style="color: red;"}
+Als de gegevens representatief zijn voor de populatie en het model correct is (lineariteit) kan men in de meervoudige lineaire regressiecontext eveneens aantonen dat de kleinste kwadraten schatters voor het intercept en de hellingen onvertekend zijn, m.a.w
+:::
+:::
 
 $$E[\hat \beta_j]=\beta_j,\quad j=0,\ldots,p-1.$$
 
@@ -326,13 +339,41 @@ allow="autoplay; encrypted-media" allowfullscreen></iframe>
 
 We breiden het meervoudig lineaire regressie model nu uit door toevoeging van interactie-termen.
 
-Het model in de vorige secties werd een additief model genoemd omdat de bijdrage van het kanker volume in lpsa niet afhangt van de hoogte van het prostaat gewicht en de status van de zaadblaasjes. De helling voor lcavol hangt m.a.w. niet af van de hoogte van het log prostaat gewicht en de status van de zaadblaasjes.
+::: {.content-visible when-format="pdf"}
+```{=latex}
+\begingroup\color{red}
+```
+Het model in de vorige secties werd een additief model genoemd omdat de associatie tussen het tumorvolume (lcavol) en lpsa niet afhangt van het prostaatgewicht (lweight) en de status van de zaadblaasjes (svi). De helling voor lcavol hangt m.a.w. niet af van het log-prostaatgewicht en de status van de zaadblaasjes.
+```{=latex}
+\endgroup
+```
+:::
+
+::: {.content-hidden when-format="pdf"}
+::: {style="color: red;"}
+Het model in de vorige secties werd een additief model genoemd omdat de associatie tussen het tumorvolume (lcavol) en lpsa niet afhangt van het prostaatgewicht (lweight) en de status van de zaadblaasjes (svi). De helling voor lcavol hangt m.a.w. niet af van het log-prostaatgewicht en de status van de zaadblaasjes.
+:::
+:::
 
 $$
 \beta_0 + \beta_v (x_{v}+\delta_v) + \beta_w x_{w} +\beta_s x_{s} - \beta_0 - \beta_v x_{v} - \beta_w x_{w} -\beta_s x_s = \beta_v \delta_v
 $$
 
-De svi status en de hoogte van het log-prostaatgewicht ($x_w$) heeft geen invloed op de bijdrage van het log-tumorvolume ($x_v$) in de gemiddelde log-prostaat antigeen concentratie en vice versa.
+::: {.content-visible when-format="pdf"}
+```{=latex}
+\begingroup\color{red}
+```
+De associatie tussen het log-tumorvolume ($x_v$) en de gemiddelde log-prostaat antigeen concentratie hangt niet af van de svi status en het log-prostaatgewicht ($x_w$), en vice versa.
+```{=latex}
+\endgroup
+```
+:::
+
+::: {.content-hidden when-format="pdf"}
+::: {style="color: red;"}
+De associatie tussen het log-tumorvolume ($x_v$) en de gemiddelde log-prostaat antigeen concentratie hangt niet af van de svi status en het log-prostaatgewicht ($x_w$), en vice versa.
+:::
+:::
 
 Het zou nu echter kunnen zijn dat de associatie tussen lpsa en lcavol, en tussen lpsa en log-prostaatgewicht wel afhangt van de status van de zaadblaasjes. De gemiddelde toename in lpsa tussen patiënten die één eenheid in het log-tumorvolume verschillen zou bijvoorbeeld lager kunnen zijn voor patiënten met een aangetaste zaadblaasjes dan bij patiënten waarvan de zaadblaasjes niet zijn aangetast. De associatie van het tumorvolume en de prostaat antigeen concentratie hangt in dit geval af van de status van de zaadblaasjes.
 
@@ -352,9 +393,24 @@ lmVWS_IntVS_WS <- lm(lpsa ~ lcavol + lweight + svi + svi:lcavol + svi:lweight,da
 summary(lmVWS_IntVS_WS)
 ```
 
-Het effect van lcavol op lpsa en het effect van lweight op lpsa zal nu afhangen van de waarde voor svi.
+::: {.content-visible when-format="pdf"}
+```{=latex}
+\begingroup\color{red}
+```
+De associatie tussen lcavol en lpsa en tussen lweight en lpsa zal nu afhangen van de waarde voor svi.
+```{=latex}
+\endgroup
+```
+:::
+
+::: {.content-hidden when-format="pdf"}
+::: {style="color: red;"}
+De associatie tussen lcavol en lpsa en tussen lweight en lpsa zal nu afhangen van de waarde voor svi.
+:::
+:::
+
 $X_s$ is echter een dummy variabele die twee waarden aan kan nemen, $X_s=0$ als de zaadblaasjes niet aangetast zijn en $X_s=1$ als er invasie is van de zaadblaasjes.
-Gezien $X_S$ een dummy variabele is bekomen we nu twee verschillende regressievlakken:
+Gezien $X_s$ een dummy variabele is bekomen we nu twee verschillende regressievlakken:
 
 1. Een regressievlak voor $X_s=0$:
 
@@ -383,7 +439,6 @@ grid.lines = 10
 x<-prostate$lcavol
 y<-prostate$lweight
 z<-prostate$lpsa
-fit<-lm(z~x+y+svi,data=prostate)
 x.pred <- seq(min(x), max(x), length.out = grid.lines)
 y.pred <- seq(min(y), max(y), length.out = grid.lines)
 
@@ -393,7 +448,7 @@ ph=5
 scatter3D(x, y, z, pch = 16,col=c("darkblue","red")[as.double(as.factor(prostate$svi))], cex = .75,
     theta = th, phi = ph, ticktype = "detailed",
     xlab = "lcavol", ylab = "lweight", zlab = "lpsa",  
-   colvar=FALSE,bty = "g",main="Additive model")
+   colvar=FALSE,bty = "g",main="Additief model")
 
 for (i in which(prostate$svi=="healthy"))
 lines3D(x=rep(prostate$lcavol[i],2),y=rep(prostate$lweight[i],2),z=c(prostate$lpsa[i],lmVWS$fit[i]),col=c("darkblue","red")[as.double(as.factor(prostate$svi))[i]],add=TRUE,lty=2)
@@ -434,7 +489,21 @@ frameborder="0"
 style="display: block; margin: auto;"
 allow="autoplay; encrypted-media" allowfullscreen></iframe>
 
-Het zou ook kunnen dat de associatie tussen lpsa en lcavol afhangt van het prostaatgewicht. De gemiddelde toename in lpsa tussen patiënten die één eenheid van log-tumorvolume verschillen zou bijvoorbeeld lager kunnen zijn voor patiënten met een hoog prostaatgewicht dan bij patiënten met een laag prostaatgewicht. Het effect van het tumorvolume op de prostaat antigeen concentratie hangt in dit geval af van het prostaatgewicht.
+::: {.content-visible when-format="pdf"}
+```{=latex}
+\begingroup\color{red}
+```
+Het zou ook kunnen dat de associatie tussen lpsa en lcavol afhangt van het prostaatgewicht. De gemiddelde toename in lpsa tussen patiënten die één eenheid van log-tumorvolume verschillen zou bijvoorbeeld lager kunnen zijn voor patiënten met een hoog prostaatgewicht dan bij patiënten met een laag prostaatgewicht. De associatie tussen het tumorvolume en de prostaat antigeen concentratie hangt in dit geval af van het prostaatgewicht.
+```{=latex}
+\endgroup
+```
+:::
+
+::: {.content-hidden when-format="pdf"}
+::: {style="color: red;"}
+Het zou ook kunnen dat de associatie tussen lpsa en lcavol afhangt van het prostaatgewicht. De gemiddelde toename in lpsa tussen patiënten die één eenheid van log-tumorvolume verschillen zou bijvoorbeeld lager kunnen zijn voor patiënten met een hoog prostaatgewicht dan bij patiënten met een laag prostaatgewicht. De associatie tussen het tumorvolume en de prostaat antigeen concentratie hangt in dit geval af van het prostaatgewicht.
+:::
+:::
 
 Om een dergelijke \textit{interactie} of \textit{effectmodificatie} tussen 2 variabelen $X_v$ en $X_w$ statistisch te modelleren, kan men het product van beide variabelen in kwestie aan het model toevoegen:
 
@@ -454,7 +523,7 @@ E(Y|X_v=x_v+1,X_w=x_w,X_s=x_s) − E(Y|X_v=x_v,X_w=x_w,X_s=x_s) \\
 $$
 
 wanneer het log-prostaatgewicht $X_w=c$ en de $X_s=x_s$ status ongewijzigd blijven. Merk op dat het ‘effect’ van een wijzing in het tumorvolume bij
-constant log-prostaat gewicht nu inderdaad afhankelijk is van de hoogte van het log-prostaatgewicht $x_w$.
+constant log-prostaatgewicht nu inderdaad afhankelijk is van de hoogte van het log-prostaatgewicht $x_w$.
 
 We schatten nu opnieuw de parameters van het model in R.
 
@@ -464,7 +533,7 @@ summary(lmVWS_IntVW)
 ```
 
 De output van het model geeft een schatting van `r round(lmVWS_IntVW$coef[5],3)` voor de interactie $\beta_{vw}$ tussen het log-tumorvolume en het log-prostaatgewicht. Dat betekent dat de gemiddelde toename in lpsa tussen patiënten met een verschil in het log-tumorvolume maar met eenzelfde prostaatgewicht afhankelijk zal zijn van het prostaatgewicht.
-In het bijzonder suggereert de output dat patiënten die 1% verschillen in het tumorvolume maar hetzelfde log prostaat gewicht hebben gemiddeld ($1.005-0.125 \times x_w$)% verschillen in prostaat antigeen concentratie (interpretatie volgt uit log transformatie van de response en tumorvolume).
+In het bijzonder suggereert de output dat patiënten die 1% verschillen in het tumorvolume maar hetzelfde log-prostaatgewicht hebben gemiddeld ($1.005-0.125 \times x_w$)% verschillen in prostaat antigeen concentratie (interpretatie volgt uit log transformatie van de response en tumorvolume).
 Patiënten die 1% verschillen in tumorvolume en die een log-prostaatgewicht hebben van 3 zullen gemiddeld `r round(lmVWS_IntVW$coef[2]+lmVWS_IntVW$coef[5]*3,3)`% in prostaat antigeen concentratie verschillen.  Terwijl patiënten die 1% verschillen in tumorvolume en die een log-prostaatgewicht hebben van 4 gemiddeld een verschil van `r round(lmVWS_IntVW$coef[2]+lmVWS_IntVW$coef[5]*4,3)`% in prostaat antigeen concentratie hebben. De associatie van het log-tumorvolume en de log prostaat antigeen concentratie neemt dus af met toenemend prostaatgewicht.
 
 Grafische interpretatie wordt weergegeven in Figuur -@fig-prosIntFit1. Hier worden het additieve model en het model met de  lcavol:lweight interactie vergeleken. De fit toont duidelijk aan dat de associate tussen lpsa en lcavol gelijk is ongeacht de grootte van het prostaatgewicht voor het additieve model (parallele lijnen in het regressieoppervlak). Voor het model met interactie is dat niet het geval, de associate (helling) neemt af met toenemend prostaatgewicht. We zien een analoog effect wanneer we focussen op de associatie tussen lpsa en lweight. De lpsa $\leftrightarrow$ lweight associatie neemt af met toenemend log-tumorvolume.
@@ -477,7 +546,6 @@ grid.lines = 10
 x<-prostate$lcavol
 y<-prostate$lweight
 z<-prostate$lpsa
-fit<-lm(z~x+y+svi,data=prostate)
 x.pred <- seq(min(x), max(x), length.out = grid.lines)
 y.pred <- seq(min(y), max(y), length.out = grid.lines)
 
@@ -487,7 +555,7 @@ ph=5
 scatter3D(x, y, z, pch = 16,col=c("darkblue","red")[as.double(as.factor(prostate$svi))], cex = .75,
     theta = th, phi = ph, ticktype = "detailed",
     xlab = "lcavol", ylab = "lweight", zlab = "lpsa",  
-   colvar=FALSE,bty = "g",main="Additive model")
+   colvar=FALSE,bty = "g",main="Additief model")
 
 for (i in which(prostate$svi=="healthy"))
 lines3D(x=rep(prostate$lcavol[i],2),y=rep(prostate$lweight[i],2),z=c(prostate$lpsa[i],lmVWS$fit[i]),col=c("darkblue","red")[as.double(as.factor(prostate$svi))[i]],add=TRUE,lty=2)
@@ -514,7 +582,22 @@ surf3D(x.pred3D,y.pred3D,z.pred3D,col="blue",facets=NA,add=TRUE)
 
 
 Merk op, dat het interactie effect dat geobserveerd wordt in de steekproef echter statistisch niet significant is (p=`r round(summary(lmVWS_IntVW)$coef[5,4],2)`).
-Gezien de hoofdeffecten die betrokken zijn in een interactie term niet los van elkaar kunnen worden geïnterpreteerd is de conventie om een interactieterm uit het model te verwijderen wanneer die niet significant is. Na verwijdering van de niet-significante interactieterm kunnen de hoofdeffecten worden geïnterpreteerd.
+
+::: {.content-visible when-format="pdf"}
+```{=latex}
+\begingroup\color{red}
+```
+Gezien de hoofdeffecten die betrokken zijn in een interactieterm niet los van elkaar kunnen worden geïnterpreteerd, is het een veelgebruikte conventie om een niet-significante interactieterm uit het model te verwijderen. Na verwijdering van de niet-significante interactieterm kunnen de hoofdeffecten worden geïnterpreteerd. Een alternatief is om de interactie in het model te laten en de associatie met een predictor te rapporteren bij representatieve waarden van de andere predictor (bv. $\beta_v + \beta_{vw}\bar x_w$ bij het gemiddelde log-prostaatgewicht), of, bij twee factoren, uitgemiddeld over de niveaus van de andere factor (zie factoriële proeven).
+```{=latex}
+\endgroup
+```
+:::
+
+::: {.content-hidden when-format="pdf"}
+::: {style="color: red;"}
+Gezien de hoofdeffecten die betrokken zijn in een interactieterm niet los van elkaar kunnen worden geïnterpreteerd, is het een veelgebruikte conventie om een niet-significante interactieterm uit het model te verwijderen. Na verwijdering van de niet-significante interactieterm kunnen de hoofdeffecten worden geïnterpreteerd. Een alternatief is om de interactie in het model te laten en de associatie met een predictor te rapporteren bij representatieve waarden van de andere predictor (bv. $\beta_v + \beta_{vw}\bar x_w$ bij het gemiddelde log-prostaatgewicht), of, bij twee factoren, uitgemiddeld over de niveaus van de andere factor (zie factoriële proeven).
+:::
+:::
 
 
 
@@ -543,7 +626,7 @@ $$
   \text{SSE} = \sum_{i=1}^n (Y_i-\hat{Y}_i)^2.
 $$
 
-Beschouw nu een meervoudig lineair regressiemodel met $p-1$ regressoren. Dan geldt de volgende decompositie van de totale kwadratensom,
+Beschouw nu een meervoudig lineair regressiemodel met $p-1$ predictoren. Dan geldt de volgende decompositie van de totale kwadratensom,
 
 $$
   \text{SSTot} = \text{SSR} + \text{SSE} ,
@@ -560,7 +643,7 @@ De kwadratensom van de regressie (SSR) kan nog steeds geïnterpreteerd worden al
 Voor de vrijheidsgraden en de gemiddelde kwadratensommen geldt:
 
 - SSTot heeft $n-1$ vrijheidsgraden en $\text{SSTot}/(n-1)$ is een schatter voor de variantie van $Y$ (van de marginale distributie van $Y$).
-- SSE heeft $n-p$ vrijheidsgraden en $\text{MSE}=\text{SSE}/(n-p)$ is een schatter voor de residuele variantie van $Y$ gegeven de regressoren (i.e. een schatter voor de residuele variantie $\sigma^2$ van de foutterm $\epsilon$).
+- SSE heeft $n-p$ vrijheidsgraden en $\text{MSE}=\text{SSE}/(n-p)$ is een schatter voor de residuele variantie van $Y$ gegeven de predictoren (i.e. een schatter voor de residuele variantie $\sigma^2$ van de foutterm $\epsilon$).
 - SSR heeft $p-1$ vrijheidsgraden en $\text{MSR}=\text{SSR}/(p-1)$ is de gemiddelde kwadratensom van de regressie.
 
 Een gevolg van de decompositie van SSTot is dat de determinatiecoëfficiënt blijft zoals voorheen, i.e.
@@ -601,9 +684,9 @@ frameborder="0"
 style="display: block; margin: auto;"
 allow="autoplay; encrypted-media" allowfullscreen></iframe>
 
-We kunnen een stap verder gaan en voor iedere individuele regressor een kwadratensom definiëren. Er zijn echter verschillende mogelijkheden.
+We kunnen een stap verder gaan en voor iedere individuele predictor een kwadratensom definiëren. Er zijn echter verschillende mogelijkheden.
 
-Beschouw de volgende twee regressiemodellen voor regressoren $x_1$ en $x_2$:
+Beschouw de volgende twee regressiemodellen voor predictoren $x_1$ en $x_2$:
 
 $$
   Y_i = \beta_0+\beta_1 x_{i1} + \epsilon_i,
@@ -645,7 +728,7 @@ $$
 
 Merk eerst op dat $\text{SSE}_1-\text{SSE}_2=\text{SSR}_2-\text{SSR}_1$ triviaal is gezien de decomposities van de totale kwadratensommen.
 
-De extra kwadratensom $\text{SSR}_{2\mid 1}$ kan eenvoudig geïnterpreteerd worden als de extra variantie van de uitkomst die verklaard kan worden door regressor $x_2$ toe te voegen aan een model waarin regressor $x_1$ reeds aanwezig is.
+De extra kwadratensom $\text{SSR}_{2\mid 1}$ kan eenvoudig geïnterpreteerd worden als de extra variantie van de uitkomst die verklaard kan worden door predictor $x_2$ toe te voegen aan een model waarin predictor $x_1$ reeds aanwezig is.
 
 Met dit nieuw soort kwadratensom kunnen we voor het model met twee predictoren schrijven
 
@@ -666,7 +749,7 @@ $$
 met $\epsilon_i\text{ iid }N(0,\sigma_1^{2})$, en ($s< q\leq p-1$)
 
 $$
-Y_i = \beta_0 + \beta_1 x_{i1} + \cdots + \beta_{s} x_{is} + \beta_{s+1} x_{is+1} + \cdots \beta_{q}x_{iq}+ \epsilon_i
+Y_i = \beta_0 + \beta_1 x_{i1} + \cdots + \beta_{s} x_{is} + \beta_{s+1} \textcolor{red}{x_{i,s+1}} + \cdots \textcolor{red}{+} \beta_{q}x_{iq}+ \epsilon_i
 $$
 
 met $\epsilon_i\text{ iid } N(0,\sigma_2^{2})$.
@@ -689,14 +772,14 @@ $$
 
 ### Type I Kwadratensommen
 
-Stel dat $p-1$ regressoren beschouwd worden, en beschouw een sequentie van modellen ($s=2,\ldots, p-1$)
+Stel dat $p-1$ predictoren beschouwd worden, en beschouw een sequentie van modellen ($\textcolor{red}{s=1},\ldots, p-1$)
 
 $$
 Y_i = \beta_0 + \sum_{j=1}^{s} \beta_j x_{ij} + \epsilon_i
 $$
 
 met $\epsilon_i\text{ iid } N(0,\sigma^{2})$.
-De overeenkomstige kwadratensommen worden genoteerd als $\text{SSR}_{s}$ en $\text{SSE}_{s}$. De modelsequentie geeft ook aanleiding tot extra kwadratensommen $\text{SSR}_{s\mid 1,\ldots, s-1}$. Deze laatste kwadratensom wordt een type I kwadratensom genoemd. Merk op dat deze afhangt van de volgorde (nummering) van regressoren.
+De overeenkomstige kwadratensommen worden genoteerd als $\text{SSR}_{s}$ en $\text{SSE}_{s}$. De modelsequentie geeft ook aanleiding tot extra kwadratensommen $\text{SSR}_{s\mid 1,\ldots, s-1}$ $\textcolor{red}{(s=2,\ldots,p-1)}$. Deze laatste kwadratensom wordt een type I kwadratensom genoemd. Merk op dat deze afhangt van de volgorde (nummering) van predictoren.
 
 Er kan aangetoond worden dat voor Model met $s=p-1$ geldt
 
@@ -704,37 +787,37 @@ $$
  \text{SSTot} = \text{SSR}_1 + \text{SSR}_{2\mid 1} + \text{SSR}_{3\mid 1,2} + \cdots + \text{SSR}_{p-1\mid 1,\ldots, p-2} + \text{SSE},
 $$
 
-met $\text{SSE}$ de residuele kwadratensom van het model met alle $p-1$ regressoren en
+met $\text{SSE}$ de residuele kwadratensom van het model met alle $p-1$ predictoren en
 
 $$
   \text{SSR}_1 + \text{SSR}_{2\mid 1} + \text{SSR}_{3\mid 1,2} + \cdots + \text{SSR}_{p-1\mid 1,\ldots, p-2} = \text{SSR}
 $$
 
-met $\text{SSR}$ de kwadratensom van de regressie van het model met alle $p-1$ regressoren.
+met $\text{SSR}$ de kwadratensom van de regressie van het model met alle $p-1$ predictoren.
 
-De interpretatie van iedere individuele SSR term werd eerder gegeven, maar het is belangrijk om op te merken dat de interpretatie van iedere term afhangt van de volgorde van de regressoren in de sequentie van regressiemodellen.
+De interpretatie van iedere individuele SSR term werd eerder gegeven, maar het is belangrijk om op te merken dat de interpretatie van iedere term afhangt van de volgorde van de predictoren in de sequentie van regressiemodellen.
 
-Dus de type I kwadratensommen laten een decompositie van SSTot toe, maar de SSR-termen hangen af van de volgorde waarin de regressoren in het regressiemodel voorkomen.
+Dus de type I kwadratensommen laten een decompositie van SSTot toe, maar de SSR-termen hangen af van de volgorde waarin de predictoren in het regressiemodel voorkomen.
 
-Iedere type I SSR heeft betrekking op het effect van 1 regressor en heeft dus 1 vrijheidsgraad.
+Iedere type I SSR heeft betrekking op het effect van 1 predictor en heeft dus 1 vrijheidsgraad.
 Voor iedere type I SSR term kan een gemiddelde kwadratensom gedefinieerd worden als $\text{MSR}_{j\mid 1,\ldots, j-1}=\text{SSR}_{j\mid 1,\ldots, j-1}/1$.
-De teststatistiek $F=\text{MSR}_{j\mid 1,\ldots, j-1}/\text{MSE}$ is onder $H_0:\beta_j=0$ met $s=j$ verdeeld als $F_{1;n-p}$.
+De teststatistiek $F=\text{MSR}_{j\mid 1,\ldots, j-1}/\text{MSE}$ is onder $H_0:\beta_j=0$ in het model met $s=j$ predictoren verdeeld als $F_{1;n-p}$.
 
 Deze kwadratensommen worden standaard weergegeven door de anova functie in R.
 
 ### Type III Kwadratensommen
 
-Beschouw opnieuw het regressiemodel met $p-1$ regressoren.
-De type III kwadratensom van regressor $x_j$ wordt gegeven door de extra kwadratensom
+Beschouw opnieuw het regressiemodel met $p-1$ predictoren.
+De type III kwadratensom van predictor $x_j$ wordt gegeven door de extra kwadratensom
 
 $$
   \text{SSR}_{j \mid 1,\ldots, j-1,j+1,\ldots, p-1} = \text{SSE}_1-\text{SSE}_2
 $$
 
-- $\text{SSE}_2$ de residuele kwadratensom van regressiemodel met alle $p-1$ regressoren.
-- $\text{SSE}_1$ de residuele kwadratensom van regressiemodel met alle $p-1$ regressoren, uitgezonderd regressor $x_j$.
+- $\text{SSE}_2$ de residuele kwadratensom van regressiemodel met alle $p-1$ predictoren.
+- $\text{SSE}_1$ de residuele kwadratensom van regressiemodel met alle $p-1$ predictoren, uitgezonderd predictor $x_j$.
 
-De type III kwadratensom $\text{SSR}_{j \mid 1,\ldots, j-1,j+1,\ldots, p-1}$ kwantificeert dus het aandeel van de totale variantie van de uitkomst dat door regressor $x_j$ verklaard wordt en dat niet door de andere $p-2$ regressoren verklaard wordt.
+De type III kwadratensom $\text{SSR}_{j \mid 1,\ldots, j-1,j+1,\ldots, p-1}$ kwantificeert dus het aandeel van de totale variantie van de uitkomst dat door predictor $x_j$ verklaard wordt en dat niet door de andere $p-2$ predictoren verklaard wordt.
 
 De type III kwadratensom heeft ook 1 vrijheidsgraad omdat het om 1 $\beta$-parameter gaat.
 
@@ -746,7 +829,7 @@ $$
 F=\text{MSR}_{j \mid 1,\ldots, j-1,j+1,\ldots, p-1}/\text{MSE}
 $$
 
-is onder $H_0:\beta_j=0$ verdeeld as $F_{1;n-p}$.
+is onder $H_0:\beta_j=0$ verdeeld als $F_{1;n-p}$.
 
 Deze kwadratensommen kunnen worden verkregen d.m.v. de Anova functie van het car package. In de Anova functie wordt hiervoor het argument 'type=3' gebruikt.
 
@@ -906,9 +989,9 @@ We evalueren dit voor het additieve model en het model met de lcavol:lweight int
 par(mfrow=c(2,2))
 plot(lmVWS,which=5)
 plot(lmVWS_IntVW,which=5)
-plot(cooks.distance(lmVWS),type="h",ylim=c(0,1),main="Additive model")
+plot(cooks.distance(lmVWS),type="h",ylim=c(0,1),main="Additief model")
 abline(h=qf(0.5,length(lmVWS$coef),nrow(prostate)-length(lmVWS$coef)),lty=2)
-plot(cooks.distance(lmVWS_IntVW),type="h",ylim=c(0,1), main="Model with lcavol:lweight interaction")
+plot(cooks.distance(lmVWS_IntVW),type="h",ylim=c(0,1), main="Model met lcavol:lweight interactie")
 abline(h=qf(0.5,length(lmVWS_IntVW$coef),nrow(prostate)-length(lmVWS_IntVW$coef)),lty=2)
 ```
 
@@ -942,7 +1025,7 @@ boxplot(exp(prostate$lweight),ylab="Prostaatgewicht (g)")
 
 Wanneer we het gewicht terugtransformeren naar de originele schaal zien we dat het prostaatgewicht voor deze patiënt `r round(exp(prostate[32,"lweight"]),2)` g bedraagt. De prostaat van een man heeft gewoonlijk een gewicht van 20-30 gram en het kan vergroten tot 50-100 gram.
 Een prostaatgewicht van meer dan 400 gram komt dus niet voor.
-De auteurs die de dataset uit de originele publicatie hebben opgenomen in een handboek, hebben gerapporteerd dat ze een tikfout hebben gemaakt en ze hebben het extreme prostaat gewicht later gecorrigeerd naar 49.25 gram, het gewicht dat in de originele publicatie werd gerapporteerd.
+De auteurs die de dataset uit de originele publicatie hebben opgenomen in een handboek, hebben gerapporteerd dat ze een tikfout hebben gemaakt en ze hebben het extreme prostaatgewicht later gecorrigeerd naar 49.25 gram, het gewicht dat in de originele publicatie werd gerapporteerd.
 
 Ga zelf na welke invloed het corrigeren van het prostaatgewicht heeft op het geschatte regressiemodel.
 
@@ -961,17 +1044,31 @@ allow="autoplay; encrypted-media" allowfullscreen></iframe>
 
 ### NHANES voorbeeld
 
-- Stel dat de onderzoekers de associatie tussen de leeftijd en de bloeddruk wensen te bestuderen bij Amerikaanse kinderen. Mogelijks is die associatie anders is bij jongens en meisjes.
+- Stel dat de onderzoekers de associatie tussen de leeftijd en de bloeddruk wensen te bestuderen bij Amerikaanse kinderen. Mogelijks is die associatie anders bij jongens dan bij meisjes.
 
 - De onderzoekers wensen de volgende onderzoeksvragen te beantwoorden:
 
     - Is er een associatie tussen leeftijd en de bloeddruk  bij meisjes?
     - Is er een associatie tussen leeftijd en de bloeddruk bij jongens?
-    - Is de associatie tussen leeftijd en de bloeddruk verschillend bij jongens dan bij meisjes?
+    - Is de associatie tussen leeftijd en de bloeddruk verschillend bij jongens en meisjes?
 
 ### Model
 
-We fitten een model op basis van de gemiddelde systolische bloeddruk (`BPSysAve`) in functie van de leeftijd, geslacht en een interactie tussen leeftijd en geslacht voor volwassen blanke subjecten uit de NHANES studie.
+::: {.content-visible when-format="pdf"}
+```{=latex}
+\begingroup\color{red}
+```
+We fitten een model op basis van de gemiddelde systolische bloeddruk (`BPSysAve`) in functie van de leeftijd (in maanden), het geslacht en een interactie tussen leeftijd en geslacht voor kinderen tussen 6 en 18 jaar uit de NHANES studie.
+```{=latex}
+\endgroup
+```
+:::
+
+::: {.content-hidden when-format="pdf"}
+::: {style="color: red;"}
+We fitten een model op basis van de gemiddelde systolische bloeddruk (`BPSysAve`) in functie van de leeftijd (in maanden), het geslacht en een interactie tussen leeftijd en geslacht voor kinderen tussen 6 en 18 jaar uit de NHANES studie.
+:::
+:::
 
 ```{r}
 library(NHANES)
@@ -992,7 +1089,7 @@ plot(mBp1)
 
     - lineariteit lijkt ok
     - Aanname van gelijkheid van variantie lijkt voldaan
-    - Lichte afwijkeingen van normaliteit: indicatie voor lichtjes scheve verdeling met staart naar rechts.
+    - Lichte afwijkingen van normaliteit: indicatie voor lichtjes scheve verdeling met staart naar rechts.
     - Grote dataset (n = `r nrow(bpData)`) we kunnen steunen op de CLT
 
 <!---break-->
@@ -1009,7 +1106,7 @@ allow="autoplay; encrypted-media" allowfullscreen></iframe>
 summary(mBp1)
 ```
 
-De onderzoeksvragen vertalen zich in de volgende nullhypotheses:
+De onderzoeksvragen vertalen zich in de volgende nulhypotheses:
 
 1. Associatie tussen bloeddruk en leeftijd bij de meisjes?
 
@@ -1023,28 +1120,28 @@ $$
 H_0: \beta_\text{AgeMonths} + \beta_\text{AgeMonths:Gendermale} = 0 \text{ vs } H_1: \beta_\text{AgeMonths} + \beta_\text{AgeMonths:Gendermale} \neq 0
 $$
 
-3. Is de Associatie tussen bloeddruk en leeftijd verschillend bij jongens en meisjes?
+3. Is de associatie tussen bloeddruk en leeftijd verschillend bij jongens en meisjes?
 
 $$H_0: \beta_\text{AgeMonths:Gendermale} = 0 \text{ vs } H_1: \beta_\text{AgeMonths:Gendermale} \neq 0
 $$
 
 
-- We kunnen onderzoeksvraag 1 en 3 onmiddelijk toetsen o.b.v. de model output.
+- We kunnen onderzoeksvraag 1 en 3 onmiddellijk toetsen o.b.v. de model output.
 - Onderzoeksvraag 2 is echter een lineaire combinatie van twee parameters.
 - Bovendien is er ook het probleem dat we meerdere toetsen nodig hebben om de associaties te bestuderen.
 
-We kunnen opnieuw gebruik maken van een Anova approach.
+We kunnen opnieuw gebruik maken van een ANOVA-aanpak.
 
-1.  We toetsen eerste de omnibus hypothese dat er geen associatie is tussen leeftijd en de bloeddruk.
+1.  We toetsen eerst de omnibus hypothese dat er geen associatie is tussen leeftijd en de bloeddruk.
 
 $$
-H_0: \beta_\text{AgeMonths} = \beta_\text{AgeMonths} + \beta_\text{Age:Gendermale} = \beta_\text{Age:Gendermale} = 0
+H_0: \beta_\text{AgeMonths} = \beta_\text{AgeMonths} + \textcolor{red}{\beta_\text{AgeMonths:Gendermale}} = \textcolor{red}{\beta_\text{AgeMonths:Gendermale}} = 0
 $$
 
   - Dat vereenvoudigt zich tot het toetsen dat
 
 $$
-H_0: \beta_\text{AgeMonths} = \beta_\text{Age:Gendermale} = 0
+H_0: \beta_\text{AgeMonths} = \textcolor{red}{\beta_\text{AgeMonths:Gendermale}} = 0
 $$
 
   - Wat we kunnen evalueren door twee modellen te vergelijken. Een model met enkel het gender effect en het volledige model met Gender, Age en de Gender x Age interactie.
@@ -1077,14 +1174,45 @@ bpPosthocBI <- bpPosthoc |> confint()
 bpPosthocBI
 ```
 
-Merk op dat de glht functie ons toelaat om de contrasten te definiëren door de nulhypotheses expliciet te formuleren in een karaktervector waarbij gebruik wordt gemaakt van de naam van de pararameters in het model.
+Merk op dat de glht functie ons toelaat om de contrasten te definiëren door de nulhypotheses expliciet te formuleren in een karaktervector waarbij gebruik wordt gemaakt van de naam van de parameters in het model.
 
 #### Conclusie
 
 We kunnen besluiten dat er een extreem significante associatie is tussen leeftijd en de bloeddruk (p << 0.001).
-De bloeddruk bij twee meisjes die in leeftijd verschillen is gemiddeld `r round(bpPosthocBI$confint[1,1],2)` mm Hg hoger per maand leeftijdsverschil bij het oudere meisje (p << 0.001, 95% BI [`r paste(round(bpPosthocBI$confint[1,-1],2),collapse=", ")`].
-De bloeddruk bij jongens die in leeftijd verschillen is gemiddeld `r round(bpPosthocBI$confint[2,1],2)` mm Hg hoger per maand leeftijdsverschil bij de oudere jongen. (p << 0.001, 95% BI [`r paste(round(bpPosthocBI$confint[2,-1],2),collapse=", ")`].
-Het gemiddelde bloeddrukverschil tussen personen in leeftijd verschillen is gemiddeld `r round(bpPosthocBI$confint[3,1],2)` mm Hg/maand hoger bij jongens dan meisjes (p << 0.001, 95% BI [`r paste(round(bpPosthocBI$confint[3,-1],2),collapse=", ")`]).  
+
+::: {.content-visible when-format="pdf"}
+```{=latex}
+\begingroup\color{red}
+```
+De bloeddruk bij twee meisjes die in leeftijd verschillen is gemiddeld `r round(bpPosthocBI$confint[1,1],2)` mm Hg hoger per maand leeftijdsverschil bij het oudere meisje (p < 0.001, 95% BI [`r paste(round(bpPosthocBI$confint[1,-1],2),collapse=", ")`]).
+```{=latex}
+\endgroup
+```
+:::
+
+::: {.content-hidden when-format="pdf"}
+::: {style="color: red;"}
+De bloeddruk bij twee meisjes die in leeftijd verschillen is gemiddeld `r round(bpPosthocBI$confint[1,1],2)` mm Hg hoger per maand leeftijdsverschil bij het oudere meisje (p < 0.001, 95% BI [`r paste(round(bpPosthocBI$confint[1,-1],2),collapse=", ")`]).
+:::
+:::
+
+De bloeddruk bij twee jongens die in leeftijd verschillen is gemiddeld `r round(bpPosthocBI$confint[2,1],2)` mm Hg hoger per maand leeftijdsverschil bij de oudere jongen (p << 0.001, 95% BI [`r paste(round(bpPosthocBI$confint[2,-1],2),collapse=", ")`]).
+
+::: {.content-visible when-format="pdf"}
+```{=latex}
+\begingroup\color{red}
+```
+Het gemiddelde bloeddrukverschil tussen kinderen die in leeftijd verschillen is gemiddeld `r round(bpPosthocBI$confint[3,1],2)` mm Hg/maand groter bij jongens dan bij meisjes (p << 0.001, 95% BI [`r paste(round(bpPosthocBI$confint[3,-1],2),collapse=", ")`]).
+```{=latex}
+\endgroup
+```
+:::
+
+::: {.content-hidden when-format="pdf"}
+::: {style="color: red;"}
+Het gemiddelde bloeddrukverschil tussen kinderen die in leeftijd verschillen is gemiddeld `r round(bpPosthocBI$confint[3,1],2)` mm Hg/maand groter bij jongens dan bij meisjes (p << 0.001, 95% BI [`r paste(round(bpPosthocBI$confint[3,-1],2),collapse=", ")`]).
+:::
+:::
 
 
 

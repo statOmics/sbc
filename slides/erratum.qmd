@@ -98,6 +98,23 @@ Legende: **[Formule]** = rekenfout of foute notatie gecorrigeerd · **[Inhoud]**
 
 ## 10. Algemeen lineair model
 
+- **[Formule]** Bij de voorspelling van de verwachte uitkomst stond links de populatieparameter $E$, terwijl rechts de schattingen staan.
+  - Was: $$E[Y\vert X_1=x_1, \ldots X_{p-1}=x_{p-1}]=\hat{\beta}_0+\hat{\beta}_1x_1+\ldots+\hat{\beta}_{p-1}x_{p-1}$$
+  - Nu: $$\hat E[Y\vert X_1=x_1, \ldots, X_{p-1}=x_{p-1}]=\hat{\beta}_0+\hat{\beta}_1x_1+\ldots+\hat{\beta}_{p-1}x_{p-1}$$
+- **[Formule]** Indexbereik van de predictoren gecorrigeerd: er zijn $p-1$ predictoren (en $p$ parameters).
+  - Was: $$X_j \text{ met } j=1,\ldots,p \qquad \{X_k,k=1,\ldots,p,k\ne j\}$$
+  - Nu: $$X_j \text{ met } j=1,\ldots,p-1 \qquad \{X_k,k=1,\ldots,p-1,k\ne j\}$$
+- **[Inhoud]** Voorwaarde voor onvertekendheid van de kleinste kwadraten schatters aangevuld: naast representatieve gegevens moet ook het model correct zijn (lineariteit).
+  - Was: "Als de gegevens representatief zijn voor de populatie kan men … aantonen dat de kleinste kwadraten schatters … onvertekend zijn"
+  - Nu: "Als de gegevens representatief zijn voor de populatie en het model correct is (lineariteit) kan men … aantonen dat de kleinste kwadraten schatters … onvertekend zijn"
+- **[Inhoud]** Interactie tussen twee continue variabelen: de tekst stelde het verwijderen van een niet-significante interactieterm voor als dé conventie. Er wordt nu ook het alternatief vermeld (zoals verderop in de sectie over factoriële proeven): de interactie in het model laten en de associatie met een predictor rapporteren bij representatieve waarden van de andere predictor (bv. $\beta_v + \beta_{vw}\bar x_w$), of bij twee factoren uitgemiddeld over de niveaus van de andere factor.
+- **[Formule]** Extra kwadratensommen: ontbrekend $+$-teken en dubbelzinnige index in het uitgebreide model.
+  - Was: $$\ldots + \beta_{s+1} x_{is+1} + \cdots \beta_{q}x_{iq}+ \epsilon_i$$
+  - Nu: $$\ldots + \beta_{s+1} x_{i,s+1} + \cdots + \beta_{q}x_{iq}+ \epsilon_i$$
+- **[Formule]** Type I kwadratensommen: de modelsequentie startte bij $s=2$, terwijl de decompositie van SSTot begint met $\text{SSR}_1$ (het model met enkel $x_1$). De sequentie start nu bij $s=1$; de extra kwadratensommen $\text{SSR}_{s\mid 1,\ldots,s-1}$ zijn gedefinieerd voor $s=2,\ldots,p-1$.
+  - Was: sequentie van modellen $(s=2,\ldots,p-1)$
+  - Nu: sequentie van modellen $(s=1,\ldots,p-1)$; extra kwadratensommen $\text{SSR}_{s\mid 1,\ldots,s-1}$ $(s=2,\ldots,p-1)$
+
 - **[Formule]** Conditioneringsnotatie vermeldde verkeerde/onbestaande predictoren.
   - Was: $$E(Y|X_f,X_s,X_p,X_r)=\beta_0+\beta_vX_v+\beta_wX_w+\beta_sX_s$$
   - Nu: $$E(Y|X_v,X_w,X_s)=\beta_0+\beta_vX_v+\beta_wX_w+\beta_sX_s$$
@@ -116,6 +133,16 @@ Legende: **[Formule]** = rekenfout of foute notatie gecorrigeerd · **[Inhoud]**
 - **[Inhoud] [Belangrijk]** Het NHANES-voorbeeld in de sectie over contrasten is herwerkt. Het oude voorbeeld gebruikte volwassenen (leeftijd ≥ 18) met predictor `Age`, en bevatte een volledige subsectie over het **remediëren van heteroscedasticiteit via gewogen kleinste kwadraten** (variantie modelleren, gewichten berekenen, `lm(..., w = 1/mSd$fitted^2)`). Het nieuwe voorbeeld gebruikt kinderen (leeftijd 6-18) met predictor `AgeMonths`, en **de volledige sectie over gewogen kleinste kwadraten voor heteroscedasticiteit is verwijderd** — de nieuwe versie stelt dat de modelaannames voldaan lijken.
 
 - De techniek (gewogen kleinste kwadraten) om heteroscedasticiteit te remediëren is dus ook geen leerstof meer.
+- **[Inhoud]** Interpretatie van het additieve model: "bijdrage" vervangen door "associatie", omdat het om observationele data gaat en de helling geen causaal effect uitdrukt.
+  - Was: "… omdat de bijdrage van het kanker volume in lpsa niet afhangt van de hoogte van het prostaat gewicht en de status van de zaadblaasjes." en "De svi status en de hoogte van het log-prostaatgewicht heeft geen invloed op de bijdrage van het log-tumorvolume in de gemiddelde log-prostaat antigeen concentratie en vice versa."
+  - Nu: "… omdat de associatie tussen het tumorvolume (lcavol) en lpsa niet afhangt van het prostaatgewicht (lweight) en de status van de zaadblaasjes (svi)." en "De associatie tussen het log-tumorvolume en de gemiddelde log-prostaat antigeen concentratie hangt niet af van de svi status en het log-prostaatgewicht, en vice versa."
+  - Idem bij de interactie met svi. Was: "Het effect van lcavol op lpsa en het effect van lweight op lpsa zal nu afhangen van de waarde voor svi." Nu: "De associatie tussen lcavol en lpsa en tussen lweight en lpsa zal nu afhangen van de waarde voor svi."
+  - Idem bij de interactie tussen twee continue variabelen. Was: "Het effect van het tumorvolume op de prostaat antigeen concentratie hangt in dit geval af van het prostaatgewicht." Nu: "De associatie tussen het tumorvolume en de prostaat antigeen concentratie hangt in dit geval af van het prostaatgewicht."
+- **[Inhoud]** NHANES-voorbeeld: de tekst beschreef het model nog voor "volwassen blanke subjecten", terwijl de code kinderen tussen 6 en 18 jaar selecteert. De tekst vermeldt nu "kinderen tussen 6 en 18 jaar" en dat leeftijd in maanden (`AgeMonths`) is uitgedrukt.
+- **[Formule]** NHANES-voorbeeld: in de omnibus-nulhypothese stond nog de parameternaam van het oude model.
+  - Was: $$H_0: \beta_\text{AgeMonths} = \beta_\text{AgeMonths} + \beta_\text{Age:Gendermale} = \beta_\text{Age:Gendermale} = 0$$
+  - Nu: $$H_0: \beta_\text{AgeMonths} = \beta_\text{AgeMonths} + \beta_\text{AgeMonths:Gendermale} = \beta_\text{AgeMonths:Gendermale} = 0$$
+- **[Inhoud]** NHANES-voorbeeld, conclusie: de p-waarde voor de associatie bij meisjes wordt nu gerapporteerd als p < 0.001 (i.p.v. p << 0.001), en het interactie-effect wordt correct geformuleerd als een verschil in helling: het bloeddrukverschil tussen kinderen die in leeftijd verschillen is gemiddeld groter bij jongens dan bij meisjes.
 
 ## 11. Modelselectie
 

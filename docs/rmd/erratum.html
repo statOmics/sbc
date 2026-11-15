@@ -2519,6 +2519,32 @@ window.Quarto = {
 <section id="algemeen-lineair-model" class="level2">
 <h2 class="anchored" data-anchor-id="algemeen-lineair-model">10. Algemeen lineair model</h2>
 <ul>
+<li><p><strong>[Formule]</strong> Bij de voorspelling van de verwachte uitkomst stond links de populatieparameter <span class="math inline">\(E\)</span>, terwijl rechts de schattingen staan.</p>
+<ul>
+<li>Was: <span class="math display">\[E[Y\vert X_1=x_1, \ldots X_{p-1}=x_{p-1}]=\hat{\beta}_0+\hat{\beta}_1x_1+\ldots+\hat{\beta}_{p-1}x_{p-1}\]</span></li>
+<li>Nu: <span class="math display">\[\hat E[Y\vert X_1=x_1, \ldots, X_{p-1}=x_{p-1}]=\hat{\beta}_0+\hat{\beta}_1x_1+\ldots+\hat{\beta}_{p-1}x_{p-1}\]</span></li>
+</ul></li>
+<li><p><strong>[Formule]</strong> Indexbereik van de predictoren gecorrigeerd: er zijn <span class="math inline">\(p-1\)</span> predictoren (en <span class="math inline">\(p\)</span> parameters).</p>
+<ul>
+<li>Was: <span class="math display">\[X_j \text{ met } j=1,\ldots,p \qquad \{X_k,k=1,\ldots,p,k\ne j\}\]</span></li>
+<li>Nu: <span class="math display">\[X_j \text{ met } j=1,\ldots,p-1 \qquad \{X_k,k=1,\ldots,p-1,k\ne j\}\]</span></li>
+</ul></li>
+<li><p><strong>[Inhoud]</strong> Voorwaarde voor onvertekendheid van de kleinste kwadraten schatters aangevuld: naast representatieve gegevens moet ook het model correct zijn (lineariteit).</p>
+<ul>
+<li>Was: “Als de gegevens representatief zijn voor de populatie kan men … aantonen dat de kleinste kwadraten schatters … onvertekend zijn”</li>
+<li>Nu: “Als de gegevens representatief zijn voor de populatie en het model correct is (lineariteit) kan men … aantonen dat de kleinste kwadraten schatters … onvertekend zijn”</li>
+</ul></li>
+<li><p><strong>[Inhoud]</strong> Interactie tussen twee continue variabelen: de tekst stelde het verwijderen van een niet-significante interactieterm voor als dé conventie. Er wordt nu ook het alternatief vermeld (zoals verderop in de sectie over factoriële proeven): de interactie in het model laten en de associatie met een predictor rapporteren bij representatieve waarden van de andere predictor (bv. <span class="math inline">\(\beta_v + \beta_{vw}\bar x_w\)</span>), of bij twee factoren uitgemiddeld over de niveaus van de andere factor.</p></li>
+<li><p><strong>[Formule]</strong> Extra kwadratensommen: ontbrekend <span class="math inline">\(+\)</span>-teken en dubbelzinnige index in het uitgebreide model.</p>
+<ul>
+<li>Was: <span class="math display">\[\ldots + \beta_{s+1} x_{is+1} + \cdots \beta_{q}x_{iq}+ \epsilon_i\]</span></li>
+<li>Nu: <span class="math display">\[\ldots + \beta_{s+1} x_{i,s+1} + \cdots + \beta_{q}x_{iq}+ \epsilon_i\]</span></li>
+</ul></li>
+<li><p><strong>[Formule]</strong> Type I kwadratensommen: de modelsequentie startte bij <span class="math inline">\(s=2\)</span>, terwijl de decompositie van SSTot begint met <span class="math inline">\(\text{SSR}_1\)</span> (het model met enkel <span class="math inline">\(x_1\)</span>). De sequentie start nu bij <span class="math inline">\(s=1\)</span>; de extra kwadratensommen <span class="math inline">\(\text{SSR}_{s\mid 1,\ldots,s-1}\)</span> zijn gedefinieerd voor <span class="math inline">\(s=2,\ldots,p-1\)</span>.</p>
+<ul>
+<li>Was: sequentie van modellen <span class="math inline">\((s=2,\ldots,p-1)\)</span></li>
+<li>Nu: sequentie van modellen <span class="math inline">\((s=1,\ldots,p-1)\)</span>; extra kwadratensommen <span class="math inline">\(\text{SSR}_{s\mid 1,\ldots,s-1}\)</span> <span class="math inline">\((s=2,\ldots,p-1)\)</span></li>
+</ul></li>
 <li><p><strong>[Formule]</strong> Conditioneringsnotatie vermeldde verkeerde/onbestaande predictoren.</p>
 <ul>
 <li>Was: <span class="math display">\[E(Y|X_f,X_s,X_p,X_r)=\beta_0+\beta_vX_v+\beta_wX_w+\beta_sX_s\]</span></li>
@@ -2546,6 +2572,20 @@ window.Quarto = {
 </ul></li>
 <li><p><strong>[Inhoud] [Belangrijk]</strong> Het NHANES-voorbeeld in de sectie over contrasten is herwerkt. Het oude voorbeeld gebruikte volwassenen (leeftijd ≥ 18) met predictor <code>Age</code>, en bevatte een volledige subsectie over het <strong>remediëren van heteroscedasticiteit via gewogen kleinste kwadraten</strong> (variantie modelleren, gewichten berekenen, <code>lm(..., w = 1/mSd$fitted^2)</code>). Het nieuwe voorbeeld gebruikt kinderen (leeftijd 6-18) met predictor <code>AgeMonths</code>, en <strong>de volledige sectie over gewogen kleinste kwadraten voor heteroscedasticiteit is verwijderd</strong> — de nieuwe versie stelt dat de modelaannames voldaan lijken.</p></li>
 <li><p>De techniek (gewogen kleinste kwadraten) om heteroscedasticiteit te remediëren is dus ook geen leerstof meer.</p></li>
+<li><p><strong>[Inhoud]</strong> Interpretatie van het additieve model: “bijdrage” vervangen door “associatie”, omdat het om observationele data gaat en de helling geen causaal effect uitdrukt.</p>
+<ul>
+<li>Was: “… omdat de bijdrage van het kanker volume in lpsa niet afhangt van de hoogte van het prostaat gewicht en de status van de zaadblaasjes.” en “De svi status en de hoogte van het log-prostaatgewicht heeft geen invloed op de bijdrage van het log-tumorvolume in de gemiddelde log-prostaat antigeen concentratie en vice versa.”</li>
+<li>Nu: “… omdat de associatie tussen het tumorvolume (lcavol) en lpsa niet afhangt van het prostaatgewicht (lweight) en de status van de zaadblaasjes (svi).” en “De associatie tussen het log-tumorvolume en de gemiddelde log-prostaat antigeen concentratie hangt niet af van de svi status en het log-prostaatgewicht, en vice versa.”</li>
+<li>Idem bij de interactie met svi. Was: “Het effect van lcavol op lpsa en het effect van lweight op lpsa zal nu afhangen van de waarde voor svi.” Nu: “De associatie tussen lcavol en lpsa en tussen lweight en lpsa zal nu afhangen van de waarde voor svi.”</li>
+<li>Idem bij de interactie tussen twee continue variabelen. Was: “Het effect van het tumorvolume op de prostaat antigeen concentratie hangt in dit geval af van het prostaatgewicht.” Nu: “De associatie tussen het tumorvolume en de prostaat antigeen concentratie hangt in dit geval af van het prostaatgewicht.”</li>
+</ul></li>
+<li><p><strong>[Inhoud]</strong> NHANES-voorbeeld: de tekst beschreef het model nog voor “volwassen blanke subjecten”, terwijl de code kinderen tussen 6 en 18 jaar selecteert. De tekst vermeldt nu “kinderen tussen 6 en 18 jaar” en dat leeftijd in maanden (<code>AgeMonths</code>) is uitgedrukt.</p></li>
+<li><p><strong>[Formule]</strong> NHANES-voorbeeld: in de omnibus-nulhypothese stond nog de parameternaam van het oude model.</p>
+<ul>
+<li>Was: <span class="math display">\[H_0: \beta_\text{AgeMonths} = \beta_\text{AgeMonths} + \beta_\text{Age:Gendermale} = \beta_\text{Age:Gendermale} = 0\]</span></li>
+<li>Nu: <span class="math display">\[H_0: \beta_\text{AgeMonths} = \beta_\text{AgeMonths} + \beta_\text{AgeMonths:Gendermale} = \beta_\text{AgeMonths:Gendermale} = 0\]</span></li>
+</ul></li>
+<li><p><strong>[Inhoud]</strong> NHANES-voorbeeld, conclusie: de p-waarde voor de associatie bij meisjes wordt nu gerapporteerd als p &lt; 0.001 (i.p.v. p &lt;&lt; 0.001), en het interactie-effect wordt correct geformuleerd als een verschil in helling: het bloeddrukverschil tussen kinderen die in leeftijd verschillen is gemiddeld groter bij jongens dan bij meisjes.</p></li>
 </ul>
 </section>
 <section id="modelselectie" class="level2">
@@ -3116,34 +3156,61 @@ window.Quarto = {
 <span id="cb1-98"><a href="#cb1-98" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-99"><a href="#cb1-99" aria-hidden="true" tabindex="-1"></a><span class="fu">## 10. Algemeen lineair model</span></span>
 <span id="cb1-100"><a href="#cb1-100" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-101"><a href="#cb1-101" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**[Formule]** Conditioneringsnotatie vermeldde verkeerde/onbestaande predictoren.</span>
-<span id="cb1-102"><a href="#cb1-102" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>Was: $$E(Y|X_f,X_s,X_p,X_r)=\beta_0+\beta_vX_v+\beta_wX_w+\beta_sX_s$$</span>
-<span id="cb1-103"><a href="#cb1-103" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>Nu: $$E(Y|X_v,X_w,X_s)=\beta_0+\beta_vX_v+\beta_wX_w+\beta_sX_s$$</span>
-<span id="cb1-104"><a href="#cb1-104" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**[Formule]** Beide interactietermen hadden per vergissing dezelfde coëfficiëntindex.</span>
-<span id="cb1-105"><a href="#cb1-105" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>Was: $$\beta_{vw}x_{iv}x_{is} + \beta_{vw}x_{iw}x_{is}$$</span>
-<span id="cb1-106"><a href="#cb1-106" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>Nu: $$\beta_{vs}x_{iv}x_{is} + \beta_{ws}x_{iw}x_{is}$$</span>
-<span id="cb1-107"><a href="#cb1-107" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**[Formule]** Ontbrekende conditionering &quot;$Y|$&quot; in de tweede term van een verschilformule.</span>
-<span id="cb1-108"><a href="#cb1-108" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>Was: $$E(Y|X_v=x_v+1,\ldots) - E(X_v=x_v,\ldots)$$</span>
-<span id="cb1-109"><a href="#cb1-109" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>Nu: $$E(Y|X_v=x_v+1,\ldots) - E(Y|X_v=x_v,\ldots)$$</span>
-<span id="cb1-110"><a href="#cb1-110" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**[Formule]** Vrijheidsgraden van de F-verdeling naar algemenere/correcte notatie.</span>
-<span id="cb1-111"><a href="#cb1-111" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>Was: $$F_{1;n-(j+1)}$$</span>
-<span id="cb1-112"><a href="#cb1-112" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>Nu: $$F_{1;n-p}\quad (p = \text{totaal aantal parameters})$$</span>
-<span id="cb1-113"><a href="#cb1-113" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**[Formule]** Contrast &quot;D−A&quot; gebruikte de verkeerde referentiegroep (copy-paste fout, inconsistent met de andere contrasten in de lijst).</span>
-<span id="cb1-114"><a href="#cb1-114" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>Was: $$H_0: \beta_D+\beta_{II:D}=0$$</span>
-<span id="cb1-115"><a href="#cb1-115" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>Nu: $$H_0: \beta_D+\beta_{III:D}=0$$</span>
-<span id="cb1-116"><a href="#cb1-116" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**[Inhoud] [Belangrijk]** Het NHANES-voorbeeld in de sectie over contrasten is herwerkt. Het oude voorbeeld gebruikte volwassenen (leeftijd ≥ 18) met predictor `Age`, en bevatte een volledige subsectie over het **remediëren van heteroscedasticiteit via gewogen kleinste kwadraten** (variantie modelleren, gewichten berekenen, `lm(..., w = 1/mSd$fitted^2)`). Het nieuwe voorbeeld gebruikt kinderen (leeftijd 6-18) met predictor `AgeMonths`, en **de volledige sectie over gewogen kleinste kwadraten voor heteroscedasticiteit is verwijderd** — de nieuwe versie stelt dat de modelaannames voldaan lijken.</span>
+<span id="cb1-101"><a href="#cb1-101" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**[Formule]** Bij de voorspelling van de verwachte uitkomst stond links de populatieparameter $E$, terwijl rechts de schattingen staan.</span>
+<span id="cb1-102"><a href="#cb1-102" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>Was: $$E<span class="co">[</span><span class="ot">Y\vert X_1=x_1, \ldots X_{p-1}=x_{p-1}</span><span class="co">]</span>=\hat{\beta}_0+\hat{\beta}_1x_1+\ldots+\hat{\beta}_{p-1}x_{p-1}$$</span>
+<span id="cb1-103"><a href="#cb1-103" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>Nu: $$\hat E<span class="co">[</span><span class="ot">Y\vert X_1=x_1, \ldots, X_{p-1}=x_{p-1}</span><span class="co">]</span>=\hat{\beta}_0+\hat{\beta}_1x_1+\ldots+\hat{\beta}_{p-1}x_{p-1}$$</span>
+<span id="cb1-104"><a href="#cb1-104" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**[Formule]** Indexbereik van de predictoren gecorrigeerd: er zijn $p-1$ predictoren (en $p$ parameters).</span>
+<span id="cb1-105"><a href="#cb1-105" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>Was: $$X_j \text{ met } j=1,\ldots,p \qquad <span class="sc">\{</span>X_k,k=1,\ldots,p,k\ne j<span class="sc">\}</span>$$</span>
+<span id="cb1-106"><a href="#cb1-106" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>Nu: $$X_j \text{ met } j=1,\ldots,p-1 \qquad <span class="sc">\{</span>X_k,k=1,\ldots,p-1,k\ne j<span class="sc">\}</span>$$</span>
+<span id="cb1-107"><a href="#cb1-107" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**[Inhoud]** Voorwaarde voor onvertekendheid van de kleinste kwadraten schatters aangevuld: naast representatieve gegevens moet ook het model correct zijn (lineariteit).</span>
+<span id="cb1-108"><a href="#cb1-108" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>Was: &quot;Als de gegevens representatief zijn voor de populatie kan men … aantonen dat de kleinste kwadraten schatters … onvertekend zijn&quot;</span>
+<span id="cb1-109"><a href="#cb1-109" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>Nu: &quot;Als de gegevens representatief zijn voor de populatie en het model correct is (lineariteit) kan men … aantonen dat de kleinste kwadraten schatters … onvertekend zijn&quot;</span>
+<span id="cb1-110"><a href="#cb1-110" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**[Inhoud]** Interactie tussen twee continue variabelen: de tekst stelde het verwijderen van een niet-significante interactieterm voor als dé conventie. Er wordt nu ook het alternatief vermeld (zoals verderop in de sectie over factoriële proeven): de interactie in het model laten en de associatie met een predictor rapporteren bij representatieve waarden van de andere predictor (bv. $\beta_v + \beta_{vw}\bar x_w$), of bij twee factoren uitgemiddeld over de niveaus van de andere factor.</span>
+<span id="cb1-111"><a href="#cb1-111" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**[Formule]** Extra kwadratensommen: ontbrekend $+$-teken en dubbelzinnige index in het uitgebreide model.</span>
+<span id="cb1-112"><a href="#cb1-112" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>Was: $$\ldots + \beta_{s+1} x_{is+1} + \cdots \beta_{q}x_{iq}+ \epsilon_i$$</span>
+<span id="cb1-113"><a href="#cb1-113" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>Nu: $$\ldots + \beta_{s+1} x_{i,s+1} + \cdots + \beta_{q}x_{iq}+ \epsilon_i$$</span>
+<span id="cb1-114"><a href="#cb1-114" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**[Formule]** Type I kwadratensommen: de modelsequentie startte bij $s=2$, terwijl de decompositie van SSTot begint met $\text{SSR}_1$ (het model met enkel $x_1$). De sequentie start nu bij $s=1$; de extra kwadratensommen $\text{SSR}_{s\mid 1,\ldots,s-1}$ zijn gedefinieerd voor $s=2,\ldots,p-1$.</span>
+<span id="cb1-115"><a href="#cb1-115" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>Was: sequentie van modellen $(s=2,\ldots,p-1)$</span>
+<span id="cb1-116"><a href="#cb1-116" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>Nu: sequentie van modellen $(s=1,\ldots,p-1)$; extra kwadratensommen $\text{SSR}_{s\mid 1,\ldots,s-1}$ $(s=2,\ldots,p-1)$</span>
 <span id="cb1-117"><a href="#cb1-117" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-118"><a href="#cb1-118" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>De techniek (gewogen kleinste kwadraten) om heteroscedasticiteit te remediëren is dus ook geen leerstof meer.</span>
-<span id="cb1-119"><a href="#cb1-119" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-120"><a href="#cb1-120" aria-hidden="true" tabindex="-1"></a><span class="fu">## 11. Modelselectie</span></span>
-<span id="cb1-121"><a href="#cb1-121" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-122"><a href="#cb1-122" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**[Formule]** Ontbrekende conditioneringsstreep en eerste predictor-index in de likelihood-functie.</span>
-<span id="cb1-123"><a href="#cb1-123" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>Was: $$L(\ldots) = \prod_i f(y_i \ldots x_{i,p-1}, \ldots)$$</span>
-<span id="cb1-124"><a href="#cb1-124" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>Nu: $$L(\ldots) = \prod_i f(y_i \vert x_{i1}\ldots x_{i,p-1}, \ldots)$$</span>
-<span id="cb1-125"><a href="#cb1-125" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-126"><a href="#cb1-126" aria-hidden="true" tabindex="-1"></a>---</span>
-<span id="cb1-127"><a href="#cb1-127" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-128"><a href="#cb1-128" aria-hidden="true" tabindex="-1"></a>Dit overzicht bevat enkel inhoudelijke correcties, correcties aan formules, en wijzigingen aan voorbeelden of uitleg die de betekenis beïnvloeden. Zuiver stilistische wijzigingen (typfouten, herformuleringen, code-stijl zoals de overgang van de <span class="in">`%&gt;%`</span>- naar de <span class="in">`|&gt;`</span>-pipe-operator) zijn bewust niet opgenomen.</span></code></pre></div><button title="Kopieer naar klembord" class="code-copy-button" data-in-quarto-modal><i class="bi"></i></button></div>
+<span id="cb1-118"><a href="#cb1-118" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**[Formule]** Conditioneringsnotatie vermeldde verkeerde/onbestaande predictoren.</span>
+<span id="cb1-119"><a href="#cb1-119" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>Was: $$E(Y|X_f,X_s,X_p,X_r)=\beta_0+\beta_vX_v+\beta_wX_w+\beta_sX_s$$</span>
+<span id="cb1-120"><a href="#cb1-120" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>Nu: $$E(Y|X_v,X_w,X_s)=\beta_0+\beta_vX_v+\beta_wX_w+\beta_sX_s$$</span>
+<span id="cb1-121"><a href="#cb1-121" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**[Formule]** Beide interactietermen hadden per vergissing dezelfde coëfficiëntindex.</span>
+<span id="cb1-122"><a href="#cb1-122" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>Was: $$\beta_{vw}x_{iv}x_{is} + \beta_{vw}x_{iw}x_{is}$$</span>
+<span id="cb1-123"><a href="#cb1-123" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>Nu: $$\beta_{vs}x_{iv}x_{is} + \beta_{ws}x_{iw}x_{is}$$</span>
+<span id="cb1-124"><a href="#cb1-124" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**[Formule]** Ontbrekende conditionering &quot;$Y|$&quot; in de tweede term van een verschilformule.</span>
+<span id="cb1-125"><a href="#cb1-125" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>Was: $$E(Y|X_v=x_v+1,\ldots) - E(X_v=x_v,\ldots)$$</span>
+<span id="cb1-126"><a href="#cb1-126" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>Nu: $$E(Y|X_v=x_v+1,\ldots) - E(Y|X_v=x_v,\ldots)$$</span>
+<span id="cb1-127"><a href="#cb1-127" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**[Formule]** Vrijheidsgraden van de F-verdeling naar algemenere/correcte notatie.</span>
+<span id="cb1-128"><a href="#cb1-128" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>Was: $$F_{1;n-(j+1)}$$</span>
+<span id="cb1-129"><a href="#cb1-129" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>Nu: $$F_{1;n-p}\quad (p = \text{totaal aantal parameters})$$</span>
+<span id="cb1-130"><a href="#cb1-130" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**[Formule]** Contrast &quot;D−A&quot; gebruikte de verkeerde referentiegroep (copy-paste fout, inconsistent met de andere contrasten in de lijst).</span>
+<span id="cb1-131"><a href="#cb1-131" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>Was: $$H_0: \beta_D+\beta_{II:D}=0$$</span>
+<span id="cb1-132"><a href="#cb1-132" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>Nu: $$H_0: \beta_D+\beta_{III:D}=0$$</span>
+<span id="cb1-133"><a href="#cb1-133" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**[Inhoud] [Belangrijk]** Het NHANES-voorbeeld in de sectie over contrasten is herwerkt. Het oude voorbeeld gebruikte volwassenen (leeftijd ≥ 18) met predictor `Age`, en bevatte een volledige subsectie over het **remediëren van heteroscedasticiteit via gewogen kleinste kwadraten** (variantie modelleren, gewichten berekenen, `lm(..., w = 1/mSd$fitted^2)`). Het nieuwe voorbeeld gebruikt kinderen (leeftijd 6-18) met predictor `AgeMonths`, en **de volledige sectie over gewogen kleinste kwadraten voor heteroscedasticiteit is verwijderd** — de nieuwe versie stelt dat de modelaannames voldaan lijken.</span>
+<span id="cb1-134"><a href="#cb1-134" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-135"><a href="#cb1-135" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>De techniek (gewogen kleinste kwadraten) om heteroscedasticiteit te remediëren is dus ook geen leerstof meer.</span>
+<span id="cb1-136"><a href="#cb1-136" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**[Inhoud]** Interpretatie van het additieve model: &quot;bijdrage&quot; vervangen door &quot;associatie&quot;, omdat het om observationele data gaat en de helling geen causaal effect uitdrukt.</span>
+<span id="cb1-137"><a href="#cb1-137" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>Was: &quot;… omdat de bijdrage van het kanker volume in lpsa niet afhangt van de hoogte van het prostaat gewicht en de status van de zaadblaasjes.&quot; en &quot;De svi status en de hoogte van het log-prostaatgewicht heeft geen invloed op de bijdrage van het log-tumorvolume in de gemiddelde log-prostaat antigeen concentratie en vice versa.&quot;</span>
+<span id="cb1-138"><a href="#cb1-138" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>Nu: &quot;… omdat de associatie tussen het tumorvolume (lcavol) en lpsa niet afhangt van het prostaatgewicht (lweight) en de status van de zaadblaasjes (svi).&quot; en &quot;De associatie tussen het log-tumorvolume en de gemiddelde log-prostaat antigeen concentratie hangt niet af van de svi status en het log-prostaatgewicht, en vice versa.&quot;</span>
+<span id="cb1-139"><a href="#cb1-139" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>Idem bij de interactie met svi. Was: &quot;Het effect van lcavol op lpsa en het effect van lweight op lpsa zal nu afhangen van de waarde voor svi.&quot; Nu: &quot;De associatie tussen lcavol en lpsa en tussen lweight en lpsa zal nu afhangen van de waarde voor svi.&quot;</span>
+<span id="cb1-140"><a href="#cb1-140" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>Idem bij de interactie tussen twee continue variabelen. Was: &quot;Het effect van het tumorvolume op de prostaat antigeen concentratie hangt in dit geval af van het prostaatgewicht.&quot; Nu: &quot;De associatie tussen het tumorvolume en de prostaat antigeen concentratie hangt in dit geval af van het prostaatgewicht.&quot;</span>
+<span id="cb1-141"><a href="#cb1-141" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**[Inhoud]** NHANES-voorbeeld: de tekst beschreef het model nog voor &quot;volwassen blanke subjecten&quot;, terwijl de code kinderen tussen 6 en 18 jaar selecteert. De tekst vermeldt nu &quot;kinderen tussen 6 en 18 jaar&quot; en dat leeftijd in maanden (<span class="in">`AgeMonths`</span>) is uitgedrukt.</span>
+<span id="cb1-142"><a href="#cb1-142" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**[Formule]** NHANES-voorbeeld: in de omnibus-nulhypothese stond nog de parameternaam van het oude model.</span>
+<span id="cb1-143"><a href="#cb1-143" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>Was: $$H_0: \beta_\text{AgeMonths} = \beta_\text{AgeMonths} + \beta_\text{Age:Gendermale} = \beta_\text{Age:Gendermale} = 0$$</span>
+<span id="cb1-144"><a href="#cb1-144" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>Nu: $$H_0: \beta_\text{AgeMonths} = \beta_\text{AgeMonths} + \beta_\text{AgeMonths:Gendermale} = \beta_\text{AgeMonths:Gendermale} = 0$$</span>
+<span id="cb1-145"><a href="#cb1-145" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**[Inhoud]** NHANES-voorbeeld, conclusie: de p-waarde voor de associatie bij meisjes wordt nu gerapporteerd als p &lt; 0.001 (i.p.v. p &lt;&lt; 0.001), en het interactie-effect wordt correct geformuleerd als een verschil in helling: het bloeddrukverschil tussen kinderen die in leeftijd verschillen is gemiddeld groter bij jongens dan bij meisjes.</span>
+<span id="cb1-146"><a href="#cb1-146" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-147"><a href="#cb1-147" aria-hidden="true" tabindex="-1"></a><span class="fu">## 11. Modelselectie</span></span>
+<span id="cb1-148"><a href="#cb1-148" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-149"><a href="#cb1-149" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**[Formule]** Ontbrekende conditioneringsstreep en eerste predictor-index in de likelihood-functie.</span>
+<span id="cb1-150"><a href="#cb1-150" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>Was: $$L(\ldots) = \prod_i f(y_i \ldots x_{i,p-1}, \ldots)$$</span>
+<span id="cb1-151"><a href="#cb1-151" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>Nu: $$L(\ldots) = \prod_i f(y_i \vert x_{i1}\ldots x_{i,p-1}, \ldots)$$</span>
+<span id="cb1-152"><a href="#cb1-152" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-153"><a href="#cb1-153" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb1-154"><a href="#cb1-154" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-155"><a href="#cb1-155" aria-hidden="true" tabindex="-1"></a>Dit overzicht bevat enkel inhoudelijke correcties, correcties aan formules, en wijzigingen aan voorbeelden of uitleg die de betekenis beïnvloeden. Zuiver stilistische wijzigingen (typfouten, herformuleringen, code-stijl zoals de overgang van de <span class="in">`%&gt;%`</span>- naar de <span class="in">`|&gt;`</span>-pipe-operator) zijn bewust niet opgenomen.</span></code></pre></div><button title="Kopieer naar klembord" class="code-copy-button" data-in-quarto-modal><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
 

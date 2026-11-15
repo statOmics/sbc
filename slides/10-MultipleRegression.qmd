@@ -22,28 +22,36 @@ library(tidyverse)
 # Inleiding
 
 - Tot nu toe: één uitkomst $Y$ en één predictor $X$.
-- Vaak handig om meerdere predictors te gebruiken om de respons te modelleren. bijv
+- Vaak willen we de respons modelleren met **meerdere predictoren**, bijvoorbeeld om:
 
-1. Associatie tussen X en Y verstoord door confounder: blootstelling aan asbest (X) op de longfunctie (Y ), is leeftijd (C).
-2. Welke van een groep variabelen beïnvloedt een gegeven uitkomst. Habitat en menselijke activiteit op biodiversiteit in het regenwoud. (grootte, ouderdom, hoogteligging van het woud $\rightarrow$ bestudeer het simultane effect van die verschillende variabelen
-3. Voorspellen van uitkomst voor individuen: zoveel mogelijk predictieve informatie simultaan gebruiken. Verwante predicties (maar dan voor het risico op sterfte) worden dagdagelijks gebruikt in eenheden intensieve zorgen om de ernst van de gezondheidstoestand van een patiënt uit te drukken.
+1. **Te corrigeren voor confounders**
+    - Effect van blootstelling aan asbest ($X$) op de longfunctie ($Y$)
+    - Leeftijd ($C$) is een confounder: ze beïnvloedt zowel $X$ als $Y$
 
-$\rightarrow$ Uitbreiden van enkelvoudige lineaire regressie naar meerdere predictoren.
+2. **Het simultane effect van meerdere variabelen te bestuderen**
+    - Welke variabelen beïnvloeden de biodiversiteit in het regenwoud?
+    - Habitat (grootte, ouderdom, hoogteligging van het woud) en menselijke activiteit
+
+3. **Uitkomsten te voorspellen voor individuen**
+    - Zoveel mogelijk predictieve informatie simultaan gebruiken
+    - Bv. risicoscores op intensieve zorgen om de ernst van de toestand van een patiënt in te schatten
+
+$\rightarrow$ Uitbreiden van enkelvoudige naar **meervoudige lineaire regressie**.
 
 ***
 
 ## Prostaatkanker voorbeeld
-- Prostaat specific antigen (PSA) en een aantal klinische metingen bij 97 mannen waarvan de prostaat werd verwijderd.
+- Prostaatspecifiek antigeen (PSA) en een aantal klinische metingen bij 97 mannen waarvan de prostaat werd verwijderd.
 - Associatie van PSA i.f.v.
 
-    - tumor volume (lcavol)
-    - het gewicht van de prostaat (lweight)
+    - log-tumorvolume (lcavol)
+    - log-prostaatgewicht (lweight)
     - leeftijd (age)
-    - de goedaardige prostaathypertrofie hoeveelheid (lbph)
+    - log-hoeveelheid goedaardige prostaathypertrofie (lbph)
     - een indicator voor de aantasting van de zaadblaasjes (svi)
-    - capsulaire penetratie (lcp)
+    - log-capsulaire penetratie (lcp)
     - Gleason score (gleason)
-    - precentage gleason score 4/5 (pgg45)
+    - percentage Gleason score 4/5 (pgg45)
 
 ***
 
@@ -64,7 +72,7 @@ prostate |>
 
 ***
 
-# Additief meervoudig lineaire regressie model
+# Additief meervoudig lineair regressiemodel
 
 
 Afzonderlijke lineaire regressiemodellen, zoals
@@ -73,9 +81,9 @@ $$E(Y|X_v)=\beta_0 + \beta_v X_v$$
 
 - Associatie tussen lpsa en 1 variabele vb (lcavol).
 - Meer accurate predicties door meerdere predictoren simultaan in rekening te brengen
-- Schatting voor parameter $\beta_v$ mogelijks geen zuiver effect van tumor volume.
-- $\beta_v$ gemiddeld verschil in log-psa voor patiënten die 1 eenheid in het log tumor volume (lcavol) verschillen.
-- Zelfs als lcavol niet is geassocieerd met het lpsa,  dan nog kunnen patiënten met een groter tumor volume een hoger lpsa hebben omdat ze bijvoorbeeld een aantasting van de zaadblaasjes hebben (svi status 1).
+- Schatting voor parameter $\beta_v$ mogelijks geen zuiver effect van tumorvolume.
+- $\beta_v$ gemiddeld verschil in log-psa voor patiënten die 1 eenheid in het log-tumorvolume (lcavol) verschillen.
+- Zelfs als lcavol niet is geassocieerd met het lpsa,  dan nog kunnen patiënten met een groter tumorvolume een hoger lpsa hebben omdat ze bijvoorbeeld een aantasting van de zaadblaasjes hebben (svi status 1).
 $\rightarrow$ Confounding.
 - Vergelijken van patiënten met zelfde svi status
 - Kan eenvoudig via meervoudige lineaire regressiemodellen
@@ -85,18 +93,18 @@ $\rightarrow$ Confounding.
 
 ## Statistisch model
 
-- $p-1$ predictors $X_1,...,X_{p-1}$ en uitkomst $Y$ voor $n$ subjecten
-- bijvoorbeeld p-1=3: log kanker volume ($X_v$), log gewicht van de prostaat ($X_w$) en status van de zaadblaasjes ($X_s$)
+- $p-1$ predictoren $X_1,...,X_{p-1}$ en uitkomst $Y$ voor $n$ subjecten
+- bijvoorbeeld p-1=3: log-tumorvolume ($X_v$), log-prostaatgewicht ($X_w$) en status van de zaadblaasjes ($X_s$)
 
 \begin{equation}  
 Y_i =\beta_0 + \beta_1 X_{i1} + ... +\beta_{p-1} X_{ip-1} + \epsilon_i
 \end{equation}
 \begin{equation}  
-Y_i =\beta_0 + \beta_v X_{iv} +\beta_{w} X_{iw} \beta_{s}X_{is}+ \epsilon_i
+Y_i =\beta_0 + \beta_v X_{iv} +\beta_{w} X_{iw} + \beta_{s}X_{is}+ \epsilon_i
 \end{equation}
 
 - $\beta_0,\beta_1,...,\beta_{p-1}$ ongekende parameters
-- $\epsilon_i$ residuen die niet verklaard kunnen worden door de predictors
+- $\epsilon_i$ residuen die niet verklaard kunnen worden door de predictoren
 - Schatting met *kleinste kwadraten techniek*
 
 ***
@@ -105,9 +113,9 @@ Model staat toe om:
 
 1. de verwachte uitkomst te voorspellen voor subjecten gegeven hun waarden $x_1,...,x_{p-1}$ voor de predictoren.
 
-$$ E[Y\vert X_1=x_1, \ldots X_{p-1}=x_{p-1}]=\hat{\beta}_0+\hat{\beta}_1x_1+...+\hat{\beta}_{p-1}x_{p-1}$$
+$$ \hat E[Y\vert X_1=x_1, \ldots, X_{p-1}=x_{p-1}]=\hat{\beta}_0+\hat{\beta}_1x_1+...+\hat{\beta}_{p-1}x_{p-1}$$
 
-2. Verschilt gemiddelde uitkomst tussen 2 groepen subjecten die $\delta$ eenheden verschillen in een verklarende variabele $X_j$ maar dezelfde waarden hebben voor alle andere variabelen $\{X_k,k=1,...,p,k\ne j\}$.
+2. Verschilt gemiddelde uitkomst tussen 2 groepen subjecten die $\delta$ eenheden verschillen in een verklarende variabele $X_j$ maar dezelfde waarden hebben voor alle andere variabelen $\{X_k,k=1,\ldots,p-1,k\ne j\}$.
 
 $$
 \begin{array}{l}
@@ -121,15 +129,15 @@ $$
 
 Interpretatie $\beta_v$:
 
-- verschil in gemiddelde uitkomst tussen subjecten die in één eenheid van log tumor volume ($X_v$) verschillen, maar dezelfde waarde hebben voor de overige verklarende variabelen ($X_w$ en $X_s$) in het model.
+- verschil in gemiddelde uitkomst tussen subjecten die in één eenheid van log-tumorvolume ($X_v$) verschillen, maar dezelfde waarde hebben voor de overige verklarende variabelen ($X_w$ en $X_s$) in het model.
 
 of
 
-- Effect van predictor log tumor volume waarbij gecorrigeerd wordt voor de overige predictoren,  hier dus associatie van tumor volume na correctie voor prostaatgewicht en svi-status.
+- Associatie tussen het log-tumorvolume en lpsa na correctie voor de overige predictoren, hier dus prostaatgewicht en svi-status.
 
 ***
 
-### Prostate voorbeeld
+### Prostaatkanker voorbeeld
 
 ```{r}
 lmV <- lm(lpsa ~ lcavol, prostate)
@@ -143,7 +151,7 @@ lmVWS <- lm(lpsa~lcavol + lweight + svi, prostate)
 summary(lmVWS)
 ```
 
-Na terug transformatie
+Na terugtransformatie
 ```{r}
 lmVWS$coef |> exp()
 ```
@@ -156,7 +164,6 @@ grid.lines = 10
 x <- prostate$lcavol
 y <- prostate$lweight
 z <- prostate$lpsa
-fit <- lm(z~x+y+svi,data=prostate)
 x.pred <- seq(min(x), max(x), length.out = grid.lines)
 y.pred <- seq(min(y), max(y), length.out = grid.lines)
 
@@ -181,10 +188,10 @@ surf3D(x.pred3D,y.pred3D,z2.pred3D,col="red",facets=NA,add=TRUE)
 
 ***
 
-# Besluitvorming in algemeen lineair regressiemodellen
+# Besluitvorming in algemene lineaire regressiemodellen
 
 
-Als gegevens representatief zijn dan zijn kleinste kwadraten schatters voor het intercept en de hellingen onvertekend.
+Als gegevens representatief zijn en het model correct is (lineariteit), dan zijn kleinste kwadraten schatters voor het intercept en de hellingen onvertekend.
 $$E[\hat \beta_j]=\beta_j,\quad j=0,\ldots,p-1.$$
 
 - Om resultaten uit de steekproef te kunnen veralgemenen naar de populatie is inzicht nodig in de verdeling van de parameterschatters.
@@ -226,7 +233,7 @@ Wanneer niet is voldaan aan de veronderstelling van normaliteit maar wel aan lin
 
 Voor het prostaatkanker voorbeeld kunnen we de effecten in de steekproef opnieuw veralgemenen naar de populatie toe door betrouwbaarheidsintervallen te bouwen voor de hellingen:
 
-$$[\hat\beta_j - t_{n-p,\alpha/2} \text{SE}_{\hat\beta_j},\hat\beta_j + t_{n-p,\alpha/2} \text{SE}_{\hat\beta_j}]$$.
+$$[\hat\beta_j - t_{n-p,\alpha/2} \text{SE}_{\hat\beta_j},\hat\beta_j + t_{n-p,\alpha/2} \text{SE}_{\hat\beta_j}]$$
 
 ```{r}
 confint(lmVWS)
@@ -259,23 +266,23 @@ plot(lmVWS)
 ***
 
 
-## Het niet-additieve meervoudig lineair regressiemodel
+# Het niet-additieve meervoudig lineair regressiemodel
 
 
-### Interactie tussen een continue variabele en een factor variabele
+## Interactie tussen een continue variabele en een factor variabele
 
-- Het vorige model wordt het additief model genoemd omdat de bijdrage van het kanker volume in lpsa niet afhangt van de hoogte van het prostaat gewicht en de status van de zaadblaasjes.
-- De helling voor lcavol hangt m.a.w. niet af van de hoogte van het log prostaat gewicht en de status van de zaadblaasjes.
+- Het vorige model wordt het additief model genoemd omdat de associatie tussen het tumorvolume (lcavol) en lpsa niet afhangt van het prostaatgewicht (lweight) en de status van de zaadblaasjes (svi).
+- De helling voor lcavol hangt m.a.w. niet af van het log-prostaatgewicht en de status van de zaadblaasjes.
 
 $$
 \begin{array}{l}
-E[Y\vert X_v=x_v + \delta_v, X_w = x_w, X_S = x_s] - E[Y\vert X_v=x_v, X_w=x_w, X_s=x_s] = \\
+E[Y\vert X_v=x_v + \delta_v, X_w = x_w, X_s = x_s] - E[Y\vert X_v=x_v, X_w=x_w, X_s=x_s] = \\
 \quad\quad \left[\beta_0 + \beta_v (x_{v}+\delta_v) + \beta_w x_{w} +\beta_s x_{s}\right] - \left[\beta_0 + \beta_v x_{v} + \beta_w x_{w} +\beta_s x_s\right] \\
 \quad\quad = \beta_v \delta_v
 \end{array}
 $$
 
-De svi status en de hoogte van het log-prostaatgewicht ($x_w$) heeft geen invloed op de bijdrage van het log-tumorvolume ($x_v$) in de gemiddelde log-prostaat antigeen concentratie en vice versa.
+De associatie tussen het log-tumorvolume ($x_v$) en de gemiddelde log-prostaat antigeen concentratie hangt niet af van de svi status en het log-prostaatgewicht ($x_w$), en vice versa.
 
 
 ***
@@ -284,7 +291,7 @@ De svi status en de hoogte van het log-prostaatgewicht ($x_w$) heeft geen invloe
 - Het zou nu echter kunnen zijn dat de associatie tussen lpsa en lcavol wel afhangt van de status van de zaadblaasjes.
 - De gemiddelde toename in lpsa tussen patiënten die één eenheid van log-tumorvolume verschillen zou bijvoorbeeld lager kunnen zijn voor patiënten met  aangetaste zaadblaasjes dan voor patienten met niet-aangetaste zaadblaasjes.
 
-- Het effect van het tumorvolume op de prostaat antigeen concentratie hangt in dit geval af van de status van de zaadblaasjes.
+- De associatie tussen het tumorvolume en de prostaat antigeen concentratie hangt in dit geval af van de status van de zaadblaasjes.
 
 Om deze **interactie** of **effectmodificatie** tussen variabelen $X_v$ en $X_s$, en $X_w$ en $X_s$ statistisch te modelleren, kan men de producten van beide variabelen in kwestie aan het model toevoegen
 
@@ -292,9 +299,9 @@ $$
 Y_i = \beta_0 + \beta_v x_{iv} + \beta_w x_{iw} +\beta_s x_{is} + \beta_{vs} x_{iv}x_{is} + \beta_{ws} x_{iw}x_{is}  +\epsilon_i
 $$
 
-Deze termen kwantificeren de *interactie-effecten* van respectievelijk de predictoren $x_v$ en $x_s$, en, $x_v$ en $x_s$ op de gemiddelde uitkomst.
+Deze termen kwantificeren de *interactie-effecten* van respectievelijk de predictoren $x_v$ en $x_s$; en van $x_w$ en $x_s$ op de gemiddelde uitkomst.
 
-In dit model worden de termen $\beta_vx_{iv}$, $\beta_wx_{iw}$ en $\beta_sx_{is} dikwijls de *hoofdeffecten* van de predictoren $x_v$, $x_w$ en $x_s$ genoemd.
+In dit model worden de termen $\beta_vx_{iv}$, $\beta_wx_{iw}$ en $\beta_sx_{is}$ dikwijls de *hoofdeffecten* van de predictoren $x_v$, $x_w$ en $x_s$ genoemd.
 
 ```{r}
 lmVWS_IntVS_WS <- lm(
@@ -311,7 +318,7 @@ summary(lmVWS_IntVS_WS)
 
 ***
 
-Omdat $X_S$ een dummy variabele is, verkrijgen we verschillende regressievlakken:
+Omdat $X_s$ een dummy variabele is, verkrijgen we verschillende regressievlakken:
 
 1. Model voor $X_s=0$: $$Y=\beta_0+\beta_vX_v+\beta_wX_w + \epsilon$$ waar de hoofdeffecten de hellingen voor lcavol en lweight zijn
 
@@ -331,7 +338,6 @@ grid.lines = 10
 x<-prostate$lcavol
 y<-prostate$lweight
 z<-prostate$lpsa
-fit<-lm(z~x+y+svi,data=prostate)
 x.pred <- seq(min(x), max(x), length.out = grid.lines)
 y.pred <- seq(min(y), max(y), length.out = grid.lines)
 
@@ -341,7 +347,7 @@ ph=5
 scatter3D(x, y, z, pch = 16,col=c("darkblue","red")[as.double(prostate$svi)], cex = .75,
     theta = th, phi = ph, ticktype = "detailed",
     xlab = "lcavol", ylab = "lweight", zlab = "lpsa",  
-   colvar=FALSE,bty = "g",main="Additive model")
+   colvar=FALSE,bty = "g",main="Additief model")
 
 for (i in which(prostate$svi=="healthy"))
 lines3D(x=rep(prostate$lcavol[i],2),y=rep(prostate$lweight[i],2),z=c(prostate$lpsa[i],lmVWS$fit[i]),col=c("darkblue","red")[as.double(prostate$svi)[i]],add=TRUE,lty=2)
@@ -357,7 +363,7 @@ surf3D(x.pred3D,y.pred3D,z2.pred3D,col="orange",facets=NA,add=TRUE)
 scatter3D(x, y, z, pch = 16,col=c("darkblue","red")[as.double(prostate$svi)], cex = .75,
     theta = th, phi = ph, ticktype = "detailed",
     xlab = "lcavol", ylab = "lweight", zlab = "lpsa",  
-   colvar=FALSE,bty = "g",main="Model met lcavol:lweight interactie")
+   colvar=FALSE,bty = "g",main="Model met lcavol:svi en lweight:svi interacties")
 
 for (i in which(prostate$svi=="healthy"))
 lines3D(x=rep(prostate$lcavol[i],2),y=rep(prostate$lweight[i],2),z=c(prostate$lpsa[i],lmVWS_IntVS_WS$fit[i]),col=c("darkblue","red")[as.double(prostate$svi)[i]],add=TRUE,lty=2)
@@ -370,12 +376,12 @@ z2.pred3D <- outer(x.pred, y.pred, function(x,y) {lmVWS_IntVS_WS$coef[1]+lmVWS_I
 surf3D(x.pred3D,y.pred3D,z2.pred3D,col="orange",facets=NA,add=TRUE)
 ```
 
-### Interactie tussen twee continue variabelen
+## Interactie tussen twee continue variabelen
 
 
 - Het zou nu echter kunnen zijn dat de associatie tussen lpsa en lcavol afhangt van het prostaatgewicht.
 - De gemiddelde toename in lpsa tussen patiënten die één eenheid van log-tumorvolume verschillen zou bijvoorbeeld lager kunnen zijn voor patiënten met een hoog prostaatgewicht dan bij patiënten met een laag prostaatgewicht.
-- Het effect van het tumorvolume op de prostaat antigeen concentratie hangt in dit geval af van het prostaatgewicht.
+- De associatie tussen het tumorvolume en de prostaat antigeen concentratie hangt in dit geval af van het prostaatgewicht.
 
 Om deze **interactie** of **effectmodificatie** tussen 2 variabelen $X_v$ en $X_w$ statistisch te modelleren, kan men het product van beide variabelen in kwestie aan het model toevoegen
 
@@ -387,7 +393,7 @@ Deze term kwantificeert het *interactie-effect* van de predictoren $x_v$ en $x_w
 
 ***
 
-Het effect van een verschil in 1 eenheid in $X_v$ op de gemiddelde uitkomst bedraagt nu:
+Het ‘effect’ van een verschil in 1 eenheid in $X_v$ op de gemiddelde uitkomst bedraagt nu:
 
 $$
 \begin{array}{l}
@@ -421,7 +427,6 @@ grid.lines = 10
 x<-prostate$lcavol
 y<-prostate$lweight
 z<-prostate$lpsa
-fit<-lm(z~x+y+svi,data=prostate)
 x.pred <- seq(min(x), max(x), length.out = grid.lines)
 y.pred <- seq(min(y), max(y), length.out = grid.lines)
 
@@ -431,7 +436,7 @@ ph=5
 scatter3D(x, y, z, pch = 16,col=c("darkblue","red")[as.double(prostate$svi)], cex = .75,
     theta = th, phi = ph, ticktype = "detailed",
     xlab = "lcavol", ylab = "lweight", zlab = "lpsa",  
-   colvar=FALSE,bty = "g",main="Additive model")
+   colvar=FALSE,bty = "g",main="Additief model")
 
 for (i in which(prostate$svi=="healthy"))
 lines3D(x=rep(prostate$lcavol[i],2),y=rep(prostate$lweight[i],2),z=c(prostate$lpsa[i],lmVWS$fit[i]),col=c("darkblue","red")[as.double(prostate$svi)[i]],add=TRUE,lty=2)
@@ -460,16 +465,19 @@ surf3D(x.pred3D,y.pred3D,z.pred3D,col="blue",facets=NA,add=TRUE)
 
 - Merk op, dat het interactie effect dat geobserveerd wordt in de steekproef echter statistisch niet significant is (p=`r round(summary(lmVWS_IntVW)$coef[5,4],2)`).
 
-- Gezien de hoofdeffecten die betrokken zijn in een interactie term niet los van elkaar kunnen worden geïnterpreteerd is de conventie om een interactieterm uit het model te verwijderen wanneer die niet significant is.
+- Hoofdeffecten die betrokken zijn in een interactieterm kunnen niet los van elkaar worden geïnterpreteerd.
 
-- Na verwijdering van de niet-significante interactieterm kunnen de hoofdeffecten worden geïnterpreteerd.
+- Conventie: niet-significante interactieterm verwijderen, daarna de hoofdeffecten interpreteren.
+
+- Alternatief: interactie behouden en de associatie rapporteren bij representatieve waarden van de andere predictor (bv. $\beta_v + \beta_{vw}\bar x_w$ bij het gemiddelde log-prostaatgewicht), of bij twee factoren uitgemiddeld over de niveaus van de andere factor (zie factoriële proeven).
 
 
 ***
 
-### Interactie tussen twee factor variabelen
+## Interactie tussen twee factor variabelen
 
-We gaan hier in het werkcollege dieper op in.
+- Zie cursus, sectie *Factoriële proeven*: two-way ANOVA (gif × behandeling), verwijderen of behouden van een niet-significante interactie en uitgemiddelde effecten.
+- We gaan hier in het werkcollege ook dieper op in.
 
 ***
 
@@ -502,7 +510,7 @@ $$
 Voor de vrijheidsgraden en de gemiddelde kwadratensommen geldt:
 
 - SSTot heeft $n-1$ vrijheidsgraden en $\text{SSTot}/(n-1)$ is een schatter voor de variantie van $Y$ (van de marginale distributie van $Y$).
-- SSE heeft $n-p$ vrijheidsgraden en $\text{MSE}=\text{SSE}/(n-p)$ is een schatter voor de residuele variantie van $Y$ gegeven de regressoren (i.e. een schatter voor de residuele variantie $\sigma^2$ van de foutterm $\epsilon$).
+- SSE heeft $n-p$ vrijheidsgraden en $\text{MSE}=\text{SSE}/(n-p)$ is een schatter voor de residuele variantie van $Y$ gegeven de predictoren (i.e. een schatter voor de residuele variantie $\sigma^2$ van de foutterm $\epsilon$).
 - SSR heeft $p-1$ vrijheidsgraden en $\text{MSR}=\text{SSR}/(p-1)$ is de gemiddelde kwadratensom van de regressie.
 
 De determinatiecoëfficiënt blijft zoals voorheen, i.e.
@@ -524,7 +532,7 @@ summary(lmVWS)
 ## Extra Kwadratensommen
 
 
-Beschouw de volgende twee regressiemodellen voor regressoren $x_1$ en $x_2$:
+Beschouw de volgende twee regressiemodellen voor predictoren $x_1$ en $x_2$:
 $$
   Y_i = \beta_0+\beta_1 x_{i1} + \epsilon_i,
 $$
@@ -556,7 +564,7 @@ $$
 
 Merk eerst op dat $\text{SSE}_1-\text{SSE}_2=\text{SSR}_2-\text{SSR}_1$ triviaal is gezien de decomposities van de totale kwadratensommen.
 
-De extra kwadratensom $\text{SSR}_{2\mid 1}$ kan eenvoudig geïnterpreteerd worden als de extra variantie van de uitkomst die verklaard kan worden door regressor $x_2$ toe te voegen aan een model waarin regressor $x_1$ reeds aanwezig is.
+De extra kwadratensom $\text{SSR}_{2\mid 1}$ kan eenvoudig geïnterpreteerd worden als de extra variantie van de uitkomst die verklaard kan worden door predictor $x_2$ toe te voegen aan een model waarin predictor $x_1$ reeds aanwezig is.
 
 Met dit nieuw soort kwadratensom kunnen we voor het model met twee predictoren schrijven
 $$
@@ -574,7 +582,7 @@ Y_i = \beta_0 + \beta_1 x_{i1} + \cdots + \beta_{s} x_{is} + \epsilon_i
 $$
 met $\epsilon_i\text{ iid }N(0,\sigma_1^{2})$, en ($s< q\leq p-1$)
 $$
-Y_i = \beta_0 + \beta_1 x_{i1} + \cdots + \beta_{s} x_{is} + \beta_{s+1} x_{is+1} + \cdots \beta_{q}x_{iq}+ \epsilon_i
+Y_i = \beta_0 + \beta_1 x_{i1} + \cdots + \beta_{s} x_{is} + \beta_{s+1} x_{i,s+1} + \cdots + \beta_{q}x_{iq}+ \epsilon_i
 $$
 met $\epsilon_i\text{ iid } N(0,\sigma_2^{2})$.
 
@@ -588,15 +596,15 @@ $$
 
 ### Type I Kwadratensommen
 
-Stel dat $p-1$ regressoren beschouwd worden, en beschouw een sequentie van modellen ($s=2,\ldots, p-1$)
+Stel dat $p-1$ predictoren beschouwd worden, en beschouw een sequentie van modellen ($s=1,\ldots, p-1$)
 $$
 Y_i = \beta_0 + \sum_{j=1}^{s} \beta_j x_{ij} + \epsilon_i
 $$
 met $\epsilon_i\text{ iid } N(0,\sigma^{2})$.
 
 - De overeenkomstige kwadratensommen worden genoteerd als $\text{SSR}_{s}$ en $\text{SSE}_{s}$.
-- De modelsequentie geeft ook aanleiding tot extra kwadratensommen $\text{SSR}_{s\mid 1,\ldots, s-1}$.
-- Deze laatste kwadratensom wordt een type I kwadratensom genoemd. Merk op dat deze afhangt van de volgorde (nummering) van regressoren.
+- De modelsequentie geeft ook aanleiding tot extra kwadratensommen $\text{SSR}_{s\mid 1,\ldots, s-1}$ ($s=2,\ldots,p-1$).
+- Deze laatste kwadratensom wordt een type I kwadratensom genoemd. Merk op dat deze afhangt van de volgorde (nummering) van predictoren.
 
 ***
 
@@ -604,36 +612,36 @@ Er kan aangetoond worden dat voor Model met $s=p-1$ geldt
 $$
  \text{SSTot} = \text{SSR}_1 + \text{SSR}_{2\mid 1} + \text{SSR}_{3\mid 1,2} + \cdots + \text{SSR}_{p-1\mid 1,\ldots, p-2} + \text{SSE},
 $$
-met $\text{SSE}$ de residuele kwadratensom van het model met alle $p-1$ regressoren en
+met $\text{SSE}$ de residuele kwadratensom van het model met alle $p-1$ predictoren en
 $$
   \text{SSR}_1 + \text{SSR}_{2\mid 1} + \text{SSR}_{3\mid 1,2} + \cdots + \text{SSR}_{p-1\mid 1,\ldots, p-2} = \text{SSR}
 $$
-met $\text{SSR}$ de kwadratensom van de regressie van het model met alle $p-1$ regressoren.
+met $\text{SSR}$ de kwadratensom van de regressie van het model met alle $p-1$ predictoren.
 
-- Interpretatie van iedere term afhangt van de volgorde van de regressoren in de sequentie van regressiemodellen.
+- Interpretatie van iedere term afhangt van de volgorde van de predictoren in de sequentie van regressiemodellen.
 
 
 ***
 
 
-- Iedere type I SSR heeft betrekking op het effect van 1 regressor en heeft dus 1 vrijheidsgraad.
+- Iedere type I SSR heeft betrekking op het effect van 1 predictor en heeft dus 1 vrijheidsgraad.
 - Voor iedere type I SSR term kan een gemiddelde kwadratensom gedefinieerd worden als $\text{MSR}_{j\mid 1,\ldots, j-1}=\text{SSR}_{j\mid 1,\ldots, j-1}/1$.
-- De teststatistiek $F=\text{MSR}_{j\mid 1,\ldots, j-1}/\text{MSE}$ is onder $H_0:\beta_j=0$ met $s=j$ verdeeld als $F_{1;n-p}$.
+- De teststatistiek $F=\text{MSR}_{j\mid 1,\ldots, j-1}/\text{MSE}$ is onder $H_0:\beta_j=0$ in het model met $s=j$ predictoren verdeeld als $F_{1;n-p}$.
 - Deze kwadratensommen worden standaard weergegeven door de anova functie in R.
 
 ***
 
 ### Type III Kwadratensommen
 
-De type III kwadratensom van regressor $x_j$ wordt gegeven door de extra kwadratensom
+De type III kwadratensom van predictor $x_j$ wordt gegeven door de extra kwadratensom
 $$
   \text{SSR}_{j \mid 1,\ldots, j-1,j+1,\ldots, p-1} = \text{SSE}_1-\text{SSE}_2
 $$
 
-- $\text{SSE}_2$ de residuele kwadratensom van regressiemodel met alle $p-1$ regressoren.
-- $\text{SSE}_1$ de residuele kwadratensom van regressiemodel met alle $p-1$ regressoren, uitgezonderd regressor $x_j$.
+- $\text{SSE}_2$ de residuele kwadratensom van regressiemodel met alle $p-1$ predictoren.
+- $\text{SSE}_1$ de residuele kwadratensom van regressiemodel met alle $p-1$ predictoren, uitgezonderd predictor $x_j$.
 
-De type III kwadratensom $\text{SSR}_{j \mid 1,\ldots, j-1,j+1,\ldots, p-1}$ kwantificeert dus het aandeel van de totale variantie van de uitkomst dat door regressor $x_j$ verklaard wordt en dat niet door de andere $p-2$ regressoren verklaard wordt.
+De type III kwadratensom $\text{SSR}_{j \mid 1,\ldots, j-1,j+1,\ldots, p-1}$ kwantificeert dus het aandeel van de totale variantie van de uitkomst dat door predictor $x_j$ verklaard wordt en dat niet door de andere $p-2$ predictoren verklaard wordt.
 
 ***
 
@@ -641,7 +649,7 @@ De type III kwadratensom heeft ook 1 vrijheidsgraad omdat het om 1 $\beta$-param
 
 Voor iedere type III SSR term kan een gemiddelde kwadratensom gedefinieerd worden als $\text{MSR}_{j \mid 1,\ldots, j-1,j+1,\ldots, p-1}=\text{SSR}_{j \mid 1,\ldots, j-1,j+1,\ldots, p-1}/1$.
 
-De teststatistiek $F=\text{MSR}_{j \mid 1,\ldots, j-1,j+1,\ldots, p-1}/\text{MSE}$ is onder $H_0:\beta_j=0$ verdeeld as $F_{1;n-p}$.
+De teststatistiek $F=\text{MSR}_{j \mid 1,\ldots, j-1,j+1,\ldots, p-1}/\text{MSE}$ is onder $H_0:\beta_j=0$ verdeeld als $F_{1;n-p}$.
 
 ***
 
@@ -650,7 +658,7 @@ library(car)
 Anova(lmVWS,type=3)
 ```
 
-p-waarden identiek aan die van tweezijdige t-testen
+p-waarden identiek aan die van tweezijdige t-testen (voor termen met 1 vrijheidsgraad)
 
 Merk echter op dat alle dummy's voor factoren met meerdere niveaus in één keer uit het model worden gehaald. De type III sum of squares heeft dus evenveel vrijheidsgraden als het aantal dummy's en er wordt een omnibustest uitgevoerd voor het effect van de factor.
 
@@ -676,7 +684,7 @@ summary(lmVWS_IntVW)
 - De oorzaak is probleem van multicollineariteit.
 - Als 2 predictoren sterk gecorreleerd zijn, dan delen ze voor een groot stuk dezelfde informatie
 - Moeilijk om de afzonderlijke effecten van beiden op de uitkomst te schatten.
-- Kleinste kwadratenschatters onstabiel wordt
+- Kleinste kwadratenschatters worden onstabiel
 - Standaard errors kunnen worden opgeblazen
 - Zolang men enkel predicties tracht te bekomen op basis van het regressiemodel zonder daarbij te extrapoleren buiten het bereik van de predictoren is multicollineariteit geen probleem.
 - Wel probleem voor inferentie
@@ -704,13 +712,13 @@ cor(cbind(prostate$lcavol,prostate$lweight,prostate$lcavol*prostate$lweight))
 ### Variance inflation factor (VIF)
 
 
-Voor de $j$-de parameter in het regressiemodel gedefinieerd wordt als
+De VIF voor de $j$-de parameter in het regressiemodel wordt gedefinieerd als
 $$\textrm{VIF}_j=\left(1-R_j^2\right)^{-1}$$
 
 - In deze uitdrukking stelt $R_j^2$ de meervoudige determinatiecoëfficiënt voor van een lineaire regressie van de $j$-de predictor op alle andere predictoren in het model.
 - VIF is 1 als $j$-de predictor niet lineair geassocieerd is met de andere predictoren in het model.
 - VIF is groter dan 1 in alle andere gevallen.
-- VIF is factor waarmee geobserveerde variantie groter is dan wanneer alle predictoren onafhankelijk zouden zijn.
+- VIF is de factor waarmee de variantie van de schatting $\hat\beta_j$ groter is dan wanneer alle predictoren onafhankelijk zouden zijn.
 - VIF > 10 $\rightarrow$ ernstige multicollineariteit.
 
 ***
@@ -794,7 +802,7 @@ legend("topleft",col=1:4,lty=1:4,legend=paste("lm",c("",as.character(1:3))),text
 
 ***
 
-- Het is niet wenselijk dat een enkele waarneming het resultaat van een lineaire regressieanalyse grotendeels bepaald
+- Het is niet wenselijk dat een enkele waarneming het resultaat van een lineaire regressieanalyse grotendeels bepaalt
 - Diagnostieken die ons toelaten om extreme observaties op te sporen
 - *Studentized residu's* om outliers op te sporen
 - *leverage (invloed, hefboom)* om observaties met extreem covariaatpatroon op te sporen
@@ -808,7 +816,7 @@ legend("topleft",col=1:4,lty=1:4,legend=paste("lm",c("",as.character(1:3))),text
 - Cook's distance voor $i$-de observatie is een diagnostische maat voor de invloed van die observatie op alle predicties of voor haar invloed  op *alle* geschatte parameters.
 $$D_i=\frac{\sum_{j=1}^n(\hat{Y}_j-\hat{Y}_{j(i)})^2}{p\textrm{MSE}}$$
 - Als Cook's distance $D_i$ groot is, dan heeft de $i$-de observatie een grote invloed op de predicties en geschatte parameters.
-- Extreme Cook's distance als het het 50\% percentiel van de $F_{p,n-p}$-verdeling overschrijdt.
+- Extreme Cook's distance als ze het 50\%-percentiel van de $F_{p,n-p}$-verdeling overschrijdt.
 
 
 ***
@@ -818,9 +826,9 @@ $$D_i=\frac{\sum_{j=1}^n(\hat{Y}_j-\hat{Y}_{j(i)})^2}{p\textrm{MSE}}$$
 par(mfrow=c(2,2))
 plot(lmVWS,which=5)
 plot(lmVWS_IntVW,which=5)
-plot(cooks.distance(lmVWS),type="h",ylim=c(0,1),main="Additive model")
+plot(cooks.distance(lmVWS),type="h",ylim=c(0,1),main="Additief model")
 abline(h=qf(0.5,length(lmVWS$coef),nrow(prostate)-length(lmVWS$coef)),lty=2)
-plot(cooks.distance(lmVWS_IntVW),type="h",ylim=c(0,1), main="Model with lcavol:lweight interaction")
+plot(cooks.distance(lmVWS_IntVW),type="h",ylim=c(0,1), main="Model met lcavol:lweight interactie")
 abline(h=qf(0.5,length(lmVWS_IntVW$coef),nrow(prostate)-length(lmVWS_IntVW$coef)),lty=2)
 ```
 
@@ -849,175 +857,142 @@ dfbetasPlots(lmVWS_IntVW)
 ***
 
 ```{r out.width='100%',fig.align='center', message=FALSE, echo=FALSE}
-boxplot(exp(prostate$lweight),ylab="Prostate Weight (g)")
+boxplot(exp(prostate$lweight),ylab="Prostaatgewicht (g)")
 ```
+
+- Extreem prostaatgewicht blijkt een tikfout: in de originele publicatie werd 49,25 g gerapporteerd.
 
 
 ***
 
-# Constrasten
+# Contrasten
 
 - Bij meer complexe algemene lineaire modellen wenst men dikwijls meerdere hypothesen te toetsen.
 - Bovendien vertalen de onderzoekshypotheses zich hierbij niet steeds in één parameter, maar in een lineaire combinatie van modelparameters.
 - Een lineaire combinatie van modelparameters wordt ook een contrast genoemd.
 
+***
+
 ## NHANES voorbeeld
 
-- Stel dat de onderzoekers de associatie tussen de leeftijd en de bloeddruk wensen te bestuderen. Mogelijks is die associatie anders is bij mannen dan vrouwen.
+- Onderzoekers wensen de associatie tussen leeftijd en bloeddruk te bestuderen bij Amerikaanse kinderen. Mogelijks is die associatie anders bij jongens dan bij meisjes.
 
-- De onderzoekers wensen de volgende onderzoeksvragen te beantwoorden:
+- Onderzoeksvragen:
 
-    - Is er een associatie tussen leeftijd en de bloeddruk  bij vrouwen?
-    - Is er een associatie tussen leeftijd en de bloeddruk bij mannen?
-    - Is de associatie tussen leeftijd en de bloeddruk verschillend bij mannen dan bij vrouwen?
+    - Is er een associatie tussen leeftijd en bloeddruk bij meisjes?
+    - Is er een associatie tussen leeftijd en bloeddruk bij jongens?
+    - Is de associatie tussen leeftijd en bloeddruk verschillend bij jongens en meisjes?
 
-## Model
+***
 
-We fitten een model op basis van de gemiddelde systolische bloeddruk (`BPSysAve`) in functie van de leeftijd, geslacht en een interactie tussen leeftijd en geslacht voor volwassen blanke subjecten uit de NHANES studie.
+### Model
+
+Model voor de gemiddelde systolische bloeddruk (`BPSysAve`) in functie van leeftijd (in maanden), geslacht en de interactie tussen leeftijd en geslacht voor kinderen tussen 6 en 18 jaar uit de NHANES studie.
 
 ```{r}
 library(NHANES)
 bpData <- NHANES |>
-filter(
-  Race1 =="White" &
-    Age >= 18 &
-    !is.na(BPSysAve)
-    )
+  filter(
+    Age >= 6 &
+    Age <= 18 &
+    !is.na(BPSysAve) &
+    !is.na(AgeMonths))
 
-mBp1 <- lm(BPSysAve ~ Age*Gender, bpData)
+mBp1 <- lm(BPSysAve ~ AgeMonths*Gender, bpData)
+```
+
+***
+
+```{r out.width='100%', fig.asp=.8, fig.align='center'}
 par(mfrow = c(2,2))
 plot(mBp1)
 ```
 
-- Aannames van het model zijn niet voldaan!
+***
 
-    - lineariteit lijkt ok
-    - heteroscedasticiteit
-    - Geen normaliteit: scheve verdeling met staart naar rechts.
-    - Grote dataset we kunnen steunen op de CLT
+Aannames:
 
-### Transformatie
+- Lineariteit lijkt ok
+- Aanname van gelijkheid van variantie lijkt voldaan
+- Lichte afwijkingen van normaliteit: lichtjes scheve verdeling met staart naar rechts
+- Grote dataset (n = `r nrow(bpData)`) $\rightarrow$ we kunnen steunen op de CLT
 
-We fitten een model op basis van de log2 getransformeerde gemiddelde systolische bloeddruk (`BPSysAve`) in functie van de leeftijd, geslacht en een interactie tussen leeftijd en geslacht.
-
-```{r}
-mBp2 <- lm(BPSysAve |> log2() ~ Age*Gender, bpData)
-par(mfrow = c(2,2))
-plot(mBp2)
-```
-
-- De residuen tonen nog steeds heteroscedasticiteit.
-
-### Remediëren voor heteroscedasticiteit
-
-- Als de plot van de residuen i.f.v. de geschatte waarden een toetervorm vertoont kan men toch correcte inferentie bekomen voor grote steekproeven als men de variantie van de response kan schatten.
-- De inverse variantie voor elke observatie kan dan als gewicht worden gebruikt in de lm functie.
-
-1. We zullen daarom de standard deviatie modelleren in functie van het gemiddelde.
-2. Dat kan door de absolute waarde van de residuen te modelleren in functie van de gefitte waarden.
-3. We kunnen de variantie van Y schatten voor elke observatie d.m.v de kwadraten van de predicties voor alle data punten a.d.h.v model voor de standard deviatie.
-4. De inferentie blijft asymptotisch geldig.
-
-```{r}
-mSd <- lm(mBp1$res |> abs() ~ mBp2$fitted)
-```
-
-We schatten het model nu opnieuw:
-
-```{r}
-mBp3 <- lm(BPSysAve ~ Age*Gender, bpData, w = 1/mSd$fitted^2)
-```
-
-De residuen vertonen nog steeds heteroscedasticiteit.
-
-```{r}
-data.frame(residuals = mBp3$residuals, fit = mBp3$fitted) |>
-  ggplot(aes(fit,residuals)) +
-  geom_point()
-```
-
-Na het herschalen van de residuen a.d.h.v. de standard deviatie (vermenigvuldigen met vierkantswortel van het gewicht) zijn de geschaalde residuen homoscedastisch.
-
-De parameters worden geschat door de gewogen kleinste kwadraten techniek.
-
-$$ SSE = \sum\limits_{i=1}^n w_i e_i^2$$
-
-met $w_i = 1/\hat \sigma^2_i$.
-
-De gewogen regressie zal dus correct rekening houden met heteroscedasticiteit.
-
-```{r}
-data.frame(scaled_residuals = mBp3$residuals/mSd$fitted, fit = mBp3$fitted) |>
-  ggplot(aes(fit,scaled_residuals)) +
-  geom_point()
-```
+***
 
 ### Besluitvorming
 
 ```{r}
-summary(mBp3)
+summary(mBp1)
 ```
 
-De onderzoeksvragen vertalen zich in de volgende nullhypotheses:
+***
 
-1. Associatie tussen bloeddruk en leeftijd bij de vrouwen? $$H_0: \beta_\text{Age} = 0 \text{ vs } H_1: \beta_\text{Age} \neq 0 $$
+De onderzoeksvragen vertalen zich in de volgende nulhypotheses:
 
-2. Associatie tussen bloeddruk en leeftijd bij de mannen? $$H_0: \beta_\text{Age} + \beta_\text{Age:Gendermale} = 0 \text{ vs } H_1: \beta_\text{Age} + \beta_\text{Age:Gendermale} \neq 0 $$
+1. Associatie tussen bloeddruk en leeftijd bij de meisjes?
+$$H_0: \beta_\text{AgeMonths} = 0 \text{ vs } H_1: \beta_\text{AgeMonths} \neq 0$$
 
-3. Is de Associatie tussen bloeddruk en leeftijd verschillend bij mannen en vrouwen? $$H_0: \beta_\text{Age:Gendermale} = 0 \text{ vs } H_1: \beta_\text{Age:Gendermale} \neq 0 $$
+2. Associatie tussen bloeddruk en leeftijd bij de jongens?
+$$H_0: \beta_\text{AgeMonths} + \beta_\text{AgeMonths:Gendermale} = 0 \text{ vs } H_1: \beta_\text{AgeMonths} + \beta_\text{AgeMonths:Gendermale} \neq 0$$
 
+3. Is de associatie tussen bloeddruk en leeftijd verschillend bij jongens en meisjes?
+$$H_0: \beta_\text{AgeMonths:Gendermale} = 0 \text{ vs } H_1: \beta_\text{AgeMonths:Gendermale} \neq 0$$
 
-- We kunnen onderzoeksvraag 1 en 3 onmiddelijk toetsen o.b.v. de model output.
+***
+
+- Onderzoeksvragen 1 en 3 kunnen we onmiddellijk toetsen o.b.v. de modeloutput.
 - Onderzoeksvraag 2 is echter een lineaire combinatie van twee parameters.
-- Bovendien is er ook het probleem dat we meerdere toetsen nodig hebben om de associatie te bestuderen.
+- Bovendien hebben we meerdere toetsen nodig om de associaties te bestuderen.
 
-We kunnen opnieuw gebruik maken van een Anova approach.
+$\rightarrow$ ANOVA-aanpak:
 
-1.  We toetsen eerste de omnibus hypothese dat er geen associatie is tussen leeftijd en de bloeddruk.
+1. We toetsen eerst de omnibushypothese dat er geen associatie is tussen leeftijd en bloeddruk:
+$$H_0: \beta_\text{AgeMonths} = \beta_\text{AgeMonths} + \beta_\text{AgeMonths:Gendermale} = \beta_\text{AgeMonths:Gendermale} = 0$$
+    - Dat vereenvoudigt zich tot
+$$H_0: \beta_\text{AgeMonths} = \beta_\text{AgeMonths:Gendermale} = 0$$
+    - We evalueren dit door twee modellen te vergelijken: een model met enkel het geslachtseffect en het volledige model met geslacht, leeftijd en de interactie tussen geslacht en leeftijd.
 
-$$ H_0: \beta_\text{Age} = \beta_\text{Age} + \beta_\text{Age:Gendermale} = \beta_\text{Age:Gendermale} = 0
-$$
+2. Als we deze hypothese kunnen verwerpen, voeren we posthoc analyses uit voor elk van de 3 contrasten.
 
-- Dat vereenvoudigt zich tot het toetsen dat
-
-$$ H_0: \beta_\text{Age} = \beta_\text{Age:Gendermale} = 0
-$$
-
-- Wat we kunnen evalueren door twee modellen te vergelijken. Een model met enkel het gender effect en volledige model met Gender, Age en Gender x Age interactie.
-
-2. Als we deze hypothese kunnen verwerpen voeren we posthoc analyses uit voor elk van de 3 contrasten.
-
+***
 
 #### Omnibus test
 
 ```{r}
-mBp0 <- lm(BPSysAve ~ Gender, bpData, w = 1/mSd$fitted^2)
-anova(mBp0, mBp3)
-```  
+mBp0 <- lm(BPSysAve ~ Gender, bpData)
+anova(mBp0, mBp1)
+```
 
+***
 
 #### Posthoc testen
 
-De posthoc testen kunnen we opnieuw uitvoeren a.d.h.v. het multcomp pakket.
+De posthoc testen voeren we opnieuw uit a.d.h.v. het multcomp pakket.
 
 ```{r}
 library(multcomp)
-bpPosthoc <- glht(mBp3, linfct=c(
-  "Age = 0",
-  "Age + Age:Gendermale = 0",
-  "Age:Gendermale = 0")
+bpPosthoc <- glht(mBp1, linfct = c(
+  "AgeMonths = 0",
+  "AgeMonths + AgeMonths:Gendermale = 0",
+  "AgeMonths:Gendermale = 0")
   )
 bpPosthoc |> summary()
+```
 
+***
+
+```{r}
 bpPosthocBI <- bpPosthoc |> confint()
 bpPosthocBI
 ```
 
-Merk op dat de glht functie ons toelaat om de contrasten te definiëren door de nulhypotheses expliciet te formuleren in een karaktervector waarbij gebruik wordt gemaakt van de naam van de pararameters in het model.
+Met de glht functie definiëren we de contrasten door de nulhypotheses expliciet te formuleren in een karaktervector, waarbij we de namen van de parameters in het model gebruiken.
+
+***
 
 #### Conclusie
 
-We kunnen besluiten dat er een extreem significante associatie is tussen leeftijd en de bloeddruk (p << 0.001).
-De bloeddruk bij twee vrouwen die in leeftijd verschillen is gemiddeld `r round(bpPosthocBI$confint[1,1],2)` mm Hg hoger per jaar leeftijdsverschil bij de oudste vrouw en dat verschil is extreem significant (p << 0.001, 95% BI [`r paste(round(bpPosthocBI$confint[1,-1],2),collapse=", ")`].
-De bloeddruk bij mannen die in leeftijd verschillen is gemiddeld `r round(bpPosthocBI$confint[2,1],2)` mm Hg hoger per jaar leeftijdsverschil bij de oudere man. (p << 0.001, 95% BI [`r paste(round(bpPosthocBI$confint[2,-1],2),collapse=", ")`].
-Het gemiddelde bloeddrukverschil tussen personen in leeftijd verschillen is gemiddeld `r round(bpPosthocBI$confint[3,1],2)` mm Hg/jaar hoger bij vrouwen dan mannen (p << 0.001, 95% BI [`r paste(round(bpPosthocBI$confint[3,-1],2),collapse=", ")`]).  
+- Er is een extreem significante associatie tussen leeftijd en bloeddruk (p << 0.001).
+- De bloeddruk bij twee meisjes die in leeftijd verschillen is gemiddeld `r round(bpPosthocBI$confint[1,1],2)` mm Hg hoger per maand leeftijdsverschil bij het oudere meisje (p < 0.001, 95% BI [`r paste(round(bpPosthocBI$confint[1,-1],2),collapse=", ")`]).
+- De bloeddruk bij twee jongens die in leeftijd verschillen is gemiddeld `r round(bpPosthocBI$confint[2,1],2)` mm Hg hoger per maand leeftijdsverschil bij de oudere jongen (p << 0.001, 95% BI [`r paste(round(bpPosthocBI$confint[2,-1],2),collapse=", ")`]).
+- Het gemiddelde bloeddrukverschil tussen kinderen die in leeftijd verschillen is gemiddeld `r round(bpPosthocBI$confint[3,1],2)` mm Hg/maand groter bij jongens dan bij meisjes (p << 0.001, 95% BI [`r paste(round(bpPosthocBI$confint[3,-1],2),collapse=", ")`]).
