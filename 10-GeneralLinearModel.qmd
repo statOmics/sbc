@@ -397,7 +397,7 @@ summary(lmVWS_IntVS_WS)
 ```{=latex}
 \begingroup\color{red}
 ```
-De associatie tussen lcavol en lpsa en tussen lweight en lpsa zal nu afhangen van de waarde voor svi.
+De associatie tussen lcavol en lpsa en tussen lweight en lpsa kan nu afhangen van de waarde voor svi.
 ```{=latex}
 \endgroup
 ```
@@ -405,7 +405,7 @@ De associatie tussen lcavol en lpsa en tussen lweight en lpsa zal nu afhangen va
 
 ::: {.content-hidden when-format="pdf"}
 ::: {style="color: red;"}
-De associatie tussen lcavol en lpsa en tussen lweight en lpsa zal nu afhangen van de waarde voor svi.
+De associatie tussen lcavol en lpsa en tussen lweight en lpsa kan nu afhangen van de waarde voor svi.
 :::
 :::
 
