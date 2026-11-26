@@ -2033,18 +2033,18 @@ H_0:\beta_{III} + \frac{1}{4} \times \beta_{III:B} +  \frac{1}{4} \times\beta_{I
 <p>De geschatte effectgroottes zijn inderdaad exact gelijk als bij het model zonder interactie omdat het experiment gebalanceerd is.</p>
 <p>De standaard errors verschillen wel lichtjes. Dat is het gevolg van de errors die verschillen tussen beiden modellen alsook het aantal vrijheidsgraden van de errors (n-p).</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb75"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb75-1"><a href="#cb75-1" aria-hidden="true" tabindex="-1"></a><span class="fu">data.frame</span>(<span class="at">Additive_coef=</span><span class="fu">summary</span>(comparisons)<span class="sc">$</span>test<span class="sc">$</span>coef,<span class="at">Additive_se=</span><span class="fu">summary</span>(comparisons)<span class="sc">$</span>test<span class="sc">$</span>sigma,<span class="at">Int_coef=</span><span class="fu">summary</span>(comparisonsInt2)<span class="sc">$</span>test<span class="sc">$</span>coef,<span class="at">int_se=</span><span class="fu">summary</span>(comparisonsInt2)<span class="sc">$</span>test<span class="sc">$</span>sigma) <span class="sc">|&gt;</span> <span class="fu">round</span>(<span class="dv">3</span>)</span></code></pre></div><button title="Kopieer naar klembord" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb75"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb75-1"><a href="#cb75-1" aria-hidden="true" tabindex="-1"></a><span class="fu">data.frame</span>(<span class="at">Additive_coef=</span><span class="fu">summary</span>(comparisons)<span class="sc">$</span>test<span class="sc">$</span>coef,<span class="at">Additive_se=</span><span class="fu">summary</span>(comparisons)<span class="sc">$</span>test<span class="sc">$</span>sigma,<span class="at">Int_coef=</span><span class="fu">summary</span>(comparisonsInt2)<span class="sc">$</span>test<span class="sc">$</span>coef,<span class="at">int_se=</span><span class="fu">summary</span>(comparisonsInt2)<span class="sc">$</span>test<span class="sc">$</span>sigma) <span class="sc">|&gt;</span> <span class="fu">round</span>(<span class="dv">4</span>)</span></code></pre></div><button title="Kopieer naar klembord" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>                 Additive_coef Additive_se Int_coef int_se
-poison: II - I           0.047       0.017    0.047  0.017
-poison: III - I          0.200       0.017    0.200  0.017
-poison: III - II         0.153       0.017    0.153  0.017
-treat: B - A            -0.166       0.020   -0.166  0.020
-treat: C - A            -0.057       0.020   -0.057  0.020
-treat: D - A            -0.136       0.020   -0.136  0.020
-treat: C - B             0.109       0.020    0.109  0.020
-treat: D - B             0.030       0.020    0.030  0.020
-treat: D - C            -0.079       0.020   -0.079  0.020</code></pre>
+poison: II - I          0.0469      0.0174   0.0469 0.0173
+poison: III - I         0.1996      0.0174   0.1996 0.0173
+poison: III - II        0.1528      0.0174   0.1528 0.0173
+treat: B - A           -0.1657      0.0201  -0.1657 0.0200
+treat: C - A           -0.0572      0.0201  -0.0572 0.0200
+treat: D - A           -0.1358      0.0201  -0.1358 0.0200
+treat: C - B            0.1085      0.0201   0.1085 0.0200
+treat: D - B            0.0299      0.0201   0.0299 0.0200
+treat: D - C           -0.0786      0.0201  -0.0786 0.0200</code></pre>
 </div>
 </div>
 <!---break-->
@@ -2058,7 +2058,7 @@ treat: D - C            -0.079       0.020   -0.079  0.020</code></pre>
 <p>Er is een extreem significant effect van het type gif en de behandeling op de snelheid van sterven bij ratten (p &lt;&lt; 0.001).</p>
 <p>De interactie tussen gif en behandeling is niet significant (p = 0.387).</p>
 <p>De snelheid van sterven is gemiddeld 0.2h<span class="math inline">\(^{-1}\)</span> en 0.15h<span class="math inline">\(^{-1}\)</span> hoger voor ratten die blootgesteld worden aan gif III dan aan respectievelijk gif I en II (beide p &lt;&lt; 0.001, 95% BI III-I: [0.15, 0.25]h<span class="math inline">\(^{-1}\)</span>, 95% BI III-II: [0.1, 0.2]h<span class="math inline">\(^{-1}\)</span>) De gemiddelde snelheid van sterven was niet significant verschillend tussen ratten die werden blootgesteld aan gif I en gif II (p=0.074).</p>
-<p>De snelheid van sterven is gemiddeld 0.17h<span class="math inline">\(^{-1}\)</span> en 0.14h<span class="math inline">\(^{-1}\)</span> hoger na behandeling A dan na behandeling B en D (p &lt;&lt; 0.001, 95% BI B-A: [-0.22, -0.11]h<span class="math inline">\(^{-1}\)</span>, 95% BI D-A: [-0.19, -0.08]h<span class="math inline">\(^{-1}\)</span>). De snelheid van sterven is gemiddeld 0.11h<span class="math inline">\(^{-1}\)</span> en 0.08h<span class="math inline">\(^{-1}\)</span> hoger na behandeling C dan respectievelijk na behandeling B en D (C-B: p &lt;&lt; 0.001, 95% CI [0.05, 0.17]h<span class="math inline">\(^{-1}\)</span> , D-C: p = 0.003, 95% CI [-0.14, -0.02]h<span class="math inline">\(^{-1}\)</span>). De gemiddelde snelheid van sterven is niet significant verschillend tussen ratten behandeld met behandeling C vs A, en D vs B (p- waarden respectievelijk p = 0.051 en p = 0.61).</p>
+<p>De snelheid van sterven is gemiddeld 0.17h<span class="math inline">\(^{-1}\)</span> en 0.14h<span class="math inline">\(^{-1}\)</span> hoger na behandeling A dan na behandeling B en D (p &lt;&lt; 0.001, 95% BI B-A: [-0.22, -0.11]h<span class="math inline">\(^{-1}\)</span>, 95% BI D-A: [-0.19, -0.08]h<span class="math inline">\(^{-1}\)</span>). De snelheid van sterven is gemiddeld 0.11h<span class="math inline">\(^{-1}\)</span> en 0.08h<span class="math inline">\(^{-1}\)</span> hoger na behandeling C dan respectievelijk na behandeling B en D (C-B: p &lt;&lt; 0.001, 95% CI [0.05, 0.17]h<span class="math inline">\(^{-1}\)</span> , D-C: p = 0.003, 95% CI [-0.14, -0.02]h<span class="math inline">\(^{-1}\)</span>). De gemiddelde snelheid van sterven is niet significant verschillend tussen ratten behandeld met behandeling C vs A, en D vs B (p- waarden respectievelijk p = 0.051 en p = 0.61). (Alle p-waarden zijn gecorrigeerd voor multiple testing)</p>
 
 
 </section>
