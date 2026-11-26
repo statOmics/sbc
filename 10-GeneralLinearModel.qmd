@@ -1363,7 +1363,7 @@ library(car)
 Anova(rats3, type="III")
 ```
 
-#### Verwijderen van niet-significante interactie. 
+#### Optie I: Verwijderen van niet-significante interactie 
 
 De interactie tussen gif en behandeling is niet significant op het 5% niveau. 
 
@@ -1396,7 +1396,7 @@ contrastNames <- c("II-I","III-I","III-II","B-A","C-A","D-A","C-B","D-B","D-C")
 axis(2,at=c(length(contrastNames):1), labels=contrastNames,las=2)
 ```
 
-#### Niet-significante interactie term in het model weerhouden
+#### Optie II: Niet-significante interactie term in het model weerhouden
 
 Het aanvaarden van de nulhypothese dat er geen interactie is, is een zwakke conclusie.
 Het zou immers kunnen dat de power van het experiment te klein is om de interactie op te pikken.
@@ -1681,7 +1681,7 @@ Tussen behandeling C en A, en tussen behandeling D en B, is de snelheid van ster
 ```{=latex}
 \begingroup\color{red}
 ```
-Merk op dat de conclusie over het effect van het gif en de behandeling (eerste zin van de conclusie sectie) in het model met interactie gebaseerd is op de omnibus testen per factor: twee F-testen die het model met interactie vergelijken met een model met enkel de behandeling (omnibus test voor gif) of met enkel het gif (omnibus test voor behandeling). Wanneer we de niet-significante interactie uit het model weren, baseren we dezelfde conclusie op de F-testen voor gif en behandeling in de type III anova tabel van het additieve model (beide p << 0.001).
+Merk op dat we zowel met optie I (verwijderen van de niet-significante interactietermen, verder werken met het additieve model) als met optie II (niet-significante interactietermen in het model weerhouden, verder werken met het model met interactie) dezelfde conclusie hadden bekomen. De conclusie over het effect van het gif en de behandeling (eerste zin van de conclusie sectie) is in optie II gebaseerd op de omnibus testen per factor: twee F-testen die het model met interactie vergelijken met een model met enkel de behandeling (omnibus test voor gif) of met enkel het gif (omnibus test voor behandeling). In optie I is ze gebaseerd op de F-testen voor gif en behandeling in de type III anova tabel van het additieve model (beide p << 0.001).
 ```{=latex}
 \endgroup
 ```
@@ -1689,6 +1689,6 @@ Merk op dat de conclusie over het effect van het gif en de behandeling (eerste z
 
 ::: {.content-hidden when-format="pdf"}
 ::: {style="color: red;"}
-Merk op dat de conclusie over het effect van het gif en de behandeling (eerste zin van de conclusie sectie) in het model met interactie gebaseerd is op de omnibus testen per factor: twee F-testen die het model met interactie vergelijken met een model met enkel de behandeling (omnibus test voor gif) of met enkel het gif (omnibus test voor behandeling). Wanneer we de niet-significante interactie uit het model weren, baseren we dezelfde conclusie op de F-testen voor gif en behandeling in de type III anova tabel van het additieve model (beide p << 0.001).
+Merk op dat we zowel met optie I (verwijderen van de niet-significante interactietermen, verder werken met het additieve model) als met optie II (niet-significante interactietermen in het model weerhouden, verder werken met het model met interactie) dezelfde conclusie hadden bekomen. De conclusie over het effect van het gif en de behandeling (eerste zin van de conclusie sectie) is in optie II gebaseerd op de omnibus testen per factor: twee F-testen die het model met interactie vergelijken met een model met enkel de behandeling (omnibus test voor gif) of met enkel het gif (omnibus test voor behandeling). In optie I is ze gebaseerd op de F-testen voor gif en behandeling in de type III anova tabel van het additieve model (beide p << 0.001).
 :::
 :::

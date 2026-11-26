@@ -235,9 +235,9 @@
 \theoremstyle{definition}
 \newtheorem{example}{Voorbeeld}[chapter]
 \theoremstyle{definition}
-\newtheorem{exercise}{Oefening}[chapter]
-\theoremstyle{definition}
 \newtheorem{definition}{Definitie}[chapter]
+\theoremstyle{definition}
+\newtheorem{exercise}{Oefening}[chapter]
 \theoremstyle{remark}
 \AtBeginDocument{\renewcommand*{\proofname}{Bewijs}}
 \newtheorem*{remark}{Opmerking}
@@ -21231,8 +21231,8 @@ Residuals    0.086431 36
 Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
 \end{verbatim}
 
-\subsubsection{Verwijderen van niet-significante
-interactie.}\label{verwijderen-van-niet-significante-interactie.}
+\subsubsection{Optie I: Verwijderen van niet-significante
+interactie}\label{optie-i-verwijderen-van-niet-significante-interactie}
 
 De interactie tussen gif en behandeling is niet significant op het 5\%
 niveau.
@@ -21360,8 +21360,8 @@ treat: D - C == 0     -0.0786203 -0.1359932 -0.0212473
 
 \pandocbounded{\includegraphics[keepaspectratio]{10-GeneralLinearModel_files/figure-pdf/unnamed-chunk-26-1.pdf}}
 
-\subsubsection{Niet-significante interactie term in het model
-weerhouden}\label{niet-significante-interactie-term-in-het-model-weerhouden}
+\subsubsection{Optie II: Niet-significante interactie term in het model
+weerhouden}\label{optie-ii-niet-significante-interactie-term-in-het-model-weerhouden}
 
 Het aanvaarden van de nulhypothese dat er geen interactie is, is een
 zwakke conclusie. Het zou immers kunnen dat de power van het experiment
@@ -21790,15 +21790,17 @@ en B, is de snelheid van sterven niet significant verschillend
 
 \begingroup\color{red}
 
-Merk op dat de conclusie over het effect van het gif en de behandeling
-(eerste zin van de conclusie sectie) in het model met interactie
-gebaseerd is op de omnibus testen per factor: twee F-testen die het
-model met interactie vergelijken met een model met enkel de behandeling
-(omnibus test voor gif) of met enkel het gif (omnibus test voor
-behandeling). Wanneer we de niet-significante interactie uit het model
-weren, baseren we dezelfde conclusie op de F-testen voor gif en
-behandeling in de type III anova tabel van het additieve model (beide p
-\textless\textless{} 0.001).
+Merk op dat we zowel met optie I (verwijderen van de niet-significante
+interactietermen, verder werken met het additieve model) als met optie
+II (niet-significante interactietermen in het model weerhouden, verder
+werken met het model met interactie) dezelfde conclusie hadden bekomen.
+De conclusie over het effect van het gif en de behandeling (eerste zin
+van de conclusie sectie) is in optie II gebaseerd op de omnibus testen
+per factor: twee F-testen die het model met interactie vergelijken met
+een model met enkel de behandeling (omnibus test voor gif) of met enkel
+het gif (omnibus test voor behandeling). In optie I is ze gebaseerd op
+de F-testen voor gif en behandeling in de type III anova tabel van het
+additieve model (beide p \textless\textless{} 0.001).
 
 \endgroup
 

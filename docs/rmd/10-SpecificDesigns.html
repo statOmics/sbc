@@ -2359,8 +2359,8 @@ window.Quarto = {
   </ul></li>
   <li><a href="#inferentie" id="toc-inferentie" class="nav-link" data-scroll-target="#inferentie"><span class="header-section-number">1.3</span> Inferentie</a>
   <ul class="collapse">
-  <li><a href="#verwijderen-van-niet-significante-interactie." id="toc-verwijderen-van-niet-significante-interactie." class="nav-link" data-scroll-target="#verwijderen-van-niet-significante-interactie."><span class="header-section-number">1.3.1</span> Verwijderen van niet-significante interactie.</a></li>
-  <li><a href="#niet-significante-interactie-term-in-het-model-weerhouden" id="toc-niet-significante-interactie-term-in-het-model-weerhouden" class="nav-link" data-scroll-target="#niet-significante-interactie-term-in-het-model-weerhouden"><span class="header-section-number">1.3.2</span> Niet-significante interactie term in het model weerhouden</a></li>
+  <li><a href="#optie-i-verwijderen-van-niet-significante-interactie" id="toc-optie-i-verwijderen-van-niet-significante-interactie" class="nav-link" data-scroll-target="#optie-i-verwijderen-van-niet-significante-interactie"><span class="header-section-number">1.3.1</span> Optie I: Verwijderen van niet-significante interactie</a></li>
+  <li><a href="#optie-ii-niet-significante-interactie-term-in-het-model-weerhouden" id="toc-optie-ii-niet-significante-interactie-term-in-het-model-weerhouden" class="nav-link" data-scroll-target="#optie-ii-niet-significante-interactie-term-in-het-model-weerhouden"><span class="header-section-number">1.3.2</span> Optie II: Niet-significante interactie term in het model weerhouden</a></li>
   </ul></li>
   <li><a href="#conclusie" id="toc-conclusie" class="nav-link" data-scroll-target="#conclusie"><span class="header-section-number">1.4</span> Conclusie</a></li>
   </ul></li>
@@ -2680,8 +2680,8 @@ Residuals    0.086431 36
 Signif. codes:  0 &#39;***&#39; 0.001 &#39;**&#39; 0.01 &#39;*&#39; 0.05 &#39;.&#39; 0.1 &#39; &#39; 1</code></pre>
 </div>
 </div>
-<section id="verwijderen-van-niet-significante-interactie." class="level3" data-number="1.3.1">
-<h3 data-number="1.3.1" class="anchored" data-anchor-id="verwijderen-van-niet-significante-interactie."><span class="header-section-number">1.3.1</span> Verwijderen van niet-significante interactie.</h3>
+<section id="optie-i-verwijderen-van-niet-significante-interactie" class="level3" data-number="1.3.1">
+<h3 data-number="1.3.1" class="anchored" data-anchor-id="optie-i-verwijderen-van-niet-significante-interactie"><span class="header-section-number">1.3.1</span> Optie I: Verwijderen van niet-significante interactie</h3>
 <ul>
 <li><p>De interactie tussen gif en behandeling is niet significant op het 5% niveau.</p></li>
 <li><p>Een veelgebruikte methode is om de niet-significante interactie te verwijderen uit het model.</p></li>
@@ -2807,8 +2807,8 @@ treat: D - C == 0     -0.0786203 -0.1359954 -0.0212452</code></pre>
 </div>
 </div>
 </section>
-<section id="niet-significante-interactie-term-in-het-model-weerhouden" class="level3" data-number="1.3.2">
-<h3 data-number="1.3.2" class="anchored" data-anchor-id="niet-significante-interactie-term-in-het-model-weerhouden"><span class="header-section-number">1.3.2</span> Niet-significante interactie term in het model weerhouden</h3>
+<section id="optie-ii-niet-significante-interactie-term-in-het-model-weerhouden" class="level3" data-number="1.3.2">
+<h3 data-number="1.3.2" class="anchored" data-anchor-id="optie-ii-niet-significante-interactie-term-in-het-model-weerhouden"><span class="header-section-number">1.3.2</span> Optie II: Niet-significante interactie term in het model weerhouden</h3>
 <ul>
 <li><p>Het aanvaarden van de nulhypothese dat er geen interactie is, is een zwakke conclusie.</p></li>
 <li><p>Het zou immers kunnen dat de power van het experiment te klein is om de interactie op te pikken.</p></li>
@@ -3071,7 +3071,7 @@ treat: D - C           -0.0786      0.0201  -0.0786 0.0200</code></pre>
 <p>(Alle p-waarden en BI zijn gecorrigeerd voor multiple testing)</p>
 <hr>
 <div style="color: red;">
-<p>Merk op dat de conclusie over het effect van het gif en de behandeling (eerste zin van de conclusie sectie) in het model met interactie gebaseerd is op de omnibus testen per factor: twee F-testen die het model met interactie vergelijken met een model met enkel de behandeling (omnibus test voor gif) of met enkel het gif (omnibus test voor behandeling). Wanneer we de niet-significante interactie uit het model weren, baseren we dezelfde conclusie op de F-testen voor gif en behandeling in de type III anova tabel van het additieve model (beide p &lt;&lt; 0.001).</p>
+<p>Merk op dat we zowel met optie I (verwijderen van de niet-significante interactietermen, verder werken met het additieve model) als met optie II (niet-significante interactietermen in het model weerhouden, verder werken met het model met interactie) dezelfde conclusie hadden bekomen. De conclusie over het effect van het gif en de behandeling (eerste zin van de conclusie sectie) is in optie II gebaseerd op de omnibus testen per factor: twee F-testen die het model met interactie vergelijken met een model met enkel de behandeling (omnibus test voor gif) of met enkel het gif (omnibus test voor behandeling). In optie I is ze gebaseerd op de F-testen voor gif en behandeling in de type III anova tabel van het additieve model (beide p &lt;&lt; 0.001).</p>
 </div>
 <!-- -->
 
@@ -3689,7 +3689,7 @@ treat: D - C           -0.0786      0.0201  -0.0786 0.0200</code></pre>
 <span id="cb31-168"><a href="#cb31-168" aria-hidden="true" tabindex="-1"></a><span class="fu">Anova</span>(rats3, <span class="at">type=</span><span class="st">&quot;III&quot;</span>)</span>
 <span id="cb31-169"><a href="#cb31-169" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb31-170"><a href="#cb31-170" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb31-171"><a href="#cb31-171" aria-hidden="true" tabindex="-1"></a><span class="fu">### Verwijderen van niet-significante interactie. </span></span>
+<span id="cb31-171"><a href="#cb31-171" aria-hidden="true" tabindex="-1"></a><span class="fu">### Optie I: Verwijderen van niet-significante interactie </span></span>
 <span id="cb31-172"><a href="#cb31-172" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb31-173"><a href="#cb31-173" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>De interactie tussen gif en behandeling is niet significant op het 5% niveau. </span>
 <span id="cb31-174"><a href="#cb31-174" aria-hidden="true" tabindex="-1"></a></span>
@@ -3722,7 +3722,7 @@ treat: D - C           -0.0786      0.0201  -0.0786 0.0200</code></pre>
 <span id="cb31-207"><a href="#cb31-207" aria-hidden="true" tabindex="-1"></a><span class="fu">axis</span>(<span class="dv">2</span>,<span class="at">at=</span><span class="fu">c</span>(<span class="fu">length</span>(contrastNames)<span class="sc">:</span><span class="dv">1</span>), <span class="at">labels=</span>contrastNames,<span class="at">las=</span><span class="dv">2</span>)</span>
 <span id="cb31-208"><a href="#cb31-208" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb31-209"><a href="#cb31-209" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb31-210"><a href="#cb31-210" aria-hidden="true" tabindex="-1"></a><span class="fu">### Niet-significante interactie term in het model weerhouden</span></span>
+<span id="cb31-210"><a href="#cb31-210" aria-hidden="true" tabindex="-1"></a><span class="fu">### Optie II: Niet-significante interactie term in het model weerhouden</span></span>
 <span id="cb31-211"><a href="#cb31-211" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb31-212"><a href="#cb31-212" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Het aanvaarden van de nulhypothese dat er geen interactie is, is een zwakke conclusie.</span>
 <span id="cb31-213"><a href="#cb31-213" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Het zou immers kunnen dat de power van het experiment te klein is om de interactie op te pikken.</span>
@@ -3934,7 +3934,7 @@ treat: D - C           -0.0786      0.0201  -0.0786 0.0200</code></pre>
 <span id="cb31-427"><a href="#cb31-427" aria-hidden="true" tabindex="-1"></a>---</span>
 <span id="cb31-428"><a href="#cb31-428" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb31-429"><a href="#cb31-429" aria-hidden="true" tabindex="-1"></a>::: {style=&quot;color: red;&quot;}</span>
-<span id="cb31-430"><a href="#cb31-430" aria-hidden="true" tabindex="-1"></a>Merk op dat de conclusie over het effect van het gif en de behandeling (eerste zin van de conclusie sectie) in het model met interactie gebaseerd is op de omnibus testen per factor: twee F-testen die het model met interactie vergelijken met een model met enkel de behandeling (omnibus test voor gif) of met enkel het gif (omnibus test voor behandeling). Wanneer we de niet-significante interactie uit het model weren, baseren we dezelfde conclusie op de F-testen voor gif en behandeling in de type III anova tabel van het additieve model (beide p &lt;&lt; 0.001).</span>
+<span id="cb31-430"><a href="#cb31-430" aria-hidden="true" tabindex="-1"></a>Merk op dat we zowel met optie I (verwijderen van de niet-significante interactietermen, verder werken met het additieve model) als met optie II (niet-significante interactietermen in het model weerhouden, verder werken met het model met interactie) dezelfde conclusie hadden bekomen. De conclusie over het effect van het gif en de behandeling (eerste zin van de conclusie sectie) is in optie II gebaseerd op de omnibus testen per factor: twee F-testen die het model met interactie vergelijken met een model met enkel de behandeling (omnibus test voor gif) of met enkel het gif (omnibus test voor behandeling). In optie I is ze gebaseerd op de F-testen voor gif en behandeling in de type III anova tabel van het additieve model (beide p &lt;&lt; 0.001).</span>
 <span id="cb31-431"><a href="#cb31-431" aria-hidden="true" tabindex="-1"></a>:::</span>
 </code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal><i class="bi"></i></button></div>
 </div></div></div></div></div>

@@ -1734,8 +1734,8 @@ Residuals    0.086431 36
 Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 </div>
 </div>
-<section id="verwijderen-van-niet-significante-interactie." class="level4" data-number="10.9.4.1">
-<h4 data-number="10.9.4.1" class="anchored" data-anchor-id="verwijderen-van-niet-significante-interactie."><span class="header-section-number">10.9.4.1</span> Verwijderen van niet-significante interactie.</h4>
+<section id="optie-i-verwijderen-van-niet-significante-interactie" class="level4" data-number="10.9.4.1">
+<h4 data-number="10.9.4.1" class="anchored" data-anchor-id="optie-i-verwijderen-van-niet-significante-interactie"><span class="header-section-number">10.9.4.1</span> Optie I: Verwijderen van niet-significante interactie</h4>
 <p>De interactie tussen gif en behandeling is niet significant op het 5% niveau.</p>
 <p>Een veelgebruikte methode is om de niet-significante interactie te verwijderen uit het model.</p>
 <p>We verkrijgen dan een additief model wat toelaat om de effecten van de twee factoren afzonderlijk te bestuderen.</p>
@@ -1855,8 +1855,8 @@ treat: D - C == 0     -0.0786203 -0.1359932 -0.0212473</code></pre>
 </div>
 </div>
 </section>
-<section id="niet-significante-interactie-term-in-het-model-weerhouden" class="level4" data-number="10.9.4.2">
-<h4 data-number="10.9.4.2" class="anchored" data-anchor-id="niet-significante-interactie-term-in-het-model-weerhouden"><span class="header-section-number">10.9.4.2</span> Niet-significante interactie term in het model weerhouden</h4>
+<section id="optie-ii-niet-significante-interactie-term-in-het-model-weerhouden" class="level4" data-number="10.9.4.2">
+<h4 data-number="10.9.4.2" class="anchored" data-anchor-id="optie-ii-niet-significante-interactie-term-in-het-model-weerhouden"><span class="header-section-number">10.9.4.2</span> Optie II: Niet-significante interactie term in het model weerhouden</h4>
 <p>Het aanvaarden van de nulhypothese dat er geen interactie is, is een zwakke conclusie. Het zou immers kunnen dat de power van het experiment te klein is om de interactie op te pikken. We kunnen er ook voor kiezen om de niet significante interactie term in het model te laten.</p>
 <p>Als de interactie significant zou zijn geweest, betekent dit dat het effect van het gif op de snelheid van sterven afhangt van de behandeling en vice versa. Dan kunnen we het effect van het type gif en de behandeling op de overlevingstijd niet afzonderlijk bestuderen.</p>
 <div class="cell">
@@ -2111,7 +2111,7 @@ treat: D - C           -0.0786      0.0201  -0.0786 0.0200</code></pre>
 <p>(Alle p-waarden en BI zijn gecorrigeerd voor multiple testing.)</p>
 <hr>
 <div style="color: red;">
-<p>Merk op dat de conclusie over het effect van het gif en de behandeling (eerste zin van de conclusie sectie) in het model met interactie gebaseerd is op de omnibus testen per factor: twee F-testen die het model met interactie vergelijken met een model met enkel de behandeling (omnibus test voor gif) of met enkel het gif (omnibus test voor behandeling). Wanneer we de niet-significante interactie uit het model weren, baseren we dezelfde conclusie op de F-testen voor gif en behandeling in de type III anova tabel van het additieve model (beide p &lt;&lt; 0.001).</p>
+<p>Merk op dat we zowel met optie I (verwijderen van de niet-significante interactietermen, verder werken met het additieve model) als met optie II (niet-significante interactietermen in het model weerhouden, verder werken met het model met interactie) dezelfde conclusie hadden bekomen. De conclusie over het effect van het gif en de behandeling (eerste zin van de conclusie sectie) is in optie II gebaseerd op de omnibus testen per factor: twee F-testen die het model met interactie vergelijken met een model met enkel de behandeling (omnibus test voor gif) of met enkel het gif (omnibus test voor behandeling). In optie I is ze gebaseerd op de F-testen voor gif en behandeling in de type III anova tabel van het additieve model (beide p &lt;&lt; 0.001).</p>
 </div>
 
 
