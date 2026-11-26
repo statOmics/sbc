@@ -1461,6 +1461,10 @@ AgeMonths:Gendermale == 0             0.09294  0.04783 0.13805</code></pre>
 </section>
 <section id="factoriële-proeven" class="level2" data-number="10.9">
 <h2 data-number="10.9" class="anchored" data-anchor-id="factoriële-proeven"><span class="header-section-number">10.9</span> Factoriële proeven</h2>
+<p>Link naar webpage/script die wordt gebruik in de kennisclips:</p>
+<ul>
+<li><a href="https://statomics.github.io/sbc/rmd/10-SpecificDesigns.html">script Hoofdstuk 10: Factoriële Proeven</a></li>
+</ul>
 <section id="introductie" class="level3" data-number="10.9.1">
 <h3 data-number="10.9.1" class="anchored" data-anchor-id="introductie"><span class="header-section-number">10.9.1</span> Introductie</h3>
 <iframe width="560" height="315" src="https://www.youtube.com/embed/V1QAv2_oYBs
@@ -1935,50 +1939,89 @@ treat: D - C == 0     -0.0786203 -0.1359932 -0.0212473</code></pre>
 <li>D-B: <span class="math inline">\(H_0: \beta_{D}+\beta_{III:D}-\beta_{B}-\beta_{III:B}=0\)</span></li>
 <li>D-C: <span class="math inline">\(H_0: \beta_{D}+\beta_{III:D}-\beta_{C}-\beta_{III:C}=0\)</span></li>
 </ul>
+<div style="color: red;">
+<p>In het model met interactie betekent “geen effect van het gif” dat het gif bij geen enkele behandeling een effect heeft op de snelheid van sterven. Vooraleer we de contrasten afzonderlijk bekijken, kunnen we dit per factor nagaan met een omnibus test:</p>
+<ul>
+<li>Gif: <span class="math inline">\(H_0: \beta_{II}=\beta_{III}=\beta_{II:B}=\beta_{II:C}=\beta_{II:D}=\beta_{III:B}=\beta_{III:C}=\beta_{III:D}=0\)</span> vs <span class="math inline">\(H_1\)</span>: minstens één van deze parameters is verschillend van 0.</li>
+<li>Behandeling: <span class="math inline">\(H_0: \beta_{B}=\beta_{C}=\beta_{D}=\beta_{II:B}=\beta_{II:C}=\beta_{II:D}=\beta_{III:B}=\beta_{III:C}=\beta_{III:D}=0\)</span> vs <span class="math inline">\(H_1\)</span>: minstens één van deze parameters is verschillend van 0.</li>
+</ul>
+<p>We toetsen dit met een F-test op basis van de extra kwadratensom door het model met interactie te vergelijken met het model zonder de betreffende factor (en zonder de interactie).</p>
+</div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb73"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb73-1"><a href="#cb73-1" aria-hidden="true" tabindex="-1"></a>comparisonsInt <span class="ot">&lt;-</span> <span class="fu">glht</span>(rats3, <span class="at">linfct =</span> <span class="fu">c</span>(</span>
-<span id="cb73-2"><a href="#cb73-2" aria-hidden="true" tabindex="-1"></a>  <span class="st">"poisonII = 0"</span>,</span>
-<span id="cb73-3"><a href="#cb73-3" aria-hidden="true" tabindex="-1"></a>  <span class="st">"poisonIII = 0"</span>,</span>
-<span id="cb73-4"><a href="#cb73-4" aria-hidden="true" tabindex="-1"></a>  <span class="st">"poisonIII - poisonII = 0"</span>,</span>
-<span id="cb73-5"><a href="#cb73-5" aria-hidden="true" tabindex="-1"></a>  <span class="st">"poisonII + poisonII:treatB = 0"</span>,</span>
-<span id="cb73-6"><a href="#cb73-6" aria-hidden="true" tabindex="-1"></a>  <span class="st">"poisonIII + poisonIII:treatB = 0"</span>,</span>
-<span id="cb73-7"><a href="#cb73-7" aria-hidden="true" tabindex="-1"></a>  <span class="st">"poisonIII + poisonIII:treatB - poisonII- poisonII:treatB = 0"</span>,  </span>
-<span id="cb73-8"><a href="#cb73-8" aria-hidden="true" tabindex="-1"></a>  <span class="st">"poisonII + poisonII:treatC = 0"</span>,</span>
-<span id="cb73-9"><a href="#cb73-9" aria-hidden="true" tabindex="-1"></a>  <span class="st">"poisonIII + poisonIII:treatC = 0"</span>,</span>
-<span id="cb73-10"><a href="#cb73-10" aria-hidden="true" tabindex="-1"></a>  <span class="st">"poisonIII + poisonIII:treatC - poisonII- poisonII:treatC = 0"</span>,  </span>
-<span id="cb73-11"><a href="#cb73-11" aria-hidden="true" tabindex="-1"></a>  <span class="st">"poisonII + poisonII:treatD = 0"</span>,</span>
-<span id="cb73-12"><a href="#cb73-12" aria-hidden="true" tabindex="-1"></a>  <span class="st">"poisonIII + poisonIII:treatD = 0"</span>,</span>
-<span id="cb73-13"><a href="#cb73-13" aria-hidden="true" tabindex="-1"></a>  <span class="st">"poisonIII + poisonIII:treatD - poisonII- poisonII:treatD = 0"</span>,  </span>
-<span id="cb73-14"><a href="#cb73-14" aria-hidden="true" tabindex="-1"></a>  <span class="st">"treatB = 0"</span>,</span>
-<span id="cb73-15"><a href="#cb73-15" aria-hidden="true" tabindex="-1"></a>  <span class="st">"treatC = 0"</span>,</span>
-<span id="cb73-16"><a href="#cb73-16" aria-hidden="true" tabindex="-1"></a>  <span class="st">"treatD = 0"</span>,</span>
-<span id="cb73-17"><a href="#cb73-17" aria-hidden="true" tabindex="-1"></a>  <span class="st">"treatC - treatB = 0"</span>,</span>
-<span id="cb73-18"><a href="#cb73-18" aria-hidden="true" tabindex="-1"></a>  <span class="st">"treatD - treatB = 0"</span>,</span>
-<span id="cb73-19"><a href="#cb73-19" aria-hidden="true" tabindex="-1"></a>  <span class="st">"treatD - treatC = 0"</span>,</span>
-<span id="cb73-20"><a href="#cb73-20" aria-hidden="true" tabindex="-1"></a>  <span class="st">"treatB + poisonII:treatB = 0"</span>,</span>
-<span id="cb73-21"><a href="#cb73-21" aria-hidden="true" tabindex="-1"></a>  <span class="st">"treatC + poisonII:treatC = 0"</span>,</span>
-<span id="cb73-22"><a href="#cb73-22" aria-hidden="true" tabindex="-1"></a>  <span class="st">"treatD + poisonII:treatD = 0"</span>,</span>
-<span id="cb73-23"><a href="#cb73-23" aria-hidden="true" tabindex="-1"></a>  <span class="st">"treatC + poisonII:treatC - treatB - poisonII:treatB = 0"</span>,</span>
-<span id="cb73-24"><a href="#cb73-24" aria-hidden="true" tabindex="-1"></a>  <span class="st">"treatD + poisonII:treatD - treatB - poisonII:treatB = 0"</span>,</span>
-<span id="cb73-25"><a href="#cb73-25" aria-hidden="true" tabindex="-1"></a>  <span class="st">"treatD + poisonII:treatD - treatC - poisonII:treatC = 0"</span>,</span>
-<span id="cb73-26"><a href="#cb73-26" aria-hidden="true" tabindex="-1"></a>  <span class="st">"treatB + poisonIII:treatB = 0"</span>,</span>
-<span id="cb73-27"><a href="#cb73-27" aria-hidden="true" tabindex="-1"></a>  <span class="st">"treatC + poisonIII:treatC = 0"</span>,</span>
-<span id="cb73-28"><a href="#cb73-28" aria-hidden="true" tabindex="-1"></a>  <span class="st">"treatD + poisonIII:treatD = 0"</span>,</span>
-<span id="cb73-29"><a href="#cb73-29" aria-hidden="true" tabindex="-1"></a>  <span class="st">"treatC + poisonIII:treatC - treatB - poisonIII:treatB = 0"</span>,</span>
-<span id="cb73-30"><a href="#cb73-30" aria-hidden="true" tabindex="-1"></a>  <span class="st">"treatD + poisonIII:treatD - treatB - poisonIII:treatB = 0"</span>,</span>
-<span id="cb73-31"><a href="#cb73-31" aria-hidden="true" tabindex="-1"></a>  <span class="st">"treatD + poisonIII:treatD - treatC - poisonIII:treatC = 0"</span>)</span>
-<span id="cb73-32"><a href="#cb73-32" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb73-33"><a href="#cb73-33" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb73-34"><a href="#cb73-34" aria-hidden="true" tabindex="-1"></a>contrastNames<span class="ot">&lt;-</span></span>
-<span id="cb73-35"><a href="#cb73-35" aria-hidden="true" tabindex="-1"></a>  <span class="fu">c</span>(<span class="fu">paste</span>(<span class="fu">rep</span>(LETTERS[<span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>],<span class="at">each=</span><span class="dv">3</span>),<span class="fu">rep</span>(<span class="fu">apply</span>(<span class="fu">combn</span>(<span class="fu">c</span>(<span class="st">"I"</span>,<span class="st">"II"</span>,<span class="st">"III"</span>),<span class="dv">2</span>)[<span class="dv">2</span><span class="sc">:</span><span class="dv">1</span>,],<span class="dv">2</span>,paste,<span class="at">collapse=</span><span class="st">"-"</span>) ,<span class="dv">4</span>),<span class="at">sep=</span><span class="st">": "</span>),</span>
-<span id="cb73-36"><a href="#cb73-36" aria-hidden="true" tabindex="-1"></a>    <span class="fu">paste</span>(<span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">"I"</span>,<span class="st">"II"</span>,<span class="st">"III"</span>),<span class="at">each=</span><span class="dv">6</span>),<span class="fu">rep</span>(<span class="fu">apply</span>(<span class="fu">combn</span>(<span class="fu">c</span>(LETTERS[<span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>]),<span class="dv">2</span>)[<span class="dv">2</span><span class="sc">:</span><span class="dv">1</span>,],<span class="dv">2</span>,paste,<span class="at">collapse=</span><span class="st">"-"</span>) ,<span class="dv">3</span>),<span class="at">sep=</span><span class="st">": "</span>))</span>
-<span id="cb73-37"><a href="#cb73-37" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb73-38"><a href="#cb73-38" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(comparisonsInt,<span class="at">yaxt=</span><span class="st">"none"</span>)</span>
-<span id="cb73-39"><a href="#cb73-39" aria-hidden="true" tabindex="-1"></a><span class="fu">axis</span>(<span class="dv">2</span>,<span class="at">at=</span><span class="fu">c</span>(<span class="fu">length</span>(contrastNames)<span class="sc">:</span><span class="dv">1</span>), <span class="at">labels=</span>contrastNames,<span class="at">las=</span><span class="dv">2</span>)</span></code></pre></div><button title="Kopieer naar klembord" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb73"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb73-1"><a href="#cb73-1" aria-hidden="true" tabindex="-1"></a>ratsTreat <span class="ot">&lt;-</span> <span class="fu">lm</span>(<span class="dv">1</span><span class="sc">/</span>time <span class="sc">~</span> treat, rats)   <span class="co"># model zonder gif</span></span>
+<span id="cb73-2"><a href="#cb73-2" aria-hidden="true" tabindex="-1"></a>ratsPoison <span class="ot">&lt;-</span> <span class="fu">lm</span>(<span class="dv">1</span><span class="sc">/</span>time <span class="sc">~</span> poison, rats) <span class="co"># model zonder behandeling</span></span>
+<span id="cb73-3"><a href="#cb73-3" aria-hidden="true" tabindex="-1"></a><span class="fu">anova</span>(ratsTreat, rats3)  <span class="co"># omnibus test voor gif</span></span></code></pre></div><button title="Kopieer naar klembord" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Analysis of Variance Table
+
+Model 1: 1/time ~ treat
+Model 2: 1/time ~ poison * treat
+  Res.Df     RSS Df Sum of Sq      F    Pr(&gt;F)    
+1     44 0.45091                                  
+2     36 0.08643  8   0.36448 18.977 8.899e-11 ***
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb75"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb75-1"><a href="#cb75-1" aria-hidden="true" tabindex="-1"></a><span class="fu">anova</span>(ratsPoison, rats3) <span class="co"># omnibus test voor behandeling</span></span></code></pre></div><button title="Kopieer naar klembord" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Analysis of Variance Table
+
+Model 1: 1/time ~ poison
+Model 2: 1/time ~ poison * treat
+  Res.Df      RSS Df Sum of Sq      F    Pr(&gt;F)    
+1     45 0.306281                                  
+2     36 0.086431  9   0.21985 10.175 1.389e-07 ***
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
+</div>
+</div>
+<div style="color: red;">
+<p>Beide omnibus testen zijn extreem significant (beide p &lt;&lt; 0.001). Het type gif heeft dus een effect op de snelheid van sterven bij minstens één van de behandelingen, en de behandeling heeft een effect bij minstens één van de giffen. Met de contrasten hieronder gaan we na welke giffen en behandelingen verschillen.</p>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb77"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb77-1"><a href="#cb77-1" aria-hidden="true" tabindex="-1"></a>comparisonsInt <span class="ot">&lt;-</span> <span class="fu">glht</span>(rats3, <span class="at">linfct =</span> <span class="fu">c</span>(</span>
+<span id="cb77-2"><a href="#cb77-2" aria-hidden="true" tabindex="-1"></a>  <span class="st">"poisonII = 0"</span>,</span>
+<span id="cb77-3"><a href="#cb77-3" aria-hidden="true" tabindex="-1"></a>  <span class="st">"poisonIII = 0"</span>,</span>
+<span id="cb77-4"><a href="#cb77-4" aria-hidden="true" tabindex="-1"></a>  <span class="st">"poisonIII - poisonII = 0"</span>,</span>
+<span id="cb77-5"><a href="#cb77-5" aria-hidden="true" tabindex="-1"></a>  <span class="st">"poisonII + poisonII:treatB = 0"</span>,</span>
+<span id="cb77-6"><a href="#cb77-6" aria-hidden="true" tabindex="-1"></a>  <span class="st">"poisonIII + poisonIII:treatB = 0"</span>,</span>
+<span id="cb77-7"><a href="#cb77-7" aria-hidden="true" tabindex="-1"></a>  <span class="st">"poisonIII + poisonIII:treatB - poisonII- poisonII:treatB = 0"</span>,  </span>
+<span id="cb77-8"><a href="#cb77-8" aria-hidden="true" tabindex="-1"></a>  <span class="st">"poisonII + poisonII:treatC = 0"</span>,</span>
+<span id="cb77-9"><a href="#cb77-9" aria-hidden="true" tabindex="-1"></a>  <span class="st">"poisonIII + poisonIII:treatC = 0"</span>,</span>
+<span id="cb77-10"><a href="#cb77-10" aria-hidden="true" tabindex="-1"></a>  <span class="st">"poisonIII + poisonIII:treatC - poisonII- poisonII:treatC = 0"</span>,  </span>
+<span id="cb77-11"><a href="#cb77-11" aria-hidden="true" tabindex="-1"></a>  <span class="st">"poisonII + poisonII:treatD = 0"</span>,</span>
+<span id="cb77-12"><a href="#cb77-12" aria-hidden="true" tabindex="-1"></a>  <span class="st">"poisonIII + poisonIII:treatD = 0"</span>,</span>
+<span id="cb77-13"><a href="#cb77-13" aria-hidden="true" tabindex="-1"></a>  <span class="st">"poisonIII + poisonIII:treatD - poisonII- poisonII:treatD = 0"</span>,  </span>
+<span id="cb77-14"><a href="#cb77-14" aria-hidden="true" tabindex="-1"></a>  <span class="st">"treatB = 0"</span>,</span>
+<span id="cb77-15"><a href="#cb77-15" aria-hidden="true" tabindex="-1"></a>  <span class="st">"treatC = 0"</span>,</span>
+<span id="cb77-16"><a href="#cb77-16" aria-hidden="true" tabindex="-1"></a>  <span class="st">"treatD = 0"</span>,</span>
+<span id="cb77-17"><a href="#cb77-17" aria-hidden="true" tabindex="-1"></a>  <span class="st">"treatC - treatB = 0"</span>,</span>
+<span id="cb77-18"><a href="#cb77-18" aria-hidden="true" tabindex="-1"></a>  <span class="st">"treatD - treatB = 0"</span>,</span>
+<span id="cb77-19"><a href="#cb77-19" aria-hidden="true" tabindex="-1"></a>  <span class="st">"treatD - treatC = 0"</span>,</span>
+<span id="cb77-20"><a href="#cb77-20" aria-hidden="true" tabindex="-1"></a>  <span class="st">"treatB + poisonII:treatB = 0"</span>,</span>
+<span id="cb77-21"><a href="#cb77-21" aria-hidden="true" tabindex="-1"></a>  <span class="st">"treatC + poisonII:treatC = 0"</span>,</span>
+<span id="cb77-22"><a href="#cb77-22" aria-hidden="true" tabindex="-1"></a>  <span class="st">"treatD + poisonII:treatD = 0"</span>,</span>
+<span id="cb77-23"><a href="#cb77-23" aria-hidden="true" tabindex="-1"></a>  <span class="st">"treatC + poisonII:treatC - treatB - poisonII:treatB = 0"</span>,</span>
+<span id="cb77-24"><a href="#cb77-24" aria-hidden="true" tabindex="-1"></a>  <span class="st">"treatD + poisonII:treatD - treatB - poisonII:treatB = 0"</span>,</span>
+<span id="cb77-25"><a href="#cb77-25" aria-hidden="true" tabindex="-1"></a>  <span class="st">"treatD + poisonII:treatD - treatC - poisonII:treatC = 0"</span>,</span>
+<span id="cb77-26"><a href="#cb77-26" aria-hidden="true" tabindex="-1"></a>  <span class="st">"treatB + poisonIII:treatB = 0"</span>,</span>
+<span id="cb77-27"><a href="#cb77-27" aria-hidden="true" tabindex="-1"></a>  <span class="st">"treatC + poisonIII:treatC = 0"</span>,</span>
+<span id="cb77-28"><a href="#cb77-28" aria-hidden="true" tabindex="-1"></a>  <span class="st">"treatD + poisonIII:treatD = 0"</span>,</span>
+<span id="cb77-29"><a href="#cb77-29" aria-hidden="true" tabindex="-1"></a>  <span class="st">"treatC + poisonIII:treatC - treatB - poisonIII:treatB = 0"</span>,</span>
+<span id="cb77-30"><a href="#cb77-30" aria-hidden="true" tabindex="-1"></a>  <span class="st">"treatD + poisonIII:treatD - treatB - poisonIII:treatB = 0"</span>,</span>
+<span id="cb77-31"><a href="#cb77-31" aria-hidden="true" tabindex="-1"></a>  <span class="st">"treatD + poisonIII:treatD - treatC - poisonIII:treatC = 0"</span>)</span>
+<span id="cb77-32"><a href="#cb77-32" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb77-33"><a href="#cb77-33" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb77-34"><a href="#cb77-34" aria-hidden="true" tabindex="-1"></a>contrastNames<span class="ot">&lt;-</span></span>
+<span id="cb77-35"><a href="#cb77-35" aria-hidden="true" tabindex="-1"></a>  <span class="fu">c</span>(<span class="fu">paste</span>(<span class="fu">rep</span>(LETTERS[<span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>],<span class="at">each=</span><span class="dv">3</span>),<span class="fu">rep</span>(<span class="fu">apply</span>(<span class="fu">combn</span>(<span class="fu">c</span>(<span class="st">"I"</span>,<span class="st">"II"</span>,<span class="st">"III"</span>),<span class="dv">2</span>)[<span class="dv">2</span><span class="sc">:</span><span class="dv">1</span>,],<span class="dv">2</span>,paste,<span class="at">collapse=</span><span class="st">"-"</span>) ,<span class="dv">4</span>),<span class="at">sep=</span><span class="st">": "</span>),</span>
+<span id="cb77-36"><a href="#cb77-36" aria-hidden="true" tabindex="-1"></a>    <span class="fu">paste</span>(<span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">"I"</span>,<span class="st">"II"</span>,<span class="st">"III"</span>),<span class="at">each=</span><span class="dv">6</span>),<span class="fu">rep</span>(<span class="fu">apply</span>(<span class="fu">combn</span>(<span class="fu">c</span>(LETTERS[<span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>]),<span class="dv">2</span>)[<span class="dv">2</span><span class="sc">:</span><span class="dv">1</span>,],<span class="dv">2</span>,paste,<span class="at">collapse=</span><span class="st">"-"</span>) ,<span class="dv">3</span>),<span class="at">sep=</span><span class="st">": "</span>))</span>
+<span id="cb77-37"><a href="#cb77-37" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb77-38"><a href="#cb77-38" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(comparisonsInt,<span class="at">yaxt=</span><span class="st">"none"</span>)</span>
+<span id="cb77-39"><a href="#cb77-39" aria-hidden="true" tabindex="-1"></a><span class="fu">axis</span>(<span class="dv">2</span>,<span class="at">at=</span><span class="fu">c</span>(<span class="fu">length</span>(contrastNames)<span class="sc">:</span><span class="dv">1</span>), <span class="at">labels=</span>contrastNames,<span class="at">las=</span><span class="dv">2</span>)</span></code></pre></div><button title="Kopieer naar klembord" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="10-GeneralLinearModel_files/figure-html/unnamed-chunk-28-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="10-GeneralLinearModel_files/figure-html/unnamed-chunk-29-1.png" class="img-fluid figure-img" width="672"></p>
 </figure>
 </div>
 </div>
@@ -2005,27 +2048,27 @@ H_0:\beta_{III} + \frac{1}{4} \times \beta_{III:B} +  \frac{1}{4} \times\beta_{I
 </ul>
 <p>We schatten met onderstaande code alle gemiddelde contrasten a.d.h.v. het model met interactie.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb74"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb74-1"><a href="#cb74-1" aria-hidden="true" tabindex="-1"></a>contrasts <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
-<span id="cb74-2"><a href="#cb74-2" aria-hidden="true" tabindex="-1"></a>  <span class="st">"poisonII + 1/4*poisonII:treatB + 1/4*poisonII:treatC + 1/4*poisonII:treatD = 0"</span>,</span>
-<span id="cb74-3"><a href="#cb74-3" aria-hidden="true" tabindex="-1"></a>  <span class="st">"poisonIII + 1/4*poisonIII:treatB + 1/4*poisonIII:treatC + 1/4*poisonIII:treatD= 0"</span>,</span>
-<span id="cb74-4"><a href="#cb74-4" aria-hidden="true" tabindex="-1"></a>  <span class="st">"poisonIII + 1/4*poisonIII:treatB + 1/4*poisonIII:treatC + 1/4*poisonIII:treatD - poisonII - 1/4*poisonII:treatB - 1/4*poisonII:treatC - 1/4*poisonII:treatD = 0"</span>,</span>
-<span id="cb74-5"><a href="#cb74-5" aria-hidden="true" tabindex="-1"></a>  <span class="st">"treatB + 1/3*poisonII:treatB + 1/3*poisonIII:treatB = 0"</span>,</span>
-<span id="cb74-6"><a href="#cb74-6" aria-hidden="true" tabindex="-1"></a>  <span class="st">"treatC + 1/3*poisonII:treatC + 1/3*poisonIII:treatC = 0"</span>,</span>
-<span id="cb74-7"><a href="#cb74-7" aria-hidden="true" tabindex="-1"></a>  <span class="st">"treatD + 1/3*poisonII:treatD + 1/3*poisonIII:treatD = 0"</span>,</span>
-<span id="cb74-8"><a href="#cb74-8" aria-hidden="true" tabindex="-1"></a>  <span class="st">"treatC + 1/3*poisonII:treatC + 1/3*poisonIII:treatC - treatB - 1/3*poisonII:treatB - 1/3*poisonIII:treatB = 0"</span>,</span>
-<span id="cb74-9"><a href="#cb74-9" aria-hidden="true" tabindex="-1"></a>  <span class="st">"treatD + 1/3*poisonII:treatD + 1/3*poisonIII:treatD  - treatB - 1/3*poisonII:treatB - 1/3*poisonIII:treatB = 0"</span>,</span>
-<span id="cb74-10"><a href="#cb74-10" aria-hidden="true" tabindex="-1"></a>  <span class="st">"treatD + 1/3*poisonII:treatD + 1/3*poisonIII:treatD  - treatC - 1/3*poisonII:treatC - 1/3*poisonIII:treatC = 0"</span>) </span>
-<span id="cb74-11"><a href="#cb74-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb74-12"><a href="#cb74-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb74-13"><a href="#cb74-13" aria-hidden="true" tabindex="-1"></a>comparisonsInt2 <span class="ot">&lt;-</span> <span class="fu">glht</span>(rats3, <span class="at">linfct =</span> contrasts</span>
-<span id="cb74-14"><a href="#cb74-14" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb74-15"><a href="#cb74-15" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(comparisonsInt2,<span class="at">yaxt=</span><span class="st">"none"</span>)</span>
-<span id="cb74-16"><a href="#cb74-16" aria-hidden="true" tabindex="-1"></a>contrastNames <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"II-I"</span>,<span class="st">"III-I"</span>,<span class="st">"III-II"</span>,<span class="st">"B-A"</span>,<span class="st">"C-A"</span>,<span class="st">"D-A"</span>,<span class="st">"C-B"</span>,<span class="st">"D-B"</span>,<span class="st">"D-C"</span>)</span>
-<span id="cb74-17"><a href="#cb74-17" aria-hidden="true" tabindex="-1"></a><span class="fu">axis</span>(<span class="dv">2</span>,<span class="at">at=</span><span class="fu">c</span>(<span class="fu">length</span>(contrastNames)<span class="sc">:</span><span class="dv">1</span>), <span class="at">labels=</span>contrastNames,<span class="at">las=</span><span class="dv">2</span>)</span></code></pre></div><button title="Kopieer naar klembord" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb78"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb78-1"><a href="#cb78-1" aria-hidden="true" tabindex="-1"></a>contrasts <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
+<span id="cb78-2"><a href="#cb78-2" aria-hidden="true" tabindex="-1"></a>  <span class="st">"poisonII + 1/4*poisonII:treatB + 1/4*poisonII:treatC + 1/4*poisonII:treatD = 0"</span>,</span>
+<span id="cb78-3"><a href="#cb78-3" aria-hidden="true" tabindex="-1"></a>  <span class="st">"poisonIII + 1/4*poisonIII:treatB + 1/4*poisonIII:treatC + 1/4*poisonIII:treatD= 0"</span>,</span>
+<span id="cb78-4"><a href="#cb78-4" aria-hidden="true" tabindex="-1"></a>  <span class="st">"poisonIII + 1/4*poisonIII:treatB + 1/4*poisonIII:treatC + 1/4*poisonIII:treatD - poisonII - 1/4*poisonII:treatB - 1/4*poisonII:treatC - 1/4*poisonII:treatD = 0"</span>,</span>
+<span id="cb78-5"><a href="#cb78-5" aria-hidden="true" tabindex="-1"></a>  <span class="st">"treatB + 1/3*poisonII:treatB + 1/3*poisonIII:treatB = 0"</span>,</span>
+<span id="cb78-6"><a href="#cb78-6" aria-hidden="true" tabindex="-1"></a>  <span class="st">"treatC + 1/3*poisonII:treatC + 1/3*poisonIII:treatC = 0"</span>,</span>
+<span id="cb78-7"><a href="#cb78-7" aria-hidden="true" tabindex="-1"></a>  <span class="st">"treatD + 1/3*poisonII:treatD + 1/3*poisonIII:treatD = 0"</span>,</span>
+<span id="cb78-8"><a href="#cb78-8" aria-hidden="true" tabindex="-1"></a>  <span class="st">"treatC + 1/3*poisonII:treatC + 1/3*poisonIII:treatC - treatB - 1/3*poisonII:treatB - 1/3*poisonIII:treatB = 0"</span>,</span>
+<span id="cb78-9"><a href="#cb78-9" aria-hidden="true" tabindex="-1"></a>  <span class="st">"treatD + 1/3*poisonII:treatD + 1/3*poisonIII:treatD  - treatB - 1/3*poisonII:treatB - 1/3*poisonIII:treatB = 0"</span>,</span>
+<span id="cb78-10"><a href="#cb78-10" aria-hidden="true" tabindex="-1"></a>  <span class="st">"treatD + 1/3*poisonII:treatD + 1/3*poisonIII:treatD  - treatC - 1/3*poisonII:treatC - 1/3*poisonIII:treatC = 0"</span>) </span>
+<span id="cb78-11"><a href="#cb78-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb78-12"><a href="#cb78-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb78-13"><a href="#cb78-13" aria-hidden="true" tabindex="-1"></a>comparisonsInt2 <span class="ot">&lt;-</span> <span class="fu">glht</span>(rats3, <span class="at">linfct =</span> contrasts</span>
+<span id="cb78-14"><a href="#cb78-14" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb78-15"><a href="#cb78-15" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(comparisonsInt2,<span class="at">yaxt=</span><span class="st">"none"</span>)</span>
+<span id="cb78-16"><a href="#cb78-16" aria-hidden="true" tabindex="-1"></a>contrastNames <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"II-I"</span>,<span class="st">"III-I"</span>,<span class="st">"III-II"</span>,<span class="st">"B-A"</span>,<span class="st">"C-A"</span>,<span class="st">"D-A"</span>,<span class="st">"C-B"</span>,<span class="st">"D-B"</span>,<span class="st">"D-C"</span>)</span>
+<span id="cb78-17"><a href="#cb78-17" aria-hidden="true" tabindex="-1"></a><span class="fu">axis</span>(<span class="dv">2</span>,<span class="at">at=</span><span class="fu">c</span>(<span class="fu">length</span>(contrastNames)<span class="sc">:</span><span class="dv">1</span>), <span class="at">labels=</span>contrastNames,<span class="at">las=</span><span class="dv">2</span>)</span></code></pre></div><button title="Kopieer naar klembord" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="10-GeneralLinearModel_files/figure-html/unnamed-chunk-29-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="10-GeneralLinearModel_files/figure-html/unnamed-chunk-30-1.png" class="img-fluid figure-img" width="672"></p>
 </figure>
 </div>
 </div>
@@ -2033,7 +2076,7 @@ H_0:\beta_{III} + \frac{1}{4} \times \beta_{III:B} +  \frac{1}{4} \times\beta_{I
 <p>De geschatte effectgroottes zijn inderdaad exact gelijk als bij het model zonder interactie omdat het experiment gebalanceerd is.</p>
 <p>De standaard errors verschillen wel lichtjes. Dat is het gevolg van de errors die verschillen tussen beiden modellen alsook het aantal vrijheidsgraden van de errors (n-p).</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb75"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb75-1"><a href="#cb75-1" aria-hidden="true" tabindex="-1"></a><span class="fu">data.frame</span>(<span class="at">Additive_coef=</span><span class="fu">summary</span>(comparisons)<span class="sc">$</span>test<span class="sc">$</span>coef,<span class="at">Additive_se=</span><span class="fu">summary</span>(comparisons)<span class="sc">$</span>test<span class="sc">$</span>sigma,<span class="at">Int_coef=</span><span class="fu">summary</span>(comparisonsInt2)<span class="sc">$</span>test<span class="sc">$</span>coef,<span class="at">int_se=</span><span class="fu">summary</span>(comparisonsInt2)<span class="sc">$</span>test<span class="sc">$</span>sigma) <span class="sc">|&gt;</span> <span class="fu">round</span>(<span class="dv">4</span>)</span></code></pre></div><button title="Kopieer naar klembord" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb79"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb79-1"><a href="#cb79-1" aria-hidden="true" tabindex="-1"></a><span class="fu">data.frame</span>(<span class="at">Additive_coef=</span><span class="fu">summary</span>(comparisons)<span class="sc">$</span>test<span class="sc">$</span>coef,<span class="at">Additive_se=</span><span class="fu">summary</span>(comparisons)<span class="sc">$</span>test<span class="sc">$</span>sigma,<span class="at">Int_coef=</span><span class="fu">summary</span>(comparisonsInt2)<span class="sc">$</span>test<span class="sc">$</span>coef,<span class="at">int_se=</span><span class="fu">summary</span>(comparisonsInt2)<span class="sc">$</span>test<span class="sc">$</span>sigma) <span class="sc">|&gt;</span> <span class="fu">round</span>(<span class="dv">4</span>)</span></code></pre></div><button title="Kopieer naar klembord" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>                 Additive_coef Additive_se Int_coef int_se
 poison: II - I          0.0469      0.0174   0.0469 0.0173
@@ -2055,10 +2098,21 @@ treat: D - C           -0.0786      0.0201  -0.0786 0.0200</code></pre>
 <iframe width="560" height="315" src="https://www.youtube.com/embed/95DvzLFe3yk
 " frameborder="0" style="display: block; margin: auto;" allow="autoplay; encrypted-media" allowfullscreen="">
 </iframe>
-<p>Er is een extreem significant effect van het type gif en de behandeling op de snelheid van sterven bij ratten (p &lt;&lt; 0.001).</p>
+<div style="color: red;">
+<p>Er is een extreem significant effect van het gif en de behandeling op de snelheid van sterven bij ratten (beide p &lt;&lt; 0.001).</p>
+</div>
 <p>De interactie tussen gif en behandeling is niet significant (p = 0.387).</p>
-<p>De snelheid van sterven is gemiddeld 0.2h<span class="math inline">\(^{-1}\)</span> en 0.15h<span class="math inline">\(^{-1}\)</span> hoger voor ratten die blootgesteld worden aan gif III dan aan respectievelijk gif I en II (beide p &lt;&lt; 0.001, 95% BI III-I: [0.15, 0.25]h<span class="math inline">\(^{-1}\)</span>, 95% BI III-II: [0.1, 0.2]h<span class="math inline">\(^{-1}\)</span>) De gemiddelde snelheid van sterven was niet significant verschillend tussen ratten die werden blootgesteld aan gif I en gif II (p=0.074).</p>
-<p>De snelheid van sterven is gemiddeld 0.17h<span class="math inline">\(^{-1}\)</span> en 0.14h<span class="math inline">\(^{-1}\)</span> hoger na behandeling A dan na behandeling B en D (p &lt;&lt; 0.001, 95% BI B-A: [-0.22, -0.11]h<span class="math inline">\(^{-1}\)</span>, 95% BI D-A: [-0.19, -0.08]h<span class="math inline">\(^{-1}\)</span>). De snelheid van sterven is gemiddeld 0.11h<span class="math inline">\(^{-1}\)</span> en 0.08h<span class="math inline">\(^{-1}\)</span> hoger na behandeling C dan respectievelijk na behandeling B en D (C-B: p &lt;&lt; 0.001, 95% CI [0.05, 0.17]h<span class="math inline">\(^{-1}\)</span> , D-C: p = 0.003, 95% CI [-0.14, -0.02]h<span class="math inline">\(^{-1}\)</span>). De gemiddelde snelheid van sterven is niet significant verschillend tussen ratten behandeld met behandeling C vs A, en D vs B (p- waarden respectievelijk p = 0.051 en p = 0.61). (Alle p-waarden zijn gecorrigeerd voor multiple testing)</p>
+<div style="color: red;">
+<p>Voor ratten die eenzelfde behandeling kregen, is de snelheid van sterven 0.2h<span class="math inline">\(^{-1}\)</span> en 0.15h<span class="math inline">\(^{-1}\)</span> hoger bij blootstelling aan gif III dan aan respectievelijk gif I en gif II (effecten uitgemiddeld over de vier behandelingen; beide p &lt;&lt; 0.001, 95% BI III-I: [0.15, 0.25]h<span class="math inline">\(^{-1}\)</span>, 95% BI III-II: [0.1, 0.2]h<span class="math inline">\(^{-1}\)</span>). Voor ratten met eenzelfde behandeling is de snelheid van sterven niet significant verschillend tussen gif I en gif II (p = 0.074).</p>
+</div>
+<div style="color: red;">
+<p>Voor ratten die aan eenzelfde gif werden blootgesteld, is de snelheid van sterven 0.17h<span class="math inline">\(^{-1}\)</span> en 0.14h<span class="math inline">\(^{-1}\)</span> hoger na behandeling A dan na respectievelijk behandeling B en D (effecten uitgemiddeld over de drie giffen; p &lt;&lt; 0.001, 95% BI A-B: [0.11, 0.22]h<span class="math inline">\(^{-1}\)</span>, 95% BI A-D: [0.08, 0.19]h<span class="math inline">\(^{-1}\)</span>). Ze is 0.11h<span class="math inline">\(^{-1}\)</span> en 0.08h<span class="math inline">\(^{-1}\)</span> hoger na behandeling C dan na respectievelijk behandeling B en D (C-B: p &lt;&lt; 0.001, 95% BI [0.05, 0.17]h<span class="math inline">\(^{-1}\)</span>, C-D: p = 0.003, 95% BI [0.02, 0.14]h<span class="math inline">\(^{-1}\)</span>). Tussen behandeling C en A, en tussen behandeling D en B, is de snelheid van sterven niet significant verschillend (p-waarden respectievelijk p = 0.051 en p = 0.61).</p>
+</div>
+<p>(Alle p-waarden en BI zijn gecorrigeerd voor multiple testing.)</p>
+<hr>
+<div style="color: red;">
+<p>Merk op dat de conclusie over het effect van het gif en de behandeling (eerste zin van de conclusie sectie) in het model met interactie gebaseerd is op de omnibus testen per factor: twee F-testen die het model met interactie vergelijken met een model met enkel de behandeling (omnibus test voor gif) of met enkel het gif (omnibus test voor behandeling). Wanneer we de niet-significante interactie uit het model weren, baseren we dezelfde conclusie op de F-testen voor gif en behandeling in de type III anova tabel van het additieve model (beide p &lt;&lt; 0.001).</p>
+</div>
 
 
 </section>

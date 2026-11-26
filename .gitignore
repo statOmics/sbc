@@ -1,2 +1,7 @@
 /.quarto/
 **/*.quarto_ipynb
+.DS_Store
+*_cache/
+slides/*_files/
+docs/rmd/*_files/
+Statistiek_2026_2027_files/

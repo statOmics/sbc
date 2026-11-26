@@ -233,11 +233,11 @@
 \newcommand*\listoflistings{\listof{codelisting}{Lijst van listings}}
 \usepackage{amsthm}
 \theoremstyle{definition}
+\newtheorem{example}{Voorbeeld}[chapter]
+\theoremstyle{definition}
 \newtheorem{exercise}{Oefening}[chapter]
 \theoremstyle{definition}
 \newtheorem{definition}{Definitie}[chapter]
-\theoremstyle{definition}
-\newtheorem{example}{Voorbeeld}[chapter]
 \theoremstyle{remark}
 \AtBeginDocument{\renewcommand*{\proofname}{Bewijs}}
 \newtheorem*{remark}{Opmerking}
@@ -268,7 +268,7 @@
 
 \title{Cursus Statistiek 2026-2027}
 \author{Lieven Clement}
-\date{2026-11-12}
+\date{2026-11-26}
 \begin{document}
 \frontmatter
 \maketitle
@@ -18920,8 +18920,8 @@ aan de hand van de prostaatkanker dataset.
 
 \subsection{Prostaatkanker dataset}\label{sec-prostate}
 
-Stamey et al., 1989, bestudeerden het niveau van het prostaat specific
-antigen (PSA) en een aantal klinische metingen bij 97 mannen waarvan de
+Stamey et al., 1989, bestudeerden het niveau van het prostaatspecifiek
+antigeen (PSA) en een aantal klinische metingen bij 97 mannen waarvan de
 prostaat werd verwijderd. Het doel van de studie is om de associatie van
 de PSA te bestuderen in functie van het tumorvolume (lcavol), het
 gewicht van de prostaat (lweight), leeftijd (age), de goedaardige
@@ -18929,11 +18929,11 @@ prostaathypertrofie hoeveelheid (lbph), een indicator voor de aantasting
 van de zaadblaasjes (svi), capsulaire penetratie (lcp), Gleason score
 (gleason) die de graad van kwaadaardigheid van de kanker weergeeft (hoe
 hoger de score hoe minder de kankercellen op normaal prostaatweefsel
-lijken), en, het precentage gleason score 4/5 (pgg45), die de proportie
+lijken), en, het percentage Gleason score 4/5 (pgg45), die de proportie
 aangeeft van de tumor die ingenomen wordt door kankerweefsel van een
 hoge graad. De onderzoekers die de dataset verspreidden hebben het
-tumorvolume, het gewicht, de goedaardige prostraat hypertrofie
-hoeveelheid en de capsulaire penetratie reeds log-getransformeerd.
+tumorvolume, het gewicht, de goedaardige prostaathypertrofie hoeveelheid
+en de capsulaire penetratie reeds log-getransformeerd.
 
 \begin{Shaded}
 \begin{Highlighting}[]
@@ -19054,7 +19054,7 @@ regressiemodel dan toe om:
 \end{enumerate}
 
 \[
-E[Y\vert X_1=x_1, \ldots X_{p-1}=x_{p-1}]=\hat{\beta}_0+\hat{\beta}_1x_1+...+\hat{\beta}_{p-1}x_{p-1}
+\textcolor{red}{\hat E}[Y\vert X_1=x_1, \ldots, X_{p-1}=x_{p-1}]=\hat{\beta}_0+\hat{\beta}_1x_1+...+\hat{\beta}_{p-1}x_{p-1}
 \]
 
 \begin{enumerate}
@@ -19064,8 +19064,9 @@ E[Y\vert X_1=x_1, \ldots X_{p-1}=x_{p-1}]=\hat{\beta}_0+\hat{\beta}_1x_1+...+\ha
 \item
   na te gaan in welke mate de gemiddelde uitkomst verschilt tussen 2
   groepen subjecten met \(\delta\) eenheden verschil in een verklarende
-  variabele \(X_j\) met \(j=1,\ldots,p\), maar met dezelfde waarden voor
-  alle andere variabelen \(\{X_k,k=1,...,p,k\ne j\}\). Namelijk:
+  variabele \(X_j\) met \(j=1,\ldots,\textcolor{red}{p-1}\), maar met
+  dezelfde waarden voor alle andere variabelen
+  \(\{X_k,k=1,\ldots,\textcolor{red}{p-1},k\ne j\}\). Namelijk:
 \end{enumerate}
 
 \[
@@ -19161,25 +19162,24 @@ F-statistic: 51.99 on 3 and 93 DF,  p-value: < 2.2e-16
 \end{verbatim}
 
 De parameter bij lcavol geeft nu aan dat patiënten met een tumorvolume
-dat 1\% hoger ligt, maar eenzelfde prostaat gewicht en svi status
-hebben, een prostaat antigeen concentratie zullen hebben dat gemiddeld
-slechts 0.55\% hoger ligt. De reden dat we eerder een verschil van meer
-dan 0.7\% vonden, kan worden verklaard doordat patiënten met een
-verschil in tumorvolume vaak ook verschillen in prostaat gewicht en svi
-status.
+dat 1\% hoger ligt, maar eenzelfde prostaatgewicht en svi status hebben,
+een prostaat antigeen concentratie zullen hebben dat gemiddeld slechts
+0.55\% hoger ligt. De reden dat we eerder een verschil van meer dan
+0.7\% vonden, kan worden verklaard doordat patiënten met een verschil in
+tumorvolume vaak ook verschillen in prostaatgewicht en svi status.
 
 De parameter voor svi kunnen we als volgt interpreteren: de prostaat
 antigeen concentratie ligt gemiddeld een factor exp(0.666)=1.95 hoger
 voor patiënten met invasie van de zaadblaasjes dan voor patiënten zonder
-invasie van de zaadblaasjes na correctie voor het prostaat gewicht en
-het tumorvolume. De introductie van de factor svi in het additieve model
+invasie van de zaadblaasjes na correctie voor het prostaatgewicht en het
+tumorvolume. De introductie van de factor svi in het additieve model
 zorgt ervoor dat we twee regressievlakken bekomen die evenwijdig zijn
 maar een verschillend intercept hebben (zie Figuur
 \ref{fig-prosAdditiveFit}).
 
 De \(R^2\)-waarde in bovenstaande analyse bedraagt 62.6\% en geeft aan
 62.6\% in de variabiliteit van het log-PSA verklaard kan worden d.m.v.
-het tumorvolume, het prostaat gewicht en de status van de zaadblaasjes.
+het tumorvolume, het prostaatgewicht en de status van de zaadblaasjes.
 
 \begin{figure}
 
@@ -19201,10 +19201,14 @@ patiënten zonder (blauw) en met invasie van de zaadblaasjes (oranje).}
 \section{Besluitvorming in
 regressiemodellen}\label{besluitvorming-in-regressiemodellen}
 
-Als de gegevens representatief zijn voor de populatie kan men in de
-meervoudige lineaire regressiecontext eveneens aantonen dat de kleinste
-kwadraten schatters voor het intercept en de hellingen onvertekend zijn,
-m.a.w
+\begingroup\color{red}
+
+Als de gegevens representatief zijn voor de populatie en het model
+correct is (lineariteit) kan men in de meervoudige lineaire
+regressiecontext eveneens aantonen dat de kleinste kwadraten schatters
+voor het intercept en de hellingen onvertekend zijn, m.a.w
+
+\endgroup
 
 \[E[\hat \beta_j]=\beta_j,\quad j=0,\ldots,p-1.\]
 
@@ -19473,19 +19477,27 @@ variabele}\label{interactie-tussen-continue-variabele-en-factor-variabele}
 We breiden het meervoudig lineaire regressie model nu uit door
 toevoeging van interactie-termen.
 
+\begingroup\color{red}
+
 Het model in de vorige secties werd een additief model genoemd omdat de
-bijdrage van het kanker volume in lpsa niet afhangt van de hoogte van
-het prostaat gewicht en de status van de zaadblaasjes. De helling voor
-lcavol hangt m.a.w. niet af van de hoogte van het log prostaat gewicht
-en de status van de zaadblaasjes.
+associatie tussen het tumorvolume (lcavol) en lpsa niet afhangt van het
+prostaatgewicht (lweight) en de status van de zaadblaasjes (svi). De
+helling voor lcavol hangt m.a.w. niet af van het log-prostaatgewicht en
+de status van de zaadblaasjes.
+
+\endgroup
 
 \[
 \beta_0 + \beta_v (x_{v}+\delta_v) + \beta_w x_{w} +\beta_s x_{s} - \beta_0 - \beta_v x_{v} - \beta_w x_{w} -\beta_s x_s = \beta_v \delta_v
 \]
 
-De svi status en de hoogte van het log-prostaatgewicht (\(x_w\)) heeft
-geen invloed op de bijdrage van het log-tumorvolume (\(x_v\)) in de
-gemiddelde log-prostaat antigeen concentratie en vice versa.
+\begingroup\color{red}
+
+De associatie tussen het log-tumorvolume (\(x_v\)) en de gemiddelde
+log-prostaat antigeen concentratie hangt niet af van de svi status en
+het log-prostaatgewicht (\(x_w\)), en vice versa.
+
+\endgroup
 
 Het zou nu echter kunnen zijn dat de associatie tussen lpsa en lcavol,
 en tussen lpsa en log-prostaatgewicht wel afhangt van de status van de
@@ -19549,12 +19561,17 @@ Multiple R-squared:  0.6367,    Adjusted R-squared:  0.6167
 F-statistic: 31.89 on 5 and 91 DF,  p-value: < 2.2e-16
 \end{verbatim}
 
-Het effect van lcavol op lpsa en het effect van lweight op lpsa zal nu
-afhangen van de waarde voor svi. \(X_s\) is echter een dummy variabele
-die twee waarden aan kan nemen, \(X_s=0\) als de zaadblaasjes niet
-aangetast zijn en \(X_s=1\) als er invasie is van de zaadblaasjes.
-Gezien \(X_S\) een dummy variabele is bekomen we nu twee verschillende
-regressievlakken:
+\begingroup\color{red}
+
+De associatie tussen lcavol en lpsa en tussen lweight en lpsa kan nu
+afhangen van de waarde voor svi.
+
+\endgroup
+
+\(X_s\) is echter een dummy variabele die twee waarden aan kan nemen,
+\(X_s=0\) als de zaadblaasjes niet aangetast zijn en \(X_s=1\) als er
+invasie is van de zaadblaasjes. Gezien \(X_s\) een dummy variabele is
+bekomen we nu twee verschillende regressievlakken:
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
@@ -19619,13 +19636,17 @@ dat beide interactie-termen opnieuw niet significant.
 \subsection{Interactie tussen twee continue
 variabelen}\label{sec-intCont}
 
+\begingroup\color{red}
+
 Het zou ook kunnen dat de associatie tussen lpsa en lcavol afhangt van
 het prostaatgewicht. De gemiddelde toename in lpsa tussen patiënten die
 één eenheid van log-tumorvolume verschillen zou bijvoorbeeld lager
 kunnen zijn voor patiënten met een hoog prostaatgewicht dan bij
-patiënten met een laag prostaatgewicht. Het effect van het tumorvolume
-op de prostaat antigeen concentratie hangt in dit geval af van het
-prostaatgewicht.
+patiënten met een laag prostaatgewicht. De associatie tussen het
+tumorvolume en de prostaat antigeen concentratie hangt in dit geval af
+van het prostaatgewicht.
+
+\endgroup
 
 Om een dergelijke \textit{interactie} of \textit{effectmodificatie}
 tussen 2 variabelen \(X_v\) en \(X_w\) statistisch te modelleren, kan
@@ -19648,8 +19669,8 @@ E(Y|X_v=x_v+1,X_w=x_w,X_s=x_s) − E(Y|X_v=x_v,X_w=x_w,X_s=x_s) \\
 
 wanneer het log-prostaatgewicht \(X_w=c\) en de \(X_s=x_s\) status
 ongewijzigd blijven. Merk op dat het `effect' van een wijzing in het
-tumorvolume bij constant log-prostaat gewicht nu inderdaad afhankelijk
-is van de hoogte van het log-prostaatgewicht \(x_w\).
+tumorvolume bij constant log-prostaatgewicht nu inderdaad afhankelijk is
+van de hoogte van het log-prostaatgewicht \(x_w\).
 
 We schatten nu opnieuw de parameters van het model in R.
 
@@ -19691,7 +19712,7 @@ log-prostaatgewicht. Dat betekent dat de gemiddelde toename in lpsa
 tussen patiënten met een verschil in het log-tumorvolume maar met
 eenzelfde prostaatgewicht afhankelijk zal zijn van het prostaatgewicht.
 In het bijzonder suggereert de output dat patiënten die 1\% verschillen
-in het tumorvolume maar hetzelfde log prostaat gewicht hebben gemiddeld
+in het tumorvolume maar hetzelfde log-prostaatgewicht hebben gemiddeld
 (\(1.005-0.125 \times x_w\))\% verschillen in prostaat antigeen
 concentratie (interpretatie volgt uit log transformatie van de response
 en tumorvolume). Patiënten die 1\% verschillen in tumorvolume en die een
@@ -19735,12 +19756,22 @@ regressievlak.}
 \end{figure}%
 
 Merk op, dat het interactie effect dat geobserveerd wordt in de
-steekproef echter statistisch niet significant is (p=0.4). Gezien de
-hoofdeffecten die betrokken zijn in een interactie term niet los van
-elkaar kunnen worden geïnterpreteerd is de conventie om een
-interactieterm uit het model te verwijderen wanneer die niet significant
-is. Na verwijdering van de niet-significante interactieterm kunnen de
-hoofdeffecten worden geïnterpreteerd.
+steekproef echter statistisch niet significant is (p=0.4).
+
+\begingroup\color{red}
+
+Gezien de hoofdeffecten die betrokken zijn in een interactieterm niet
+los van elkaar kunnen worden geïnterpreteerd, is het een veelgebruikte
+conventie om een niet-significante interactieterm uit het model te
+verwijderen. Na verwijdering van de niet-significante interactieterm
+kunnen de hoofdeffecten worden geïnterpreteerd. Een alternatief is om de
+interactie in het model te laten en de associatie met een predictor te
+rapporteren bij representatieve waarden van de andere predictor (bv.
+\(\beta_v + \beta_{vw}\bar x_w\) bij het gemiddelde
+log-prostaatgewicht), of, bij twee factoren, uitgemiddeld over de
+niveaus van de andere factor (zie factoriële proeven).
+
+\endgroup
 
 \section{ANOVA Tabel}\label{anova-tabel-2}
 
@@ -19765,7 +19796,7 @@ voorheen.
 \]
 
 Beschouw nu een meervoudig lineair regressiemodel met \(p-1\)
-regressoren. Dan geldt de volgende decompositie van de totale
+predictoren. Dan geldt de volgende decompositie van de totale
 kwadratensom,
 
 \[
@@ -19793,7 +19824,7 @@ Voor de vrijheidsgraden en de gemiddelde kwadratensommen geldt:
 \item
   SSE heeft \(n-p\) vrijheidsgraden en \(\text{MSE}=\text{SSE}/(n-p)\)
   is een schatter voor de residuele variantie van \(Y\) gegeven de
-  regressoren (i.e.~een schatter voor de residuele variantie
+  predictoren (i.e.~een schatter voor de residuele variantie
   \(\sigma^2\) van de foutterm \(\epsilon\)).
 \item
   SSR heeft \(p-1\) vrijheidsgraden en \(\text{MSR}=\text{SSR}/(p-1)\)
@@ -19864,10 +19895,10 @@ predictoren een sterk significante associatie vertonen.
 
 \subsection{Extra Kwadratensommen}\label{extra-kwadratensommen}
 
-We kunnen een stap verder gaan en voor iedere individuele regressor een
+We kunnen een stap verder gaan en voor iedere individuele predictor een
 kwadratensom definiëren. Er zijn echter verschillende mogelijkheden.
 
-Beschouw de volgende twee regressiemodellen voor regressoren \(x_1\) en
+Beschouw de volgende twee regressiemodellen voor predictoren \(x_1\) en
 \(x_2\):
 
 \[
@@ -19919,8 +19950,8 @@ gezien de decomposities van de totale kwadratensommen.
 
 De extra kwadratensom \(\text{SSR}_{2\mid 1}\) kan eenvoudig
 geïnterpreteerd worden als de extra variantie van de uitkomst die
-verklaard kan worden door regressor \(x_2\) toe te voegen aan een model
-waarin regressor \(x_1\) reeds aanwezig is.
+verklaard kan worden door predictor \(x_2\) toe te voegen aan een model
+waarin predictor \(x_1\) reeds aanwezig is.
 
 Met dit nieuw soort kwadratensom kunnen we voor het model met twee
 predictoren schrijven
@@ -19945,7 +19976,7 @@ Y_i = \beta_0 + \beta_1 x_{i1} + \cdots + \beta_{s} x_{is} + \epsilon_i
 met \(\epsilon_i\text{ iid }N(0,\sigma_1^{2})\), en (\(s< q\leq p-1\))
 
 \[
-Y_i = \beta_0 + \beta_1 x_{i1} + \cdots + \beta_{s} x_{is} + \beta_{s+1} x_{is+1} + \cdots \beta_{q}x_{iq}+ \epsilon_i
+Y_i = \beta_0 + \beta_1 x_{i1} + \cdots + \beta_{s} x_{is} + \beta_{s+1} \textcolor{red}{x_{i,s+1}} + \cdots \textcolor{red}{+} \beta_{q}x_{iq}+ \epsilon_i
 \]
 
 met \(\epsilon_i\text{ iid } N(0,\sigma_2^{2})\).
@@ -19975,8 +20006,8 @@ gegeven aan de notatie
 
 \subsection{Type I Kwadratensommen}\label{type-i-kwadratensommen}
 
-Stel dat \(p-1\) regressoren beschouwd worden, en beschouw een sequentie
-van modellen (\(s=2,\ldots, p-1\))
+Stel dat \(p-1\) predictoren beschouwd worden, en beschouw een sequentie
+van modellen (\(\textcolor{red}{s=1},\ldots, p-1\))
 
 \[
 Y_i = \beta_0 + \sum_{j=1}^{s} \beta_j x_{ij} + \epsilon_i
@@ -19985,9 +20016,10 @@ Y_i = \beta_0 + \sum_{j=1}^{s} \beta_j x_{ij} + \epsilon_i
 met \(\epsilon_i\text{ iid } N(0,\sigma^{2})\). De overeenkomstige
 kwadratensommen worden genoteerd als \(\text{SSR}_{s}\) en
 \(\text{SSE}_{s}\). De modelsequentie geeft ook aanleiding tot extra
-kwadratensommen \(\text{SSR}_{s\mid 1,\ldots, s-1}\). Deze laatste
-kwadratensom wordt een type I kwadratensom genoemd. Merk op dat deze
-afhangt van de volgorde (nummering) van regressoren.
+kwadratensommen \(\text{SSR}_{s\mid 1,\ldots, s-1}\)
+\(\textcolor{red}{(s=2,\ldots,p-1)}\). Deze laatste kwadratensom wordt
+een type I kwadratensom genoemd. Merk op dat deze afhangt van de
+volgorde (nummering) van predictoren.
 
 Er kan aangetoond worden dat voor Model met \(s=p-1\) geldt
 
@@ -19996,38 +20028,39 @@ Er kan aangetoond worden dat voor Model met \(s=p-1\) geldt
 \]
 
 met \(\text{SSE}\) de residuele kwadratensom van het model met alle
-\(p-1\) regressoren en
+\(p-1\) predictoren en
 
 \[
   \text{SSR}_1 + \text{SSR}_{2\mid 1} + \text{SSR}_{3\mid 1,2} + \cdots + \text{SSR}_{p-1\mid 1,\ldots, p-2} = \text{SSR}
 \]
 
 met \(\text{SSR}\) de kwadratensom van de regressie van het model met
-alle \(p-1\) regressoren.
+alle \(p-1\) predictoren.
 
 De interpretatie van iedere individuele SSR term werd eerder gegeven,
 maar het is belangrijk om op te merken dat de interpretatie van iedere
-term afhangt van de volgorde van de regressoren in de sequentie van
+term afhangt van de volgorde van de predictoren in de sequentie van
 regressiemodellen.
 
 Dus de type I kwadratensommen laten een decompositie van SSTot toe, maar
-de SSR-termen hangen af van de volgorde waarin de regressoren in het
+de SSR-termen hangen af van de volgorde waarin de predictoren in het
 regressiemodel voorkomen.
 
-Iedere type I SSR heeft betrekking op het effect van 1 regressor en
+Iedere type I SSR heeft betrekking op het effect van 1 predictor en
 heeft dus 1 vrijheidsgraad. Voor iedere type I SSR term kan een
 gemiddelde kwadratensom gedefinieerd worden als
 \(\text{MSR}_{j\mid 1,\ldots, j-1}=\text{SSR}_{j\mid 1,\ldots, j-1}/1\).
 De teststatistiek \(F=\text{MSR}_{j\mid 1,\ldots, j-1}/\text{MSE}\) is
-onder \(H_0:\beta_j=0\) met \(s=j\) verdeeld als \(F_{1;n-p}\).
+onder \(H_0:\beta_j=0\) in het model met \(s=j\) predictoren verdeeld
+als \(F_{1;n-p}\).
 
 Deze kwadratensommen worden standaard weergegeven door de anova functie
 in R.
 
 \subsection{Type III Kwadratensommen}\label{type-iii-kwadratensommen}
 
-Beschouw opnieuw het regressiemodel met \(p-1\) regressoren. De type III
-kwadratensom van regressor \(x_j\) wordt gegeven door de extra
+Beschouw opnieuw het regressiemodel met \(p-1\) predictoren. De type III
+kwadratensom van predictor \(x_j\) wordt gegeven door de extra
 kwadratensom
 
 \[
@@ -20038,16 +20071,16 @@ kwadratensom
 \tightlist
 \item
   \(\text{SSE}_2\) de residuele kwadratensom van regressiemodel met alle
-  \(p-1\) regressoren.
+  \(p-1\) predictoren.
 \item
   \(\text{SSE}_1\) de residuele kwadratensom van regressiemodel met alle
-  \(p-1\) regressoren, uitgezonderd regressor \(x_j\).
+  \(p-1\) predictoren, uitgezonderd predictor \(x_j\).
 \end{itemize}
 
 De type III kwadratensom
 \(\text{SSR}_{j \mid 1,\ldots, j-1,j+1,\ldots, p-1}\) kwantificeert dus
-het aandeel van de totale variantie van de uitkomst dat door regressor
-\(x_j\) verklaard wordt en dat niet door de andere \(p-2\) regressoren
+het aandeel van de totale variantie van de uitkomst dat door predictor
+\(x_j\) verklaard wordt en dat niet door de andere \(p-2\) predictoren
 verklaard wordt.
 
 De type III kwadratensom heeft ook 1 vrijheidsgraad omdat het om 1
@@ -20063,7 +20096,7 @@ De teststatistiek
 F=\text{MSR}_{j \mid 1,\ldots, j-1,j+1,\ldots, p-1}/\text{MSE}
 \]
 
-is onder \(H_0:\beta_j=0\) verdeeld as \(F_{1;n-p}\).
+is onder \(H_0:\beta_j=0\) verdeeld als \(F_{1;n-p}\).
 
 Deze kwadratensommen kunnen worden verkregen d.m.v. de Anova functie van
 het car package. In de Anova functie wordt hiervoor het argument
@@ -20485,9 +20518,9 @@ lcavol:lweight interactie voor de prostaatkanker studie.
 \FunctionTok{par}\NormalTok{(}\AttributeTok{mfrow=}\FunctionTok{c}\NormalTok{(}\DecValTok{2}\NormalTok{,}\DecValTok{2}\NormalTok{))}
 \FunctionTok{plot}\NormalTok{(lmVWS,}\AttributeTok{which=}\DecValTok{5}\NormalTok{)}
 \FunctionTok{plot}\NormalTok{(lmVWS\_IntVW,}\AttributeTok{which=}\DecValTok{5}\NormalTok{)}
-\FunctionTok{plot}\NormalTok{(}\FunctionTok{cooks.distance}\NormalTok{(lmVWS),}\AttributeTok{type=}\StringTok{"h"}\NormalTok{,}\AttributeTok{ylim=}\FunctionTok{c}\NormalTok{(}\DecValTok{0}\NormalTok{,}\DecValTok{1}\NormalTok{),}\AttributeTok{main=}\StringTok{"Additive model"}\NormalTok{)}
+\FunctionTok{plot}\NormalTok{(}\FunctionTok{cooks.distance}\NormalTok{(lmVWS),}\AttributeTok{type=}\StringTok{"h"}\NormalTok{,}\AttributeTok{ylim=}\FunctionTok{c}\NormalTok{(}\DecValTok{0}\NormalTok{,}\DecValTok{1}\NormalTok{),}\AttributeTok{main=}\StringTok{"Additief model"}\NormalTok{)}
 \FunctionTok{abline}\NormalTok{(}\AttributeTok{h=}\FunctionTok{qf}\NormalTok{(}\FloatTok{0.5}\NormalTok{,}\FunctionTok{length}\NormalTok{(lmVWS}\SpecialCharTok{$}\NormalTok{coef),}\FunctionTok{nrow}\NormalTok{(prostate)}\SpecialCharTok{{-}}\FunctionTok{length}\NormalTok{(lmVWS}\SpecialCharTok{$}\NormalTok{coef)),}\AttributeTok{lty=}\DecValTok{2}\NormalTok{)}
-\FunctionTok{plot}\NormalTok{(}\FunctionTok{cooks.distance}\NormalTok{(lmVWS\_IntVW),}\AttributeTok{type=}\StringTok{"h"}\NormalTok{,}\AttributeTok{ylim=}\FunctionTok{c}\NormalTok{(}\DecValTok{0}\NormalTok{,}\DecValTok{1}\NormalTok{), }\AttributeTok{main=}\StringTok{"Model with lcavol:lweight interaction"}\NormalTok{)}
+\FunctionTok{plot}\NormalTok{(}\FunctionTok{cooks.distance}\NormalTok{(lmVWS\_IntVW),}\AttributeTok{type=}\StringTok{"h"}\NormalTok{,}\AttributeTok{ylim=}\FunctionTok{c}\NormalTok{(}\DecValTok{0}\NormalTok{,}\DecValTok{1}\NormalTok{), }\AttributeTok{main=}\StringTok{"Model met lcavol:lweight interactie"}\NormalTok{)}
 \FunctionTok{abline}\NormalTok{(}\AttributeTok{h=}\FunctionTok{qf}\NormalTok{(}\FloatTok{0.5}\NormalTok{,}\FunctionTok{length}\NormalTok{(lmVWS\_IntVW}\SpecialCharTok{$}\NormalTok{coef),}\FunctionTok{nrow}\NormalTok{(prostate)}\SpecialCharTok{{-}}\FunctionTok{length}\NormalTok{(lmVWS\_IntVW}\SpecialCharTok{$}\NormalTok{coef)),}\AttributeTok{lty=}\DecValTok{2}\NormalTok{)}
 \end{Highlighting}
 \end{Shaded}
@@ -20614,7 +20647,7 @@ prostaat van een man heeft gewoonlijk een gewicht van 20-30 gram en het
 kan vergroten tot 50-100 gram. Een prostaatgewicht van meer dan 400 gram
 komt dus niet voor. De auteurs die de dataset uit de originele
 publicatie hebben opgenomen in een handboek, hebben gerapporteerd dat ze
-een tikfout hebben gemaakt en ze hebben het extreme prostaat gewicht
+een tikfout hebben gemaakt en ze hebben het extreme prostaatgewicht
 later gecorrigeerd naar 49.25 gram, het gewicht dat in de originele
 publicatie werd gerapporteerd.
 
@@ -20642,7 +20675,7 @@ het geschatte regressiemodel.
 \item
   Stel dat de onderzoekers de associatie tussen de leeftijd en de
   bloeddruk wensen te bestuderen bij Amerikaanse kinderen. Mogelijks is
-  die associatie anders is bij jongens en meisjes.
+  die associatie anders bij jongens dan bij meisjes.
 \item
   De onderzoekers wensen de volgende onderzoeksvragen te beantwoorden:
 
@@ -20654,16 +20687,20 @@ het geschatte regressiemodel.
     Is er een associatie tussen leeftijd en de bloeddruk bij jongens?
   \item
     Is de associatie tussen leeftijd en de bloeddruk verschillend bij
-    jongens dan bij meisjes?
+    jongens en meisjes?
   \end{itemize}
 \end{itemize}
 
 \subsection{Model}\label{model-3}
 
+\begingroup\color{red}
+
 We fitten een model op basis van de gemiddelde systolische bloeddruk
-(\texttt{BPSysAve}) in functie van de leeftijd, geslacht en een
-interactie tussen leeftijd en geslacht voor volwassen blanke subjecten
-uit de NHANES studie.
+(\texttt{BPSysAve}) in functie van de leeftijd (in maanden), het
+geslacht en een interactie tussen leeftijd en geslacht voor kinderen
+tussen 6 en 18 jaar uit de NHANES studie.
+
+\endgroup
 
 \begin{Shaded}
 \begin{Highlighting}[]
@@ -20704,7 +20741,7 @@ uit de NHANES studie.
   \item
     Aanname van gelijkheid van variantie lijkt voldaan
   \item
-    Lichte afwijkeingen van normaliteit: indicatie voor lichtjes scheve
+    Lichte afwijkingen van normaliteit: indicatie voor lichtjes scheve
     verdeling met staart naar rechts.
   \item
     Grote dataset (n = 703) we kunnen steunen op de CLT
@@ -20742,7 +20779,7 @@ Multiple R-squared:  0.1939,    Adjusted R-squared:  0.1904
 F-statistic: 56.04 on 3 and 699 DF,  p-value: < 2.2e-16
 \end{verbatim}
 
-De onderzoeksvragen vertalen zich in de volgende nullhypotheses:
+De onderzoeksvragen vertalen zich in de volgende nulhypotheses:
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
@@ -20772,7 +20809,7 @@ H_0: \beta_\text{AgeMonths} + \beta_\text{AgeMonths:Gendermale} = 0 \text{ vs } 
 \setcounter{enumi}{2}
 \tightlist
 \item
-  Is de Associatie tussen bloeddruk en leeftijd verschillend bij jongens
+  Is de associatie tussen bloeddruk en leeftijd verschillend bij jongens
   en meisjes?
 \end{enumerate}
 
@@ -20782,7 +20819,7 @@ H_0: \beta_\text{AgeMonths} + \beta_\text{AgeMonths:Gendermale} = 0 \text{ vs } 
 \begin{itemize}
 \tightlist
 \item
-  We kunnen onderzoeksvraag 1 en 3 onmiddelijk toetsen o.b.v. de model
+  We kunnen onderzoeksvraag 1 en 3 onmiddellijk toetsen o.b.v. de model
   output.
 \item
   Onderzoeksvraag 2 is echter een lineaire combinatie van twee
@@ -20792,18 +20829,18 @@ H_0: \beta_\text{AgeMonths} + \beta_\text{AgeMonths:Gendermale} = 0 \text{ vs } 
   om de associaties te bestuderen.
 \end{itemize}
 
-We kunnen opnieuw gebruik maken van een Anova approach.
+We kunnen opnieuw gebruik maken van een ANOVA-aanpak.
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
 \tightlist
 \item
-  We toetsen eerste de omnibus hypothese dat er geen associatie is
-  tussen leeftijd en de bloeddruk.
+  We toetsen eerst de omnibus hypothese dat er geen associatie is tussen
+  leeftijd en de bloeddruk.
 \end{enumerate}
 
 \[
-H_0: \beta_\text{AgeMonths} = \beta_\text{AgeMonths} + \beta_\text{Age:Gendermale} = \beta_\text{Age:Gendermale} = 0
+H_0: \beta_\text{AgeMonths} = \beta_\text{AgeMonths} + \textcolor{red}{\beta_\text{AgeMonths:Gendermale}} = \textcolor{red}{\beta_\text{AgeMonths:Gendermale}} = 0
 \]
 
 \begin{itemize}
@@ -20813,7 +20850,7 @@ H_0: \beta_\text{AgeMonths} = \beta_\text{AgeMonths} + \beta_\text{Age:Gendermal
 \end{itemize}
 
 \[
-H_0: \beta_\text{AgeMonths} = \beta_\text{Age:Gendermale} = 0
+H_0: \beta_\text{AgeMonths} = \textcolor{red}{\beta_\text{AgeMonths:Gendermale}} = 0
 \]
 
 \begin{itemize}
@@ -20913,24 +20950,44 @@ AgeMonths:Gendermale == 0             0.09294  0.04783 0.13805
 
 Merk op dat de glht functie ons toelaat om de contrasten te definiëren
 door de nulhypotheses expliciet te formuleren in een karaktervector
-waarbij gebruik wordt gemaakt van de naam van de pararameters in het
+waarbij gebruik wordt gemaakt van de naam van de parameters in het
 model.
 
 \subsubsection{Conclusie}\label{conclusie-2}
 
 We kunnen besluiten dat er een extreem significante associatie is tussen
-leeftijd en de bloeddruk (p \textless\textless{} 0.001). De bloeddruk
-bij twee meisjes die in leeftijd verschillen is gemiddeld 0.06 mm Hg
-hoger per maand leeftijdsverschil bij het oudere meisje (p
-\textless\textless{} 0.001, 95\% BI {[}0.03, 0.09{]}. De bloeddruk bij
-jongens die in leeftijd verschillen is gemiddeld 0.15 mm Hg hoger per
-maand leeftijdsverschil bij de oudere jongen. (p \textless\textless{}
-0.001, 95\% BI {[}0.12, 0.18{]}. Het gemiddelde bloeddrukverschil tussen
-personen in leeftijd verschillen is gemiddeld 0.09 mm Hg/maand hoger bij
-jongens dan meisjes (p \textless\textless{} 0.001, 95\% BI {[}0.05,
-0.14{]}).
+leeftijd en de bloeddruk (p \textless\textless{} 0.001).
+
+\begingroup\color{red}
+
+De bloeddruk bij twee meisjes die in leeftijd verschillen is gemiddeld
+0.06 mm Hg hoger per maand leeftijdsverschil bij het oudere meisje (p
+\textless{} 0.001, 95\% BI {[}0.03, 0.09{]}).
+
+\endgroup
+
+De bloeddruk bij twee jongens die in leeftijd verschillen is gemiddeld
+0.15 mm Hg hoger per maand leeftijdsverschil bij de oudere jongen (p
+\textless\textless{} 0.001, 95\% BI {[}0.12, 0.18{]}).
+
+\begingroup\color{red}
+
+Het gemiddelde bloeddrukverschil tussen kinderen die in leeftijd
+verschillen is gemiddeld 0.09 mm Hg/maand groter bij jongens dan bij
+meisjes (p \textless\textless{} 0.001, 95\% BI {[}0.05, 0.14{]}).
+
+\endgroup
 
 \section{Factoriële proeven}\label{factoriuxeble-proeven}
+
+Link naar webpage/script die wordt gebruik in de kennisclips:
+
+\begin{itemize}
+\tightlist
+\item
+  \href{https://statomics.github.io/sbc/rmd/10-SpecificDesigns.html}{script
+  Hoofdstuk 10: Factoriële Proeven}
+\end{itemize}
 
 \subsection{Introductie}\label{introductie}
 
@@ -21475,6 +21532,80 @@ Het zelfde geldt wanneer we het effect van de behandeling bestuderen:
   D-C: \(H_0: \beta_{D}+\beta_{III:D}-\beta_{C}-\beta_{III:C}=0\)
 \end{itemize}
 
+\begingroup\color{red}
+
+In het model met interactie betekent ``geen effect van het gif'' dat het
+gif bij geen enkele behandeling een effect heeft op de snelheid van
+sterven. Vooraleer we de contrasten afzonderlijk bekijken, kunnen we dit
+per factor nagaan met een omnibus test:
+
+\begin{itemize}
+\tightlist
+\item
+  Gif:
+  \(H_0: \beta_{II}=\beta_{III}=\beta_{II:B}=\beta_{II:C}=\beta_{II:D}=\beta_{III:B}=\beta_{III:C}=\beta_{III:D}=0\)
+  vs \(H_1\): minstens één van deze parameters is verschillend van 0.
+\item
+  Behandeling:
+  \(H_0: \beta_{B}=\beta_{C}=\beta_{D}=\beta_{II:B}=\beta_{II:C}=\beta_{II:D}=\beta_{III:B}=\beta_{III:C}=\beta_{III:D}=0\)
+  vs \(H_1\): minstens één van deze parameters is verschillend van 0.
+\end{itemize}
+
+We toetsen dit met een F-test op basis van de extra kwadratensom door
+het model met interactie te vergelijken met het model zonder de
+betreffende factor (en zonder de interactie).
+
+\endgroup
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{ratsTreat }\OtherTok{\textless{}{-}} \FunctionTok{lm}\NormalTok{(}\DecValTok{1}\SpecialCharTok{/}\NormalTok{time }\SpecialCharTok{\textasciitilde{}}\NormalTok{ treat, rats)   }\CommentTok{\# model zonder gif}
+\NormalTok{ratsPoison }\OtherTok{\textless{}{-}} \FunctionTok{lm}\NormalTok{(}\DecValTok{1}\SpecialCharTok{/}\NormalTok{time }\SpecialCharTok{\textasciitilde{}}\NormalTok{ poison, rats) }\CommentTok{\# model zonder behandeling}
+\FunctionTok{anova}\NormalTok{(ratsTreat, rats3)  }\CommentTok{\# omnibus test voor gif}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+Analysis of Variance Table
+
+Model 1: 1/time ~ treat
+Model 2: 1/time ~ poison * treat
+  Res.Df     RSS Df Sum of Sq      F    Pr(>F)    
+1     44 0.45091                                  
+2     36 0.08643  8   0.36448 18.977 8.899e-11 ***
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{anova}\NormalTok{(ratsPoison, rats3) }\CommentTok{\# omnibus test voor behandeling}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+Analysis of Variance Table
+
+Model 1: 1/time ~ poison
+Model 2: 1/time ~ poison * treat
+  Res.Df      RSS Df Sum of Sq      F    Pr(>F)    
+1     45 0.306281                                  
+2     36 0.086431  9   0.21985 10.175 1.389e-07 ***
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+\end{verbatim}
+
+\begingroup\color{red}
+
+Beide omnibus testen zijn extreem significant (beide p
+\textless\textless{} 0.001). Het type gif heeft dus een effect op de
+snelheid van sterven bij minstens één van de behandelingen, en de
+behandeling heeft een effect bij minstens één van de giffen. Met de
+contrasten hieronder gaan we na welke giffen en behandelingen
+verschillen.
+
+\endgroup
+
 \begin{Shaded}
 \begin{Highlighting}[]
 \NormalTok{comparisonsInt }\OtherTok{\textless{}{-}} \FunctionTok{glht}\NormalTok{(rats3, }\AttributeTok{linfct =} \FunctionTok{c}\NormalTok{(}
@@ -21519,7 +21650,7 @@ Het zelfde geldt wanneer we het effect van de behandeling bestuderen:
 \end{Highlighting}
 \end{Shaded}
 
-\pandocbounded{\includegraphics[keepaspectratio]{10-GeneralLinearModel_files/figure-pdf/unnamed-chunk-28-1.pdf}}
+\pandocbounded{\includegraphics[keepaspectratio]{10-GeneralLinearModel_files/figure-pdf/unnamed-chunk-29-1.pdf}}
 
 In onze studie was de interactie echter niet significant. Het effect van
 het gif (II-I, III-I en III-II) verandert dus niet significant volgens
@@ -21586,7 +21717,7 @@ het model met interactie.
 \end{Highlighting}
 \end{Shaded}
 
-\pandocbounded{\includegraphics[keepaspectratio]{10-GeneralLinearModel_files/figure-pdf/unnamed-chunk-29-1.pdf}}
+\pandocbounded{\includegraphics[keepaspectratio]{10-GeneralLinearModel_files/figure-pdf/unnamed-chunk-30-1.pdf}}
 
 De geschatte effectgroottes zijn inderdaad exact gelijk als bij het
 model zonder interactie omdat het experiment gebalanceerd is.
@@ -21597,48 +21728,79 @@ vrijheidsgraden van de errors (n-p).
 
 \begin{Shaded}
 \begin{Highlighting}[]
-\FunctionTok{data.frame}\NormalTok{(}\AttributeTok{Additive\_coef=}\FunctionTok{summary}\NormalTok{(comparisons)}\SpecialCharTok{$}\NormalTok{test}\SpecialCharTok{$}\NormalTok{coef,}\AttributeTok{Additive\_se=}\FunctionTok{summary}\NormalTok{(comparisons)}\SpecialCharTok{$}\NormalTok{test}\SpecialCharTok{$}\NormalTok{sigma,}\AttributeTok{Int\_coef=}\FunctionTok{summary}\NormalTok{(comparisonsInt2)}\SpecialCharTok{$}\NormalTok{test}\SpecialCharTok{$}\NormalTok{coef,}\AttributeTok{int\_se=}\FunctionTok{summary}\NormalTok{(comparisonsInt2)}\SpecialCharTok{$}\NormalTok{test}\SpecialCharTok{$}\NormalTok{sigma) }\SpecialCharTok{|\textgreater{}} \FunctionTok{round}\NormalTok{(}\DecValTok{3}\NormalTok{)}
+\FunctionTok{data.frame}\NormalTok{(}\AttributeTok{Additive\_coef=}\FunctionTok{summary}\NormalTok{(comparisons)}\SpecialCharTok{$}\NormalTok{test}\SpecialCharTok{$}\NormalTok{coef,}\AttributeTok{Additive\_se=}\FunctionTok{summary}\NormalTok{(comparisons)}\SpecialCharTok{$}\NormalTok{test}\SpecialCharTok{$}\NormalTok{sigma,}\AttributeTok{Int\_coef=}\FunctionTok{summary}\NormalTok{(comparisonsInt2)}\SpecialCharTok{$}\NormalTok{test}\SpecialCharTok{$}\NormalTok{coef,}\AttributeTok{int\_se=}\FunctionTok{summary}\NormalTok{(comparisonsInt2)}\SpecialCharTok{$}\NormalTok{test}\SpecialCharTok{$}\NormalTok{sigma) }\SpecialCharTok{|\textgreater{}} \FunctionTok{round}\NormalTok{(}\DecValTok{4}\NormalTok{)}
 \end{Highlighting}
 \end{Shaded}
 
 \begin{verbatim}
                  Additive_coef Additive_se Int_coef int_se
-poison: II - I           0.047       0.017    0.047  0.017
-poison: III - I          0.200       0.017    0.200  0.017
-poison: III - II         0.153       0.017    0.153  0.017
-treat: B - A            -0.166       0.020   -0.166  0.020
-treat: C - A            -0.057       0.020   -0.057  0.020
-treat: D - A            -0.136       0.020   -0.136  0.020
-treat: C - B             0.109       0.020    0.109  0.020
-treat: D - B             0.030       0.020    0.030  0.020
-treat: D - C            -0.079       0.020   -0.079  0.020
+poison: II - I          0.0469      0.0174   0.0469 0.0173
+poison: III - I         0.1996      0.0174   0.1996 0.0173
+poison: III - II        0.1528      0.0174   0.1528 0.0173
+treat: B - A           -0.1657      0.0201  -0.1657 0.0200
+treat: C - A           -0.0572      0.0201  -0.0572 0.0200
+treat: D - A           -0.1358      0.0201  -0.1358 0.0200
+treat: C - B            0.1085      0.0201   0.1085 0.0200
+treat: D - B            0.0299      0.0201   0.0299 0.0200
+treat: D - C           -0.0786      0.0201  -0.0786 0.0200
 \end{verbatim}
 
 \subsection{Conclusie}\label{conclusie-3}
 
-Er is een extreem significant effect van het type gif en de behandeling
-op de snelheid van sterven bij ratten (p \textless\textless{} 0.001).
+\begingroup\color{red}
+
+Er is een extreem significant effect van het gif en de behandeling op de
+snelheid van sterven bij ratten (beide p \textless\textless{} 0.001).
+
+\endgroup
 
 De interactie tussen gif en behandeling is niet significant (p = 0.387).
 
-De snelheid van sterven is gemiddeld 0.2h\(^{-1}\) en 0.15h\(^{-1}\)
-hoger voor ratten die blootgesteld worden aan gif III dan aan
-respectievelijk gif I en II (beide p \textless\textless{} 0.001, 95\% BI
-III-I: {[}0.15, 0.25{]}h\(^{-1}\), 95\% BI III-II: {[}0.1,
-0.2{]}h\(^{-1}\)) De gemiddelde snelheid van sterven was niet
-significant verschillend tussen ratten die werden blootgesteld aan gif I
-en gif II (p=0.074).
+\begingroup\color{red}
 
-De snelheid van sterven is gemiddeld 0.17h\(^{-1}\) en 0.14h\(^{-1}\)
-hoger na behandeling A dan na behandeling B en D (p \textless\textless{}
-0.001, 95\% BI B-A: {[}-0.22, -0.11{]}h\(^{-1}\), 95\% BI D-A: {[}-0.19,
--0.08{]}h\(^{-1}\)). De snelheid van sterven is gemiddeld 0.11h\(^{-1}\)
-en 0.08h\(^{-1}\) hoger na behandeling C dan respectievelijk na
-behandeling B en D (C-B: p \textless\textless{} 0.001, 95\% CI {[}0.05,
-0.17{]}h\(^{-1}\) , D-C: p = 0.003, 95\% CI {[}-0.14,
--0.02{]}h\(^{-1}\)). De gemiddelde snelheid van sterven is niet
-significant verschillend tussen ratten behandeld met behandeling C vs A,
-en D vs B (p- waarden respectievelijk p = 0.051 en p = 0.61).
+Voor ratten die eenzelfde behandeling kregen, is de snelheid van sterven
+0.2h\(^{-1}\) en 0.15h\(^{-1}\) hoger bij blootstelling aan gif III dan
+aan respectievelijk gif I en gif II (effecten uitgemiddeld over de vier
+behandelingen; beide p \textless\textless{} 0.001, 95\% BI III-I:
+{[}0.15, 0.25{]}h\(^{-1}\), 95\% BI III-II: {[}0.1, 0.2{]}h\(^{-1}\)).
+Voor ratten met eenzelfde behandeling is de snelheid van sterven niet
+significant verschillend tussen gif I en gif II (p = 0.074).
+
+\endgroup
+
+\begingroup\color{red}
+
+Voor ratten die aan eenzelfde gif werden blootgesteld, is de snelheid
+van sterven 0.17h\(^{-1}\) en 0.14h\(^{-1}\) hoger na behandeling A dan
+na respectievelijk behandeling B en D (effecten uitgemiddeld over de
+drie giffen; p \textless\textless{} 0.001, 95\% BI A-B: {[}0.11,
+0.22{]}h\(^{-1}\), 95\% BI A-D: {[}0.08, 0.19{]}h\(^{-1}\)). Ze is
+0.11h\(^{-1}\) en 0.08h\(^{-1}\) hoger na behandeling C dan na
+respectievelijk behandeling B en D (C-B: p \textless\textless{} 0.001,
+95\% BI {[}0.05, 0.17{]}h\(^{-1}\), C-D: p = 0.003, 95\% BI {[}0.02,
+0.14{]}h\(^{-1}\)). Tussen behandeling C en A, en tussen behandeling D
+en B, is de snelheid van sterven niet significant verschillend
+(p-waarden respectievelijk p = 0.051 en p = 0.61).
+
+\endgroup
+
+(Alle p-waarden en BI zijn gecorrigeerd voor multiple testing.)
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\begingroup\color{red}
+
+Merk op dat de conclusie over het effect van het gif en de behandeling
+(eerste zin van de conclusie sectie) in het model met interactie
+gebaseerd is op de omnibus testen per factor: twee F-testen die het
+model met interactie vergelijken met een model met enkel de behandeling
+(omnibus test voor gif) of met enkel het gif (omnibus test voor
+behandeling). Wanneer we de niet-significante interactie uit het model
+weren, baseren we dezelfde conclusie op de F-testen voor gif en
+behandeling in de type III anova tabel van het additieve model (beide p
+\textless\textless{} 0.001).
+
+\endgroup
 
 \bookmarksetup{startatroot}
 

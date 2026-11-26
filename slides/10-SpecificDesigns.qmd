@@ -257,6 +257,26 @@ Het zelfde geldt wanneer we het effect van de behandeling bestuderen:
 - D-B: $H_0: \beta_{D}+\beta_{III:D}-\beta_{B}-\beta_{III:B}=0$
 - D-C: $H_0: \beta_{D}+\beta_{III:D}-\beta_{C}-\beta_{III:C}=0$
 
+::: {style="color: red;"}
+In het model met interactie betekent "geen effect van het gif" dat het gif bij geen enkele behandeling een effect heeft op de snelheid van sterven. Vooraleer we de contrasten afzonderlijk bekijken, kunnen we dit per factor nagaan met een omnibus test:
+
+- Gif: $H_0: \beta_{II}=\beta_{III}=\beta_{II:B}=\beta_{II:C}=\beta_{II:D}=\beta_{III:B}=\beta_{III:C}=\beta_{III:D}=0$ vs $H_1$: minstens één van deze parameters is verschillend van 0.
+- Behandeling: $H_0: \beta_{B}=\beta_{C}=\beta_{D}=\beta_{II:B}=\beta_{II:C}=\beta_{II:D}=\beta_{III:B}=\beta_{III:C}=\beta_{III:D}=0$ vs $H_1$: minstens één van deze parameters is verschillend van 0.
+
+We toetsen dit met een F-test op basis van de extra kwadratensom door het model met interactie te vergelijken met het model zonder de betreffende factor (en zonder de interactie).
+:::
+
+```{r}
+ratsTreat <- lm(1/time ~ treat, rats)   # model zonder gif
+ratsPoison <- lm(1/time ~ poison, rats) # model zonder behandeling
+anova(ratsTreat, rats3)  # omnibus test voor gif
+anova(ratsPoison, rats3) # omnibus test voor behandeling
+```
+
+::: {style="color: red;"}
+Beide omnibus testen zijn extreem significant (beide p << 0.001). Het type gif heeft dus een effect op de snelheid van sterven bij minstens één van de behandelingen, en de behandeling heeft een effect bij minstens één van de giffen. Met de contrasten hieronder gaan we na welke giffen en behandelingen verschillen.
+:::
+
 ```{r fig.height=10}
 comparisonsInt <- glht(rats3, linfct = c(
   "poisonII = 0",
@@ -361,15 +381,25 @@ data.frame(Additive_coef=summary(comparisons)$test$coef,Additive_se=summary(comp
 ## Conclusie
 
 
-Er is een extreem significant effect van het type gif en de behandeling op de snelheid van sterven bij ratten (p << 0.001).
+::: {style="color: red;"}
+Er is een extreem significant effect van het gif en de behandeling op de snelheid van sterven bij ratten (beide p << 0.001).
+:::
 
 De interactie tussen gif en behandeling is niet significant (p = `r  Anova(rats3,type="III")["poison:treat","Pr(>F)"] |> round(3)`). 
 
-De snelheid van sterven is gemiddeld `r confint(comparisonsInt2)$confint[contrastNames=="III-I",1] |> round(2)`h$^{-1}$  en `r confint(comparisonsInt2)$confint[contrastNames=="III-II",1] |> round(2)`h$^{-1}$ hoger voor ratten die blootgesteld worden aan gif III dan aan respectievelijk gif I en II (beide p << 0.001, 95% BI III-I: [`r paste(round(confint(comparisonsInt2)$confint[contrastNames=="III-I",-1],2),collapse=", ")`]h$^{-1}$, 95% BI III-II: [`r paste(round(confint(comparisonsInt2)$confint[contrastNames=="III-II",-1],2),collapse=", ")`]h$^{-1}$)
-De gemiddelde snelheid van sterven was niet significant verschillend tussen ratten die werden blootgesteld aan gif I en gif II (p=`r round(summary(comparisonsInt2)$test$pvalues[contrastNames=="II-I"],3)`).
+::: {style="color: red;"}
+Voor ratten die eenzelfde behandeling kregen, is de snelheid van sterven `r confint(comparisonsInt2)$confint[contrastNames=="III-I",1] |> round(2)`h$^{-1}$ en `r confint(comparisonsInt2)$confint[contrastNames=="III-II",1] |> round(2)`h$^{-1}$ hoger bij blootstelling aan gif III dan aan respectievelijk gif I en gif II (effecten uitgemiddeld over de vier behandelingen; beide p << 0.001, 95% BI III-I: [`r paste(round(confint(comparisonsInt2)$confint[contrastNames=="III-I",-1],2),collapse=", ")`]h$^{-1}$, 95% BI III-II: [`r paste(round(confint(comparisonsInt2)$confint[contrastNames=="III-II",-1],2),collapse=", ")`]h$^{-1}$).
+Voor ratten met eenzelfde behandeling is de snelheid van sterven niet significant verschillend tussen gif I en gif II (p = `r round(summary(comparisonsInt2)$test$pvalues[contrastNames=="II-I"],3)`).
 
-De snelheid van sterven is gemiddeld `r confint(comparisonsInt2)$confint[contrastNames=="B-A",1] |> round(2) |> abs()`h$^{-1}$ en `r confint(comparisonsInt2)$confint[contrastNames=="D-A",1] |> round(2)|> abs()`h$^{-1}$ hoger na behandeling A dan na behandeling B en D (p << 0.001, 95% BI B-A: [`r paste(round(confint(comparisonsInt2)$confint[contrastNames=="B-A",-1],2),collapse=", ")`]h$^{-1}$, 95% BI D-A: [`r paste(round(confint(comparisonsInt2)$confint[contrastNames=="D-A",-1],2),collapse=", ")`]h$^{-1}$). 
-De snelheid van sterven is gemiddeld `r confint(comparisonsInt2)$confint[contrastNames=="C-B",1] |> round(2)`h$^{-1}$ en `r confint(comparisonsInt2)$confint[contrastNames=="D-C",1] |> round(2) |> abs()`h$^{-1}$ hoger na behandeling C dan respectievelijk na behandeling B en D (C-B: p << 0.001, 95% CI [`r paste(round(confint(comparisonsInt2)$confint[contrastNames=="C-B",-1],2),collapse=", ")`]h$^{-1}$ , D-C: p = `r summary(comparisonsInt2)$test$pvalues[contrastNames=="D-C"] |> round(3)`, 95% CI [`r paste(round(confint(comparisonsInt2)$confint[contrastNames=="D-C",-1],2),collapse=", ")`]h$^{-1}$). 
-De gemiddelde snelheid van sterven is niet significant verschillend tussen ratten behandeld met behandeling C vs A, en D vs B (p- waarden respectievelijk p = `r summary(comparisonsInt2)$test$pvalues[contrastNames=="C-A"] |> round(3)` en p = `r summary(comparisonsInt2)$test$pvalues[contrastNames=="D-B"] |> round(3)`).
+Voor ratten die aan eenzelfde gif werden blootgesteld, is de snelheid van sterven `r confint(comparisonsInt2)$confint[contrastNames=="B-A",1] |> round(2) |> abs()`h$^{-1}$ en `r confint(comparisonsInt2)$confint[contrastNames=="D-A",1] |> round(2) |> abs()`h$^{-1}$ hoger na behandeling A dan na respectievelijk behandeling B en D (effecten uitgemiddeld over de drie giffen; p << 0.001, 95% BI A-B: [`r paste(round(-rev(confint(comparisonsInt2)$confint[contrastNames=="B-A",-1]),2),collapse=", ")`]h$^{-1}$, 95% BI A-D: [`r paste(round(-rev(confint(comparisonsInt2)$confint[contrastNames=="D-A",-1]),2),collapse=", ")`]h$^{-1}$).
+Ze is `r confint(comparisonsInt2)$confint[contrastNames=="C-B",1] |> round(2)`h$^{-1}$ en `r confint(comparisonsInt2)$confint[contrastNames=="D-C",1] |> round(2) |> abs()`h$^{-1}$ hoger na behandeling C dan na respectievelijk behandeling B en D (C-B: p << 0.001, 95% BI [`r paste(round(confint(comparisonsInt2)$confint[contrastNames=="C-B",-1],2),collapse=", ")`]h$^{-1}$, C-D: p = `r summary(comparisonsInt2)$test$pvalues[contrastNames=="D-C"] |> round(3)`, 95% BI [`r paste(round(-rev(confint(comparisonsInt2)$confint[contrastNames=="D-C",-1]),2),collapse=", ")`]h$^{-1}$).
+Tussen behandeling C en A, en tussen behandeling D en B, is de snelheid van sterven niet significant verschillend (p-waarden respectievelijk p = `r summary(comparisonsInt2)$test$pvalues[contrastNames=="C-A"] |> round(3)` en p = `r summary(comparisonsInt2)$test$pvalues[contrastNames=="D-B"] |> round(3)`).
+:::
 
-(Alle p-waarden en BIs zijn gecorrigeerd voor multiple testing)
+(Alle p-waarden en BI zijn gecorrigeerd voor multiple testing)
+
+---
+
+::: {style="color: red;"}
+Merk op dat de conclusie over het effect van het gif en de behandeling (eerste zin van de conclusie sectie) in het model met interactie gebaseerd is op de omnibus testen per factor: twee F-testen die het model met interactie vergelijken met een model met enkel de behandeling (omnibus test voor gif) of met enkel het gif (omnibus test voor behandeling). Wanneer we de niet-significante interactie uit het model weren, baseren we dezelfde conclusie op de F-testen voor gif en behandeling in de type III anova tabel van het additieve model (beide p << 0.001).
+:::
